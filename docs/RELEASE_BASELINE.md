@@ -1,6 +1,6 @@
 # Windows x64 빌드 · 1.0.0
 
-[PhotoFrame Studio 1.0.0](https://github.com/jim361/PhotoFrame-Studio/releases/tag/release-1.0.0)의 Windows 빌드와 배포 파일을 다룹니다. 프레임 편집은 [PhotoFrame Web](https://jim361.github.io/PhotoFrame-Web/)에서도 사용할 수 있습니다.
+[PhotoFrame Studio 1.0.0](https://github.com/jim361/PhotoFrame-Studio/releases/tag/release-1.0.0)의 Windows 빌드와 배포 파일을 다룹니다.
 
 저장소 루트에서 PowerShell 7로 실행합니다. Node.js 22.23.2, npm 10, Windows용 Rust 1.95.0 MSVC, Visual Studio C++ x64 도구와 Windows SDK를 기준으로 합니다. 데스크톱 앱을 실행하려면 WebView2 Runtime이 필요합니다.
 

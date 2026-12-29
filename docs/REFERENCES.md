@@ -4,7 +4,6 @@
 
 ## 기존 PhotoFrame
 
-- [저장소](https://github.com/jim361/Photo-Frame) · [웹 도구](https://jim361.github.io/Photo-Frame/)
 - 묶음 작업, 불확실한 촬영 정보 숨기기, 로컬 처리와 원본 보존을 계승한다.
 - 기존 프레임·장비·배치·디자인 프리셋과 새 보정 프리셋의 역할을 구분한다.
 
