@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "version": "0.1.22",
+  "sourceCommit": "d833691db4024ad9183fe3bc3599d928f0f4fecd",
+  "environment": {
+    "windowsRelease": "10.0.26200",
+    "architecture": "x64",
+    "node": "v22.23.2",
+    "webview2": "Edg/158.0.4370.61"
+  },
+  "verification": {
+    "cleanDocs": {
+      "files": 5,
+      "localLinks": 193
+    },
+    "editor": {
+      "passed": 947,
+      "failed": 0,
+      "skipped": 1
+    },
+    "lutCore": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "bridge": {
+      "passed": 76,
+      "failed": 0,
+      "skipped": 2
+    },
+    "windowsHost": {
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "installer": {
+    "file": "PhotoFrame Studio_0.1.22_x64-setup.exe",
+    "bytes": 28212984,
+    "sha256": "78ef212c75eb66107d2165098176fe4d8ade95393eec936c303d814af52e0d51"
+  },
+  "nsisPayload": {
+    "exeRelation": "only NSIS bundle marker changed",
+    "files": {
+      "photoframe-studio-desktop.exe": {
+        "bytes": 32816128,
+        "sha256": "9d774f1efcee5ce5510ff6abe9940527694427c7f02bde31f79d666a4c5bede2"
+      },
+      "native/native_helper.exe": {
+        "bytes": 6287872,
+        "sha256": "4e00a00f9cd031aa56fce1602347bd93a8bd2bb87133a97bebe5f0f73b931c93"
+      },
+      "native/native-manifest.json": {
+        "bytes": 137924,
+        "sha256": "136ed6ae86c791f4d95b7dd5915cf162b5476a638d8bd82263c5242a501fa116"
+      },
+      "native/NOTICE.txt": {
+        "bytes": 1292834,
+        "sha256": "211ce883591746d5290a305e013713d0eba4e94fb96921f787d73c1c0f56ea63"
+      }
+    }
+  },
+  "nativeWindowsCompatibility": {
+    "scope": "nsis-installed-tauri-webview2-native-folders",
+    "baselineOutputHashes": [
+      {
+        "slot": "after",
+        "index": 0,
+        "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288",
+        "bytes": 26931205
+      },
+      {
+        "slot": "pngSingle",
+        "index": 0,
+        "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77",
+        "bytes": 27264086
+      },
+      {
+        "slot": "batchPng",
+        "index": 0,
+        "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288",
+        "bytes": 26931205
+      },
+      {
+        "slot": "batchPng",
+        "index": 1,
+        "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77",
+        "bytes": 27264086
+      },
+      {
+        "slot": "batchJpeg",
+        "index": 0,
+        "sha256": "120f6e9d0c8e28fe137b5ea109a7c801e5b2cca3458dea1a936318cf83ad9017",
+        "bytes": 4785358
+      },
+      {
+        "slot": "batchJpeg",
+        "index": 1,
+        "sha256": "9146af2a021dd9f23afa9b69c0d861a684f4a01bfe6a138246d9e8f041768697",
+        "bytes": 4776843
+      },
+      {
+        "slot": "relinkedV11",
+        "index": 0,
+        "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77",
+        "bytes": 27264086
+      },
+      {
+        "slot": "legacyResult",
+        "index": 0,
+        "sha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+        "bytes": 2921991
+      }
+    ],
+    "inputs": {
+      "jpeg": {
+        "bytes": 7501151,
+        "sha256": "488ff7570f7ab892670ace0049911544ad535c0f87e9bdcea60218c267e93e1c"
+      },
+      "png": {
+        "bytes": 15635496,
+        "sha256": "78d0c6c056b01cb61197e6a1b3de4b5bf6286bdbc535dae983bc3b087c39329e"
+      },
+      "cube": {
+        "bytes": 1306570,
+        "sha256": "b3677ef681b2ec5841f2d2ae872088337e785af8f76a3b29631e4669ec1caf75"
+      },
+      "legacy": {
+        "bytes": 2437109,
+        "sha256": "907af1b293c51f780b3300abc7d9e58c035094acf30a8758010ba4a71ff0426b"
+      }
+    },
+    "existingV11File": {
+      "workspace": {
+        "bytes": 37043220,
+        "sha256": "aa9f682d56071c9d5091f3e303097f162bddba54d507b0c75654b1eab2a399f0"
+      },
+      "lut": {
+        "sha256": "b3677ef681b2ec5841f2d2ae872088337e785af8f76a3b29631e4669ec1caf75",
+        "strength": 100
+      },
+      "wrongCubeRejected": true,
+      "output": {
+        "bytes": 27264086,
+        "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+      }
+    }
+  },
+  "defaultUpgrade": {
+    "from": "0.1.21",
+    "to": "0.1.22",
+    "workFiles": 17,
+    "workHashesUnchanged": true,
+    "defaultShortcutTitle": "PhotoFrame Studio",
+    "installerSha256": "78ef212c75eb66107d2165098176fe4d8ade95393eec936c303d814af52e0d51",
+    "exeSha256": "9d774f1efcee5ce5510ff6abe9940527694427c7f02bde31f79d666a4c5bede2",
+    "packagedFilesMatched": 4,
+    "uninstallRegistrationUpdated": true
+  }
+}

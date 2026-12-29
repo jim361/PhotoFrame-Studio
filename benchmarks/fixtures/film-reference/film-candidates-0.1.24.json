@@ -1,0 +1,1203 @@
+{
+  "release": "0.1.24",
+  "catalogBaseline": {
+    "baseline": "ed031df",
+    "count": 46,
+    "all46ShaMatched": true,
+    "originalOrderMatched": true,
+    "orderedIdSha256Sha256": "f38638dc408ffcd9bebfdb666793c1494c046fba7483b890d2fc4f532db1a096",
+    "generatedCatalogSha256": "76793008f2780b3e85752eb2190577bcde591adbcd90abe91513a001c34cffa3"
+  },
+  "sources": {
+    "kodakE4040": {
+      "url": "https://kodakprofessional.com/sites/default/files/2025-07/e4040.pdf",
+      "sha256": "13581198dffa01c5a2a38ab87d96a73cf2e2755b6514d55c65206fe621a60b5a",
+      "revision": "January 2025"
+    },
+    "kodakH15213": {
+      "url": "https://www.kodak.com/content/products-brochures/motion-picture/KODAK-VISION3-200T-5213-7213-technical-information.pdf",
+      "sha256": "6208b3938416434bb74fc628d102b59cd60cb1704510202496b46197796ec624",
+      "revision": "March 2026"
+    },
+    "gmicPortra800": {
+      "page": "https://gmic.eu/color_presets/negative_new_sample_1.html",
+      "zip": {
+        "url": "https://gmic.eu/color_presets/negative_new/clut/kodak_portra_800.zip",
+        "sha256": "4a51126991e0e2199db310273d96bd89ca318a345d0af9e81217ec30b0109295"
+      },
+      "cube": {
+        "entry": "kodak_portra_800.cube",
+        "sha256": "b6a8b31a89e8933b1e2c38f2b4afbac3a0c1ffbe7804a5bd6e29ab79ed9d5d71",
+        "size": 13
+      },
+      "hald": {
+        "url": "https://gmic.eu/color_presets/negative_new/clut/kodak_portra_800.png",
+        "sha256": "d386a578f7132f1a1642cf1ea7533bfefea2e0e94f9033b72f2af8c1cd75e0b8",
+        "sourcePngBitDepth": 16,
+        "decodedBitDepth": 16,
+        "pillowMetadataKeys": [],
+        "cubeSize": 64,
+        "dimensionsPixels": [
+          512,
+          512
+        ]
+      },
+      "role": "Independent software look, measured only. Untagged RGB treated as display sRGB."
+    },
+    "grainArchivePortra800": {
+      "page": "https://thegrainarchive.com/films/kodak-portra-800/",
+      "role": "Independent darktable digital development of one RAW; shared cabin framing."
+    },
+    "valvula2014": {
+      "page": "https://www.cinematography.net/Valvula/valvula-2014.html",
+      "role": "Separate 5213 ECN-2 scan and Alexa XT capture of the scene under tungsten, graded independently.",
+      "higherResolutionLinkHeadStatus": {
+        "filmZip": 200,
+        "alexaZip": 200,
+        "filmFrame0087399Dpx": 404,
+        "alexaFrame0795100Tiff": 200
+      }
+    }
+  },
+  "methods": {
+    "strengthPercent": 100,
+    "interpolation": "Trilinear, R fastest. Decode display sRGB to linear light then D65 CIELAB.",
+    "scenePatches": "Rectangles are zero-based [x, y, width, height], listed as input then reference. Average in linear RGB after per-pixel transform.",
+    "deltaE00": "CIEDE2000, kL = kC = kH = 1. Aggregates shown as [mean, median, max].",
+    "candidateDesign": "Display sRGB weighted channel differences, one monotone Hermite curve, existing gamut compression. Coefficients were authored without fitting comparison data."
+  },
+  "portra800": {
+    "decision": "held",
+    "candidate": {
+      "lumaKnots": [
+        0.012,
+        0.141,
+        0.278,
+        0.401,
+        0.522,
+        0.644,
+        0.765,
+        0.883,
+        0.982
+      ],
+      "chromaScale": 0.95,
+      "cubeSha256": "85bf4b1842499b841cadaeb3d3fafe7cfc8c6e0f7f09385373ba0088c652af22"
+    },
+    "gmicSynthetic": {
+      "syntheticPatchFileSha256": "a31bd21f25167fe62708373d1d31e425c60d76eef48915f1077c9a796b34858e",
+      "portra400Rgb16FileSha256": "b113ae2646829939399413b3f8b8bc97d80c1f32846d15f5691ab35e18f0182e",
+      "inputRgb8Groups": {
+        "neutral": {
+          "0": [
+            0,
+            0,
+            0
+          ],
+          "16": [
+            16,
+            16,
+            16
+          ],
+          "32": [
+            32,
+            32,
+            32
+          ],
+          "64": [
+            64,
+            64,
+            64
+          ],
+          "96": [
+            96,
+            96,
+            96
+          ],
+          "128": [
+            128,
+            128,
+            128
+          ],
+          "160": [
+            160,
+            160,
+            160
+          ],
+          "192": [
+            192,
+            192,
+            192
+          ],
+          "224": [
+            224,
+            224,
+            224
+          ],
+          "240": [
+            240,
+            240,
+            240
+          ],
+          "255": [
+            255,
+            255,
+            255
+          ]
+        },
+        "skin": {
+          "darkWarm": [
+            97,
+            63,
+            49
+          ],
+          "darkCool": [
+            91,
+            58,
+            61
+          ],
+          "midWarm": [
+            174,
+            119,
+            88
+          ],
+          "midCool": [
+            163,
+            105,
+            109
+          ],
+          "lightWarm": [
+            228,
+            175,
+            143
+          ],
+          "lightCool": [
+            229,
+            172,
+            171
+          ]
+        },
+        "color": {
+          "foliage": [
+            59,
+            143,
+            46
+          ],
+          "dryGrass": [
+            161,
+            147,
+            78
+          ],
+          "sky": [
+            69,
+            137,
+            222
+          ],
+          "deepBlue": [
+            38,
+            67,
+            125
+          ],
+          "red": [
+            209,
+            62,
+            55
+          ],
+          "wine": [
+            106,
+            30,
+            56
+          ],
+          "yellow": [
+            209,
+            192,
+            57
+          ],
+          "cyan": [
+            64,
+            168,
+            167
+          ]
+        }
+      },
+      "groups": {
+        "neutral": {
+          "deltaE00ToGmicCube": {
+            "identity": [
+              3.95689,
+              3.08389,
+              8.29084
+            ],
+            "portra400": [
+              4.31244,
+              3.99583,
+              8.5427
+            ],
+            "candidate": [
+              3.27473,
+              2.86319,
+              6.26015
+            ],
+            "portra160nc": [
+              2.64628,
+              2.20116,
+              5.18696
+            ],
+            "pro400h": [
+              3.21875,
+              2.86776,
+              6.25513
+            ],
+            "gmicHald": [
+              1.08593,
+              0.95477,
+              1.85783
+            ]
+          },
+          "deltaE00ToCandidate": {
+            "identity": [
+              1.2317,
+              0.97069,
+              2.46044
+            ],
+            "portra160nc": [
+              2.50351,
+              2.01669,
+              5.48115
+            ],
+            "portra400": [
+              1.79729,
+              2.21256,
+              3.48658
+            ],
+            "pro400h": [
+              0.23728,
+              0.19092,
+              0.93931
+            ]
+          }
+        },
+        "skin": {
+          "deltaE00ToGmicCube": {
+            "identity": [
+              7.8854,
+              7.82173,
+              11.35923
+            ],
+            "portra400": [
+              8.43331,
+              8.01527,
+              12.33315
+            ],
+            "candidate": [
+              7.02386,
+              6.75745,
+              10.1502
+            ],
+            "portra160nc": [
+              5.54202,
+              5.4513,
+              6.88855
+            ],
+            "pro400h": [
+              7.36441,
+              6.31993,
+              10.66574
+            ],
+            "gmicHald": [
+              1.18673,
+              1.05139,
+              1.6007
+            ]
+          },
+          "deltaE00ToCandidate": {
+            "identity": [
+              1.96989,
+              2.17876,
+              2.51505
+            ],
+            "portra160nc": [
+              4.0897,
+              3.92169,
+              5.68315
+            ],
+            "portra400": [
+              2.25877,
+              2.43212,
+              2.6071
+            ],
+            "pro400h": [
+              1.08417,
+              1.03283,
+              1.25997
+            ]
+          }
+        },
+        "color": {
+          "deltaE00ToGmicCube": {
+            "identity": [
+              6.46206,
+              5.95554,
+              11.98944
+            ],
+            "portra400": [
+              7.4279,
+              6.45113,
+              13.72963
+            ],
+            "candidate": [
+              6.01289,
+              5.22397,
+              11.5809
+            ],
+            "portra160nc": [
+              5.2563,
+              5.17894,
+              9.07285
+            ],
+            "pro400h": [
+              6.66045,
+              5.63093,
+              13.26976
+            ],
+            "gmicHald": [
+              1.12806,
+              1.20076,
+              1.77512
+            ]
+          },
+          "deltaE00ToCandidate": {
+            "identity": [
+              1.72738,
+              1.76129,
+              2.28396
+            ],
+            "portra160nc": [
+              4.27937,
+              4.57027,
+              5.38293
+            ],
+            "portra400": [
+              2.38784,
+              2.34757,
+              2.64843
+            ],
+            "pro400h": [
+              1.13975,
+              1.10634,
+              1.89138
+            ]
+          }
+        }
+      },
+      "neutralMaximumRgbSpread255": {
+        "candidate": 0.0,
+        "gmicCube": 7.29364,
+        "gmicHald": 6.16249
+      },
+      "skinMaxAbsoluteHueShiftDeg": {
+        "candidate": 0.48547,
+        "gmicCube": 12.85853
+      }
+    },
+    "grainArchive": {
+      "input": {
+        "sha256": "eacb50cb34eab7ba27ca966fdb4548bb360aefe78f845b47079a791afec51d9b",
+        "size": [
+          840,
+          1050
+        ],
+        "encoding": "sRGB display assumption (no ICC)",
+        "url": "https://thegrainarchive.com/img/before-cabin.webp"
+      },
+      "reference": {
+        "sha256": "536cbb813863e1bff1209776965489d39158f2f48b95e876363828de36fa51a8",
+        "size": [
+          840,
+          1050
+        ],
+        "encoding": "sRGB display assumption (no ICC)",
+        "url": "https://thegrainarchive.com/img/card-kodak-portra-800.webp"
+      },
+      "patches": {
+        "darkRoof": {
+          "rects": [
+            [
+              85,
+              439,
+              32,
+              20
+            ],
+            [
+              85,
+              439,
+              32,
+              20
+            ]
+          ],
+          "deltaE00": {
+            "identity": 3.2732,
+            "portraCandidate": 3.91571,
+            "portra160nc": 5.33669,
+            "pro400h": 3.65913
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 1.96953,
+            "portra160nc": 4.91924,
+            "pro400h": 1.49931,
+            "reference": -2.17847
+          }
+        },
+        "shadowCloud": {
+          "rects": [
+            [
+              312,
+              388,
+              32,
+              20
+            ],
+            [
+              312,
+              388,
+              32,
+              20
+            ]
+          ],
+          "deltaE00": {
+            "identity": 3.178,
+            "portraCandidate": 2.87287,
+            "portra160nc": 7.29984,
+            "pro400h": 2.45754
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 2.32939,
+            "portra160nc": 8.41936,
+            "pro400h": 2.21789,
+            "reference": 1.15429
+          }
+        },
+        "lightCloud": {
+          "rects": [
+            [
+              613,
+              96,
+              32,
+              20
+            ],
+            [
+              613,
+              96,
+              32,
+              20
+            ]
+          ],
+          "deltaE00": {
+            "identity": 5.18908,
+            "portraCandidate": 4.71909,
+            "portra160nc": 5.07618,
+            "pro400h": 4.62228
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 1.59634,
+            "portra160nc": 6.30377,
+            "pro400h": 1.89826,
+            "reference": 3.26828
+          }
+        },
+        "lightCabin": {
+          "rects": [
+            [
+              78,
+              547,
+              10,
+              30
+            ],
+            [
+              78,
+              547,
+              10,
+              30
+            ]
+          ],
+          "deltaE00": {
+            "identity": 2.25328,
+            "portraCandidate": 2.33886,
+            "portra160nc": 2.6638,
+            "pro400h": 2.78677
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 0.82673,
+            "portra160nc": 3.30876,
+            "pro400h": 0.94528,
+            "reference": 1.93738
+          }
+        },
+        "darkCabin": {
+          "rects": [
+            [
+              12,
+              609,
+              32,
+              20
+            ],
+            [
+              12,
+              609,
+              32,
+              20
+            ]
+          ],
+          "deltaE00": {
+            "identity": 5.59528,
+            "portraCandidate": 5.4912,
+            "portra160nc": 7.5711,
+            "pro400h": 5.72245
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 2.10908,
+            "portra160nc": 8.10174,
+            "pro400h": 2.17803,
+            "reference": 1.93779
+          }
+        },
+        "fence": {
+          "rects": [
+            [
+              387,
+              757,
+              20,
+              28
+            ],
+            [
+              387,
+              757,
+              20,
+              28
+            ]
+          ],
+          "deltaE00": {
+            "identity": 5.32295,
+            "portraCandidate": 5.33337,
+            "portra160nc": 7.85009,
+            "pro400h": 5.57365
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 2.17541,
+            "portra160nc": 8.20729,
+            "pro400h": 2.1872,
+            "reference": 1.58252
+          }
+        },
+        "sea": {
+          "rects": [
+            [
+              392,
+              589,
+              30,
+              12
+            ],
+            [
+              392,
+              589,
+              30,
+              12
+            ]
+          ],
+          "deltaE00": {
+            "identity": 6.46851,
+            "portraCandidate": 6.97353,
+            "portra160nc": 9.38615,
+            "pro400h": 6.94742
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 2.79929,
+            "portra160nc": 8.2385,
+            "pro400h": 2.22741,
+            "reference": 0.16463
+          }
+        },
+        "dryGrass": {
+          "rects": [
+            [
+              768,
+              559,
+              32,
+              20
+            ],
+            [
+              768,
+              559,
+              32,
+              20
+            ]
+          ],
+          "deltaE00": {
+            "identity": 5.02816,
+            "portraCandidate": 6.00204,
+            "portra160nc": 8.64384,
+            "pro400h": 6.5734
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 2.73117,
+            "portra160nc": 8.05493,
+            "pro400h": 2.14827,
+            "reference": 0.46979
+          }
+        },
+        "shadowSand": {
+          "rects": [
+            [
+              250,
+              940,
+              32,
+              20
+            ],
+            [
+              250,
+              940,
+              32,
+              20
+            ]
+          ],
+          "deltaE00": {
+            "identity": 6.02224,
+            "portraCandidate": 6.37457,
+            "portra160nc": 9.46541,
+            "pro400h": 6.13378
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 2.79438,
+            "portra160nc": 8.31725,
+            "pro400h": 2.27034,
+            "reference": 0.17203
+          }
+        },
+        "lightSand": {
+          "rects": [
+            [
+              434,
+              640,
+              32,
+              20
+            ],
+            [
+              434,
+              640,
+              32,
+              20
+            ]
+          ],
+          "deltaE00": {
+            "identity": 5.41307,
+            "portraCandidate": 5.40719,
+            "portra160nc": 6.74634,
+            "pro400h": 5.82779
+          },
+          "lightnessChangeFromInput": {
+            "identity": 0.0,
+            "portraCandidate": 1.92556,
+            "portra160nc": 7.44427,
+            "pro400h": 2.09324,
+            "reference": 2.21786
+          }
+        }
+      },
+      "meanMedianMax": {
+        "identity": [
+          4.77438,
+          5.25601,
+          6.46851
+        ],
+        "portraCandidate": [
+          4.94284,
+          5.37028,
+          6.97353
+        ],
+        "portra160nc": [
+          7.00394,
+          7.43547,
+          9.46541
+        ],
+        "pro400h": [
+          5.03042,
+          5.64805,
+          6.94742
+        ]
+      }
+    }
+  },
+  "vision3_200t": {
+    "decision": "held",
+    "candidate": {
+      "lumaKnots": [
+        0.006,
+        0.119,
+        0.246,
+        0.377,
+        0.507,
+        0.637,
+        0.765,
+        0.884,
+        0.981
+      ],
+      "chromaScale": 0.97,
+      "cubeSha256": "a10379215efb01596e5db9a287c84871bb08b04fe36d8ece4481bde6bfe2ffaa"
+    },
+    "valvulaFrames": {
+      "valvula3": {
+        "input": {
+          "sha256": "5ebc6ace682017278629deb8e5f0ae6659217f9ebdde0634be11710af7b63d1f",
+          "size": [
+            320,
+            180
+          ],
+          "encoding": "sRGB display assumption (no ICC)",
+          "url": "https://www.cinematography.net/Valvula-2/ARRIRAW_COLORGRADED_REC709/A001C002_140117_R6OT.0795100_result_result.png"
+        },
+        "reference": {
+          "sha256": "1dd15936f69ea16fee926f02d2ea9896e325b162ab48f57db412258607c1df6c",
+          "size": [
+            320,
+            180
+          ],
+          "encoding": "sRGB display assumption (no ICC)",
+          "url": "https://www.cinematography.net/Valvula-2/35MM_COLOR_GRADED_REC709/Valvula_films_Demo_DCP_2014_TCHR01_0087399_result_result_result.png"
+        },
+        "patches": {
+          "forehead": {
+            "rects": [
+              [
+                117,
+                44,
+                8,
+                4
+              ],
+              [
+                107,
+                44,
+                8,
+                4
+              ]
+            ],
+            "deltaE00": {
+              "identity": 6.67166,
+              "visionCandidate": 6.98842,
+              "vision250d": 6.37417,
+              "vision500t": 9.69549
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": 0.15602,
+              "vision250d": 0.17581,
+              "vision500t": 0.60732,
+              "reference": -4.63925
+            }
+          },
+          "cheek": {
+            "rects": [
+              [
+                117,
+                67,
+                6,
+                5
+              ],
+              [
+                105,
+                67,
+                6,
+                5
+              ]
+            ],
+            "deltaE00": {
+              "identity": 2.74288,
+              "visionCandidate": 3.10735,
+              "vision250d": 2.33353,
+              "vision500t": 5.8671
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": -0.22237,
+              "vision250d": -0.41481,
+              "vision500t": 0.02503,
+              "reference": 0.59171
+            }
+          },
+          "blindsMid": {
+            "rects": [
+              [
+                254,
+                90,
+                16,
+                12
+              ],
+              [
+                254,
+                90,
+                16,
+                12
+              ]
+            ],
+            "deltaE00": {
+              "identity": 1.90626,
+              "visionCandidate": 1.96932,
+              "vision250d": 2.67601,
+              "vision500t": 4.05056
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": 0.89084,
+              "vision250d": 1.9014,
+              "vision500t": 2.4065,
+              "reference": 0.00048
+            }
+          },
+          "blindsLight": {
+            "rects": [
+              [
+                261,
+                26,
+                16,
+                12
+              ],
+              [
+                261,
+                26,
+                16,
+                12
+              ]
+            ],
+            "deltaE00": {
+              "identity": 3.58048,
+              "visionCandidate": 3.33939,
+              "vision250d": 3.34916,
+              "vision500t": 5.39311
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": 0.687,
+              "vision250d": 1.36722,
+              "vision500t": 1.93595,
+              "reference": 1.46723
+            }
+          },
+          "phoneBack": {
+            "rects": [
+              [
+                192,
+                60,
+                12,
+                12
+              ],
+              [
+                174,
+                60,
+                12,
+                12
+              ]
+            ],
+            "deltaE00": {
+              "identity": 3.33638,
+              "visionCandidate": 3.2907,
+              "vision250d": 3.35597,
+              "vision500t": 5.73728
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": 0.75756,
+              "vision250d": 1.54764,
+              "vision500t": 2.10449,
+              "reference": 0.6688
+            }
+          },
+          "curtain": {
+            "rects": [
+              [
+                176,
+                34,
+                6,
+                12
+              ],
+              [
+                179,
+                34,
+                6,
+                12
+              ]
+            ],
+            "deltaE00": {
+              "identity": 3.34936,
+              "visionCandidate": 3.42725,
+              "vision250d": 3.01835,
+              "vision500t": 6.15534
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": 0.17301,
+              "vision250d": 0.17526,
+              "vision500t": 0.73877,
+              "reference": 1.82536
+            }
+          }
+        },
+        "meanMedianMax": {
+          "identity": [
+            3.59784,
+            3.34287,
+            6.67166
+          ],
+          "visionCandidate": [
+            3.68707,
+            3.31505,
+            6.98842
+          ],
+          "vision250d": [
+            3.51787,
+            3.18375,
+            6.37417
+          ],
+          "vision500t": [
+            6.14981,
+            5.80219,
+            9.69549
+          ]
+        }
+      },
+      "valvula5": {
+        "input": {
+          "sha256": "507d19fad58d6fd75a5231430d9ffda916077f5dd1e918444985527766bb86f5",
+          "size": [
+            320,
+            180
+          ],
+          "encoding": "sRGB display assumption (no ICC)",
+          "url": "https://www.cinematography.net/Valvula-2/ARRIRAW_COLORGRADED_REC709/A001C002_140117_R6OT.0795306_result_result.png"
+        },
+        "reference": {
+          "sha256": "c92a38f3b849ac15217f7f8729d49b4147150f1ee476a3931856e94aba45bc6d",
+          "size": [
+            320,
+            180
+          ],
+          "encoding": "sRGB display assumption (no ICC)",
+          "url": "https://www.cinematography.net/Valvula-2/35MM_COLOR_GRADED_REC709/Valvula_films_Demo_DCP_2014_TCHR01_0087560_result_result_result.png"
+        },
+        "patches": {
+          "forehead": {
+            "rects": [
+              [
+                183,
+                40,
+                10,
+                5
+              ],
+              [
+                194,
+                43,
+                10,
+                5
+              ]
+            ],
+            "deltaE00": {
+              "identity": 8.45946,
+              "visionCandidate": 8.70318,
+              "vision250d": 8.52069,
+              "vision500t": 9.91328
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": -0.20198,
+              "vision250d": -0.29396,
+              "vision500t": 0.19137,
+              "reference": 10.21721
+            }
+          },
+          "cheek": {
+            "rects": [
+              [
+                178,
+                65,
+                6,
+                6
+              ],
+              [
+                187,
+                65,
+                6,
+                5
+              ]
+            ],
+            "deltaE00": {
+              "identity": 13.5786,
+              "visionCandidate": 13.84923,
+              "vision250d": 13.49746,
+              "vision500t": 15.01218
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": -0.16906,
+              "vision250d": -0.25691,
+              "vision500t": 0.37373,
+              "reference": 15.16959
+            }
+          },
+          "blindsMid": {
+            "rects": [
+              [
+                274,
+                91,
+                15,
+                12
+              ],
+              [
+                272,
+                91,
+                15,
+                12
+              ]
+            ],
+            "deltaE00": {
+              "identity": 1.42855,
+              "visionCandidate": 1.86204,
+              "vision250d": 2.74593,
+              "vision500t": 3.92197
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": 0.91772,
+              "vision250d": 1.97079,
+              "vision500t": 2.46539,
+              "reference": -0.67663
+            }
+          },
+          "blindsLight": {
+            "rects": [
+              [
+                273,
+                28,
+                15,
+                12
+              ],
+              [
+                269,
+                28,
+                15,
+                12
+              ]
+            ],
+            "deltaE00": {
+              "identity": 3.80983,
+              "visionCandidate": 3.49614,
+              "vision250d": 3.56164,
+              "vision500t": 4.85902
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": 0.71358,
+              "vision250d": 1.43606,
+              "vision500t": 1.99629,
+              "reference": 1.74215
+            }
+          },
+          "shirtBlue": {
+            "rects": [
+              [
+                147,
+                155,
+                10,
+                7
+              ],
+              [
+                133,
+                151,
+                10,
+                7
+              ]
+            ],
+            "deltaE00": {
+              "identity": 15.80041,
+              "visionCandidate": 15.64381,
+              "vision250d": 16.12462,
+              "vision500t": 15.74206
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": -0.30933,
+              "vision250d": -0.62681,
+              "vision500t": 0.24073,
+              "reference": -4.66509
+            }
+          },
+          "curtain": {
+            "rects": [
+              [
+                110,
+                50,
+                5,
+                14
+              ],
+              [
+                126,
+                50,
+                5,
+                14
+              ]
+            ],
+            "deltaE00": {
+              "identity": 7.75025,
+              "visionCandidate": 8.05875,
+              "vision250d": 7.95281,
+              "vision500t": 9.38114
+            },
+            "lightnessChangeFromInput": {
+              "identity": 0.0,
+              "visionCandidate": -0.2781,
+              "vision250d": -0.54555,
+              "vision500t": 0.12316,
+              "reference": 8.80421
+            }
+          }
+        },
+        "meanMedianMax": {
+          "identity": [
+            8.47118,
+            8.10486,
+            15.80041
+          ],
+          "visionCandidate": [
+            8.60219,
+            8.38096,
+            15.64381
+          ],
+          "vision250d": [
+            8.73386,
+            8.23675,
+            16.12462
+          ],
+          "vision500t": [
+            9.80494,
+            9.64721,
+            15.74206
+          ]
+        }
+      }
+    }
+  },
+  "comparisonLutSha256": {
+    "portra160nc": "1165e2b4f2e2a6ca3dfb7eaa36b1239d347b3e9c3f2d4cd0db3bed9e6bbc5851",
+    "pro400h": "0e12a6f1f3950f6e686d63f7310e5875c7af7bac4d8bd6c7aef0a618813464a8",
+    "vision250d": "0145526036d8f60d71b88ebf9e057fa56eeac3540140ad0e5f6f679536ebb5ca",
+    "vision500t": "af285b2aa0f0332b3f3af9c862e7e2612e4b30239d3939554d9f28e08506cb9a"
+  },
+  "ultraMax400": {
+    "decision": "held",
+    "newMeasurements": false
+  }
+}

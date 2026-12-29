@@ -1,0 +1,126 @@
+.lc-controls button.dust-open {
+  width:calc(100% - 34px);margin:0 17px 12px;display:flex;align-items:center;gap:8px;
+  padding:9px 10px;color:#f3f3f3;border:1px solid #525252;border-radius:6px;background:#353535;font-weight:600;
+}
+.lc-controls button.dust-open:hover {background:#414141;border-color:#737373}
+.dust-open span {margin-left:auto;font-size:11px;color:#ccc;font-weight:400}
+.dust-open svg:first-child {color:var(--accent)}
+dialog.dust-dialog {
+  display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:52px minmax(0,1fr) 58px;
+  position:fixed;inset:0;margin:auto;width:min(1440px,96vw);height:min(1000px,94vh);
+  max-width:none;max-height:none;background:#292929;color:#eee;border:1px solid #505050;
+  border-radius:12px;box-shadow:0 20px 80px #0009;padding:0;overflow:hidden;font-size:13px;
+}
+dialog.dust-dialog:not([open]){display:none}
+.dust-dialog::backdrop{background:#000a}
+.dust-dialog h2,.dust-dialog h3,.dust-dialog p{margin:0;text-align:left}
+.dust-dialog header,.dust-dialog footer,.dust-bar,.dust-total,.dust-switch{display:flex;align-items:center;gap:8px}
+.dust-dialog header,.dust-dialog footer {grid-column:1/-1;padding:0 18px;min-width:0}
+.dust-dialog header {border-bottom:1px solid #151515}
+.dust-dialog header h2{font-size:15px;font-weight:650;white-space:nowrap}
+.dust-dialog header>svg{color:#ffcb80;flex-shrink:0}
+.dust-dialog header span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#aaa;margin-left:8px}
+.dust-dialog header button,.dust-total button:first-of-type,.dust-bar .dust-switch {margin-left:auto}
+.dust-dialog button {display:inline-flex;justify-content:center;align-items:center;color:#e6e6e6;
+  font-size:12px;background:#363636;border:1px solid #555;min-height:31px;border-radius:5px;
+  padding:5px 10px;gap:6px;flex-shrink:0;cursor:pointer;line-height:1.35}
+.dust-dialog button:not(:disabled):hover {background:#474747;color:#fff}
+.dust-dialog button:disabled {opacity:.45;cursor:default}
+.dust-dialog button:focus-visible {outline:2px solid #ffca7a;outline-offset:2px}
+.dust-dialog :is(header,.dust-bar) > button{border-color:transparent;background:none;padding:5px 7px}
+.dust-work {display:grid;grid-template-rows:minmax(0,1fr) 48px;min-width:0;min-height:0;background:#181818}
+.dust-viewport{overflow:auto;display:flex;align-items:safe center;justify-content:safe center;scrollbar-width:thin;min-height:0}
+.dust-image {position:relative;flex:none;isolation:isolate}
+.dust-image canvas{display:block;width:100%;height:100%;max-width:none;max-height:none}
+.dust-marking{cursor:crosshair}
+.dust-dialog .dust-image .dust-mark{
+  position:absolute;transform:translate(-50%,-50%);min-width:12px;min-height:12px;
+  padding:0;border:1.5px solid #ffd16b;border-radius:50%;background:#ffb22b1f;box-shadow:0 0 0 1px #261809bc,inset 0 0 0 1px #261809aa;
+}
+.dust-dialog .dust-image .dust-mark:hover {background:#ff524d55;border-color:white}
+.dust-bar {padding:0 12px;gap:3px;background:#232323;border-top:1px solid #101010}
+.dust-switch {border-radius:6px;gap:2px;padding:3px;background:#1c1c1c}
+.dust-switch button{background:transparent;border:none;min-height:28px;flex:1;white-space:nowrap;padding:5px 10px}
+.dust-switch button[aria-pressed=true]{color:#ffcf8a;background:#49433b}
+.dust-dialog aside {padding:18px;overflow-y:auto;min-height:0;border-left:1px solid #111;scrollbar-width:thin}
+.dust-dialog aside h3{font-size:14px;margin-bottom:14px}
+.dust-dialog aside h3:not(:first-child) {margin-top:22px;border-top:1px solid #444;padding-top:18px}
+.dust-dialog fieldset{border:0;margin:0;padding:0;min-width:0}
+.dust-dialog aside .dust-switch{margin-bottom:9px}
+.dust-dialog label {display:grid;grid-template-columns:1fr auto;gap:7px;margin:13px 0;font-size:12px}
+.dust-dialog output {color:#ffce89;font-variant-numeric:tabular-nums}
+.dust-dialog input[type=range]{grid-column:1/-1;accent-color:#ffca7a;width:100%;margin:2px 0;height:16px}
+.dust-dialog button.dust-find {width:100%;min-height:36px;background:#433b30;border-color:#836943;color:#ffd490}
+.dust-dialog aside p,.dust-dialog footer span{color:#bcbcbc;font-size:12px;line-height:1.55;word-break:keep-all}
+.dust-dialog aside p[role=status] {color:#ffd088;margin-top:12px}
+.dust-total {margin-top:20px;gap:5px}
+.dust-total small{color:#bcbcbc}
+.dust-dialog footer{border-top:1px solid #141414}
+.dust-dialog footer span{margin-right:auto}
+.dust-dialog footer button{min-width:76px;height:34px}
+.dust-dialog footer .dust-apply {background:#ffcb80;color:#24190b;border-color:#ffcb80;font-weight:700}
+.dust-dialog footer .dust-apply:enabled:hover {background:#ffda9f;color:#211608}
+
+.dust-lines{position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none;touch-action:none;stroke-linecap:round;stroke-linejoin:round}
+.dust-lines[data-drawing=true]{pointer-events:auto;cursor:crosshair}
+.dust-hit{stroke:transparent;pointer-events:stroke;cursor:pointer}
+.dust-band,.dust-trace,.dust-drawing{pointer-events:none}
+.dust-band{stroke:#ffa42266}
+.dust-trace{stroke:#ffcf65;stroke-width:1.5;filter:drop-shadow(0 0 1px #361a00)}
+.dust-drawing{stroke:#ffcf80b3}
+.dust-stroke:is(:hover,:focus-visible) .dust-trace{stroke:#fff}
+.dust-stroke:is(:hover,:focus-visible) .dust-band{stroke:#ff524dbb}
+.dust-bar label.dust-level{display:flex;align-items:center;gap:8px;margin:0 8px;white-space:nowrap;min-width:0}
+.dust-level output{min-width:22px;text-align:right}
+.dust-dialog .dust-level input{width:clamp(70px,9vw,145px);min-width:40px}
+@media(max-height:820px){
+  .dust-dialog aside{padding:12px 16px}
+  .dust-dialog aside h3{margin-bottom:8px}
+  .dust-dialog aside h3:not(:first-child){margin-top:12px;padding-top:10px}
+  .dust-dialog aside .dust-switch{margin-bottom:6px}
+  .dust-dialog label,.dust-total{margin:9px 0}
+}
+
+.dust-compare {
+  width:100%;height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;
+  position:relative;touch-action:none;cursor:grab;background:#6a6a6a;user-select:none;
+}
+.dust-compare:active{cursor:grabbing}
+.dust-compare > div{position:relative;min-height:0;background:#161616;overflow:hidden}
+.dust-compare canvas {position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.dust-compare span,.dust-compare p {
+  position:absolute;top:12px;left:12px;background:#101010d6;color:#fff;
+  border-radius:5px;padding:5px 10px;font-size:12px;pointer-events:none
+}
+.dust-compare p {top:50%;left:50%;transform:translate(-50%,-50%)}
+.dust-bar small{color:#bdbdbd;margin-left:8px}
+.dust-dialog .dust-pixel[aria-pressed=true]{background:#49433b;color:#ffcf8a}
+.dust-candidates {position:absolute;inset:0;width:100%;height:100%;fill:none;pointer-events:none}
+.dust-candidate .dust-outline {
+  stroke:#8adeff;stroke-width:1.5;filter:drop-shadow(0 0 1.5px #000);
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.dust-candidate circle.dust-outline {pointer-events:all;cursor:pointer}
+.dust-candidate[data-held=true] .dust-outline{stroke:#ffad74;stroke-dasharray:4 2}
+.dust-candidate:is(:focus-visible,:hover,[data-active=true]) .dust-outline {
+  stroke:#fff;stroke-width:3;stroke-dasharray:none;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 4px #007edf)
+}
+.dust-dialog .dust-review-head,.dust-pager,.dust-kind,.dust-decisions{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dust-dialog .dust-review-head{margin-bottom:14px}
+.dust-dialog .dust-review-head h3{margin:0}
+.dust-pager{margin:14px 0;font-variant-numeric:tabular-nums}
+.dust-pager button{width:36px}
+.dust-kind{font-size:13px;margin-bottom:8px}
+.dust-dialog .dust-warning{color:#ffbb85}
+.dust-decisions{margin:12px 0}
+.dust-decisions button{flex:1}
+.dust-dialog .dust-approve{background:#ffcb80;border-color:#ffcb80;color:#281b09;font-weight:650}
+.dust-dialog .dust-approve:enabled:hover{background:#ffdb9f;color:#20180d}
+.dust-dialog .dust-review+.dust-total{padding-top:15px;border-top:1px solid #444}
+.dust-dialog .dust-total button{padding:4px 7px}
+.dust-dialog .dust-total{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1100px) {
+  .dust-work{grid-template-rows:minmax(0,1fr) auto}
+  .dust-bar{min-height:48px;flex-wrap:wrap;padding:5px 8px}
+  .dust-bar .dust-level{order:2;width:100%}
+}

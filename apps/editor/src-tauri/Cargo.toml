@@ -1,0 +1,41 @@
+[package]
+name = "photoframe-studio-desktop"
+version = "0.1.89"
+description = "PhotoFrame Studio Windows preview"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+autoexamples = false
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.5", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "=0.17.2"
+tempfile = "=3.27.0"
+uuid = { version = "1", features = ["v4"] }
+sha2 = "=0.10.9"
+native-helper-host = { path = "../../../packages/native-helper-host" }
+photoframe-lut = { path = "../../../packages/lut-core" }
+
+[features]
+native-harness = ["tauri/test", "dep:windows-sys"]
+pipeline-benchmark = []
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "=0.62.2", features = ["Win32_Graphics_DirectWrite", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_WindowsProgramming", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+windows-sys = { version = "=0.61.2", optional = true, features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_Diagnostics_ToolHelp"] }
+
+[[example]]
+name = "native_host_harness"
+required-features = ["native-harness"]
+
+[profile.release]
+strip = true
+codegen-units = 1
+lto = "thin"
+
+[workspace]

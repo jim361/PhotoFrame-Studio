@@ -1,0 +1,45 @@
+{
+  "catalog": "https://raw.pixls.us/json/getrepository.php?set=all",
+  "checked": "2026-11-05",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "purpose": "Small public compatibility and observational quality corpus; not a calibrated color reference",
+  "samples": [
+    {
+      "id": 2433,
+      "camera": "Blackmagic Pocket Cinema Camera",
+      "origin": "Camera CinemaDNG",
+      "bytes": 2302016,
+      "url": "https://raw.pixls.us/getfile.php/2433/nice/Blackmagic - Pocket Cinema Camera - 12bit (16:9).dng",
+      "sha256": "0ce97c657f9f1084cc25f313854bd1d1d8579a76f6b6bde2d2f19b5bceede4c4",
+      "localPath": "work/engine-research/camera-dng/sample-2433.dng"
+    },
+    {
+      "id": 7278,
+      "camera": "Sigma fp",
+      "origin": "Camera cinema mode 2K 12bit",
+      "bytes": 3244544,
+      "url": "https://raw.pixls.us/getfile.php/7278/nice/Sigma - fp - 12bit (16:9).DNG",
+      "sha256": "99bcffd118630af5cf5712eeac6832045420311fe258094e3489b94c8d51236a",
+      "localPath": "work/engine-research/public-raw/sample-7278.dng"
+    },
+    {
+      "id": 2649,
+      "camera": "Canon EOS 5D Mark III",
+      "origin": "Converted video: Magic Lantern 12bit lossless -> mlvmount -> digiKam lossless DNG; not camera-native DNG",
+      "bytes": 1831164,
+      "url": "https://raw.pixls.us/getfile.php/2649/nice/Canon - EOS 5D Mark III - 16bit (16:9).dng",
+      "sha256": "bc29ac8a37c800346749b9a5a1adc2722357f7f0e49df05a7104454881604b92",
+      "localPath": "work/engine-research/public-raw/sample-2649.dng"
+    },
+    {
+      "id": 1327,
+      "camera": "Canon PowerShot A410",
+      "origin": "CHDK 1.5.0 third-party firmware, 10bit; not factory-native DNG",
+      "bytes": 4219200,
+      "url": "https://raw.pixls.us/getfile.php/1327/nice/Canon - Canon PowerShot A410 - 10bit 10bit CHDK ver. 1.5.0 (4:3).DNG",
+      "sha256": "f0d2fe47507fadf50008bddbc6bd2c5e39fddbe90cca6bca72dd360fa0e0eb38",
+      "localPath": "work/engine-research/camera-dng/sample-1327.dng"
+    }
+  ]
+}

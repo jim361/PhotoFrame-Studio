@@ -1,0 +1,195 @@
+{
+  "started_utc": "2026-12-03T10:24:22+00:00",
+  "environment": {
+    "system": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "13th Gen Intel(R) Core(TM) i5-13600KF",
+    "logical_cpus": 20,
+    "python": "3.12.10",
+    "node": "v22.23.2",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2",
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "git_head": "5b9cb9369baff57fe3bcefba844c68ac6b56e5b2",
+    "git_status": "?? apps/editor/src/filmLook.ts\n?? benchmarks/\n?? packages/lut-core/"
+  },
+  "warmup": 2,
+  "runs": 5,
+  "hashes": {
+    "apps/editor/src/filmLook.ts": "9d11db9ab7e4bca09bdd182202bf0fa2235a7104592a4e50a182dca8f3ad4c6b",
+    "apps/editor/src-tauri/resources/native/native_helper.exe": "06782b2d95d22b93b4e3de881ed176b098cdbc65ecb11f2a206042947787b3ba",
+    "benchmarks/fixtures/film-look-source.mjs": "3fa1e437e05216a8b451d061d6ec8ced6303faa95ccdba5da8c9de4446a0e6af",
+    "benchmarks/fixtures/generate.mjs": "79601eb98d961f98818baea21c92273204feb04a54e2070b7737091efcd93d00",
+    "benchmarks/fixtures/golden-manifest.json": "b5aa485cd27bba98f6e91bf573f84a819f9d9d73d6f4962d12ab1b848a7ffdb0",
+    "benchmarks/measure-ts.mjs": "abb2e7f12e48ea274aa4b2cb9258469cb538893c6fb4771cd437e49ecba1c248",
+    "benchmarks/run.py": "ef66203632896097bfabd9499761d1727719f859aea1587273b7c073e5503f0f",
+    "package-lock.json": "69ee539cdeb7e108bc084c058a5f2f7ba03043a04facd361c5b453d17422df0e",
+    "packages/lightcraft-bridge/pkg/lightcraft_bridge_bg.wasm": "44db3ada962f28e15c4dac58529eba9a4f89d50cb8466ed9fc23ad20822743c9",
+    "packages/lut-core/Cargo.lock": "8a9194e0eb750dc3e53ca3be988654cdfd7e6b5eeecd1cb44e4a79a00aa29c03",
+    "packages/lut-core/examples/measure.rs": "c9250f020af4765c745ba11930b71249751a160b18754e81306044c38c207bcf",
+    "packages/lut-core/src/lib.rs": "0c5bb8719e3acfbf5397cc23398194ae954ca1515b4a85753526a201edc30fd1",
+    "packages/lut-core/tests/accuracy.rs": "f06fac3cefa87fa178f96e530131740a590f352300e8808fd5b6127f26909e97",
+    "packages/lut-core/tests/product_golden.rs": "b77e124a0c1460acd8a2e922e4b1b923d3fbac16460102f543b70ac15b49d255"
+  },
+  "rust_executable_sha256": "782f7ff207dc04668dcf392ab8ea707f7c9354d02e72c0db9e89bdd79024ee68",
+  "fixture_log": "(node:47320) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\nmanifest 일치 및 파일 재생성 (73개 골든 케이스, 90개 파일, 137832137바이트)",
+  "test_log": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s\n     Running unittests src\\lib.rs (work\\lut-spec\\target\\debug\\deps\\photoframe_lut-c575d3122d0178f1.exe)\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n     Running tests\\accuracy.rs (work\\lut-spec\\target\\debug\\deps\\accuracy-b9da62c0929ca610.exe)\n\nrunning 3 tests\nPARSER_REJECTIONS cases=23\ntest cube_rejects_invalid_dimensions_headers_rows_and_domains ... ok\nF64_REFERENCE cases_u8=2187 cases_u16=2187 max_u8=0 max_u16=0\ntest nonlinear_cube_matches_independent_f64_at_nodes_boundaries_and_outside_domain ... ok\nIDENTITY_ALPHA u8_codes=256 u16_codes=65536 max_error=0\ntest identity_zero_strength_and_alpha_are_exact_for_all_codes ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s\n\n     Running tests\\product_golden.rs (work\\lut-spec\\target\\debug\\deps\\product_golden-363cc48ed104284b.exe)\n\nrunning 1 test\nPRODUCT_GOLDEN looks=6 cases=73 channels_u8=5241648 channels_u16=1341648 max_u8=0 max_u16=0\ntest typescript_product_goldens_match_every_channel ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s\n\n   Doc-tests photoframe_lut\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  "build_log": "Finished `release` profile [optimized] target(s) in 0.02s",
+  "cases": [
+    {
+      "image": "gradient-12mp.ppm",
+      "image_sha256": "fb253224e6b3e94de169024b2f1d77fa27c20b448cd91ace719beb12114d91d0",
+      "cube": "look-33.cube",
+      "cube_sha256": "b3677ef681b2ec5841f2d2ae872088337e785af8f76a3b29631e4669ec1caf75",
+      "size": 33,
+      "engine_order": [
+        "ts",
+        "rust"
+      ],
+      "ts": {
+        "width": 4000,
+        "height": 3000,
+        "milliseconds": [
+          715.7993999999999,
+          714.9955,
+          716.5449999999996,
+          719.0015000000003,
+          717.2743
+        ],
+        "peak_working_set_bytes": 141688832,
+        "output_bytes": 36000000,
+        "output_sha256": "5c95e167458a3468d823bd5bdc7e2301d5b0a454103f6cd6687f7111e038bc12"
+      },
+      "rust": {
+        "width": 4000,
+        "height": 3000,
+        "milliseconds": [
+          233.1774,
+          234.0267,
+          231.3175,
+          231.27229999999997,
+          233.58689999999999
+        ],
+        "peak_working_set_bytes": 78524416,
+        "output_bytes": 36000000,
+        "output_sha256": "5c95e167458a3468d823bd5bdc7e2301d5b0a454103f6cd6687f7111e038bc12"
+      }
+    },
+    {
+      "image": "gradient-12mp.ppm",
+      "image_sha256": "fb253224e6b3e94de169024b2f1d77fa27c20b448cd91ace719beb12114d91d0",
+      "cube": "look-65.cube",
+      "cube_sha256": "391b90b9accd65e38da6ec30f4a3318938b83aba8866bc012b3191c0fedd662b",
+      "size": 65,
+      "engine_order": [
+        "rust",
+        "ts"
+      ],
+      "rust": {
+        "width": 4000,
+        "height": 3000,
+        "milliseconds": [
+          234.1253,
+          233.9565,
+          232.8934,
+          233.1632,
+          233.3055
+        ],
+        "peak_working_set_bytes": 81764352,
+        "output_bytes": 36000000,
+        "output_sha256": "7352b979ef4ac3f5d2a8350c8d5b7fe6c649e9ef5d52d4d4c214fc17bb3617aa"
+      },
+      "ts": {
+        "width": 4000,
+        "height": 3000,
+        "milliseconds": [
+          721.7063,
+          712.7085000000002,
+          719.9542999999999,
+          719.5920999999998,
+          722.1338999999998
+        ],
+        "peak_working_set_bytes": 191123456,
+        "output_bytes": 36000000,
+        "output_sha256": "7352b979ef4ac3f5d2a8350c8d5b7fe6c649e9ef5d52d4d4c214fc17bb3617aa"
+      }
+    },
+    {
+      "image": "gradient-24mp.ppm",
+      "image_sha256": "c5061df507fb2d2b928a6de0957828591c3fa53979241576cb42316c852d1443",
+      "cube": "look-33.cube",
+      "cube_sha256": "b3677ef681b2ec5841f2d2ae872088337e785af8f76a3b29631e4669ec1caf75",
+      "size": 33,
+      "engine_order": [
+        "ts",
+        "rust"
+      ],
+      "ts": {
+        "width": 6000,
+        "height": 4000,
+        "milliseconds": [
+          1446.7575000000002,
+          1454.4121000000005,
+          1440.0259999999998,
+          1455.4273999999996,
+          1444.7421999999988
+        ],
+        "peak_working_set_bytes": 212828160,
+        "output_bytes": 72000000,
+        "output_sha256": "345c764269cc962b92a8232d5af020a1f452addff7146a187d795d6eebd2e5b4"
+      },
+      "rust": {
+        "width": 6000,
+        "height": 4000,
+        "milliseconds": [
+          470.2435,
+          464.6343,
+          467.4636,
+          466.3348,
+          470.4666
+        ],
+        "peak_working_set_bytes": 150470656,
+        "output_bytes": 72000000,
+        "output_sha256": "345c764269cc962b92a8232d5af020a1f452addff7146a187d795d6eebd2e5b4"
+      }
+    },
+    {
+      "image": "gradient-24mp.ppm",
+      "image_sha256": "c5061df507fb2d2b928a6de0957828591c3fa53979241576cb42316c852d1443",
+      "cube": "look-65.cube",
+      "cube_sha256": "391b90b9accd65e38da6ec30f4a3318938b83aba8866bc012b3191c0fedd662b",
+      "size": 65,
+      "engine_order": [
+        "rust",
+        "ts"
+      ],
+      "rust": {
+        "width": 6000,
+        "height": 4000,
+        "milliseconds": [
+          462.1674,
+          465.3766,
+          462.8209,
+          461.3078,
+          466.2629
+        ],
+        "peak_working_set_bytes": 153767936,
+        "output_bytes": 72000000,
+        "output_sha256": "789c9a671418170832f7ce1d65c7c04378872e2f820741a38c09d4fa30279525"
+      },
+      "ts": {
+        "width": 6000,
+        "height": 4000,
+        "milliseconds": [
+          1442.0946,
+          1444.4352,
+          1442.4651000000003,
+          1443.4103000000005,
+          1439.7350999999999
+        ],
+        "peak_working_set_bytes": 259682304,
+        "output_bytes": 72000000,
+        "output_sha256": "789c9a671418170832f7ce1d65c7c04378872e2f820741a38c09d4fa30279525"
+      }
+    }
+  ]
+}

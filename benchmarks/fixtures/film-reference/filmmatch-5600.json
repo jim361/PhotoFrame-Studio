@@ -1,0 +1,57 @@
+{
+  "scene": "FilmMatch 5600 K chart | Kodak 500T and physical 2383 print",
+  "provenance": "https://www.film-match.com/ held-out 5600 K chart. Public untagged web JPEGs evaluated as display sRGB. The reference is the 2383 print presentation. PhotoFrame output is its existing 500T-inspired display look, with no separate 2383 print model. Crops were chosen at corresponding 24x24 RGB8 patch centers before reading color differences. The black patch is occluded in the print and excluded.",
+  "images": {
+    "reference": {
+      "file": "reference.jpg",
+      "untaggedSpace": "srgb",
+      "url": "https://images.squarespace-cdn.com/content/v1/633bde64e432a20b1cfb848d/358eb55f-f1ec-48d0-9ec1-48bfa6220093/Validations_1.464.1.jpg?format=1500w",
+      "sha256": "6eb7185123aee68b4004ef523eca846180b8f175f4e3e8c2e36dfe0e68d32bc1"
+    },
+    "digital": {
+      "file": "photo-frame/neutral.png",
+      "untaggedSpace": "srgb"
+    },
+    "photoframe": {
+      "file": "photo-frame/kodak-vision3-500t-v1.png",
+      "untaggedSpace": "srgb"
+    },
+    "web-digital": {
+      "file": "digital.jpg",
+      "untaggedSpace": "srgb",
+      "url": "https://images.squarespace-cdn.com/content/v1/633bde64e432a20b1cfb848d/e87fb68e-a39b-4b7f-a177-da327769b5f6/Validations_2.9.1.jpg?format=1500w",
+      "sha256": "2898706c1e3656e1a5587dfd696f10bce8c4239d001539a720205e34dc7a71a1"
+    },
+    "filmmatch": {
+      "file": "filmmatch.jpg",
+      "untaggedSpace": "srgb",
+      "url": "https://images.squarespace-cdn.com/content/v1/633bde64e432a20b1cfb848d/a027ddb0-b9ee-43eb-857a-4086a8317d30/Validations_2.8.1.jpg?format=1500w",
+      "sha256": "21708da2b5ade040dfdb4263665cb6522e5d890948aaa9e64d6cdbeeb71ffcce"
+    }
+  },
+  "patches": [
+    {"id": "dark skin", "boxes": {"digital": [440, 236, 24, 24], "web-digital": [440, 236, 24, 24], "photoframe": [440, 236, 24, 24], "reference": [490, 282, 24, 24], "filmmatch": [440, 238, 24, 24]}},
+    {"id": "light skin", "boxes": {"digital": [556, 236, 24, 24], "web-digital": [556, 236, 24, 24], "photoframe": [556, 236, 24, 24], "reference": [582, 282, 24, 24], "filmmatch": [556, 238, 24, 24]}},
+    {"id": "blue sky", "boxes": {"digital": [674, 236, 24, 24], "web-digital": [674, 236, 24, 24], "photoframe": [674, 236, 24, 24], "reference": [676, 282, 24, 24], "filmmatch": [674, 238, 24, 24]}},
+    {"id": "foliage", "boxes": {"digital": [790, 236, 24, 24], "web-digital": [790, 236, 24, 24], "photoframe": [790, 236, 24, 24], "reference": [764, 282, 24, 24], "filmmatch": [790, 238, 24, 24]}},
+    {"id": "blue flower", "boxes": {"digital": [906, 236, 24, 24], "web-digital": [906, 236, 24, 24], "photoframe": [906, 236, 24, 24], "reference": [858, 282, 24, 24], "filmmatch": [906, 238, 24, 24]}},
+    {"id": "bluish green", "boxes": {"digital": [1022, 236, 24, 24], "web-digital": [1022, 236, 24, 24], "photoframe": [1022, 236, 24, 24], "reference": [946, 282, 24, 24], "filmmatch": [1022, 238, 24, 24]}},
+    {"id": "orange", "boxes": {"digital": [440, 350, 24, 24], "web-digital": [440, 350, 24, 24], "photoframe": [440, 350, 24, 24], "reference": [490, 368, 24, 24], "filmmatch": [440, 350, 24, 24]}},
+    {"id": "purplish blue", "boxes": {"digital": [556, 350, 24, 24], "web-digital": [556, 350, 24, 24], "photoframe": [556, 350, 24, 24], "reference": [582, 368, 24, 24], "filmmatch": [556, 350, 24, 24]}},
+    {"id": "moderate red", "boxes": {"digital": [674, 350, 24, 24], "web-digital": [674, 350, 24, 24], "photoframe": [674, 350, 24, 24], "reference": [676, 368, 24, 24], "filmmatch": [674, 350, 24, 24]}},
+    {"id": "purple", "boxes": {"digital": [790, 350, 24, 24], "web-digital": [790, 350, 24, 24], "photoframe": [790, 350, 24, 24], "reference": [764, 368, 24, 24], "filmmatch": [790, 350, 24, 24]}},
+    {"id": "yellow green", "boxes": {"digital": [906, 350, 24, 24], "web-digital": [906, 350, 24, 24], "photoframe": [906, 350, 24, 24], "reference": [858, 368, 24, 24], "filmmatch": [906, 350, 24, 24]}},
+    {"id": "orange yellow", "boxes": {"digital": [1022, 350, 24, 24], "web-digital": [1022, 350, 24, 24], "photoframe": [1022, 350, 24, 24], "reference": [946, 368, 24, 24], "filmmatch": [1022, 350, 24, 24]}},
+    {"id": "blue", "boxes": {"digital": [440, 464, 24, 24], "web-digital": [440, 464, 24, 24], "photoframe": [440, 464, 24, 24], "reference": [490, 456, 24, 24], "filmmatch": [440, 464, 24, 24]}},
+    {"id": "green", "boxes": {"digital": [556, 464, 24, 24], "web-digital": [556, 464, 24, 24], "photoframe": [556, 464, 24, 24], "reference": [582, 456, 24, 24], "filmmatch": [556, 464, 24, 24]}},
+    {"id": "red", "boxes": {"digital": [674, 464, 24, 24], "web-digital": [674, 464, 24, 24], "photoframe": [674, 464, 24, 24], "reference": [676, 456, 24, 24], "filmmatch": [674, 464, 24, 24]}},
+    {"id": "yellow", "boxes": {"digital": [790, 464, 24, 24], "web-digital": [790, 464, 24, 24], "photoframe": [790, 464, 24, 24], "reference": [764, 456, 24, 24], "filmmatch": [790, 464, 24, 24]}},
+    {"id": "magenta", "boxes": {"digital": [906, 464, 24, 24], "web-digital": [906, 464, 24, 24], "photoframe": [906, 464, 24, 24], "reference": [858, 456, 24, 24], "filmmatch": [906, 464, 24, 24]}},
+    {"id": "cyan", "boxes": {"digital": [1022, 464, 24, 24], "web-digital": [1022, 464, 24, 24], "photoframe": [1022, 464, 24, 24], "reference": [946, 456, 24, 24], "filmmatch": [1022, 464, 24, 24]}},
+    {"id": "white", "boxes": {"digital": [440, 572, 24, 24], "web-digital": [440, 572, 24, 24], "photoframe": [440, 572, 24, 24], "reference": [490, 546, 24, 24], "filmmatch": [440, 576, 24, 24]}},
+    {"id": "neutral 8", "boxes": {"digital": [556, 572, 24, 24], "web-digital": [556, 572, 24, 24], "photoframe": [556, 572, 24, 24], "reference": [582, 546, 24, 24], "filmmatch": [556, 576, 24, 24]}},
+    {"id": "neutral 6.5", "boxes": {"digital": [674, 572, 24, 24], "web-digital": [674, 572, 24, 24], "photoframe": [674, 572, 24, 24], "reference": [676, 546, 24, 24], "filmmatch": [674, 576, 24, 24]}},
+    {"id": "neutral 5", "boxes": {"digital": [790, 572, 24, 24], "web-digital": [790, 572, 24, 24], "photoframe": [790, 572, 24, 24], "reference": [764, 546, 24, 24], "filmmatch": [790, 576, 24, 24]}},
+    {"id": "neutral 3.5", "boxes": {"digital": [906, 572, 24, 24], "web-digital": [906, 572, 24, 24], "photoframe": [906, 572, 24, 24], "reference": [858, 546, 24, 24], "filmmatch": [906, 576, 24, 24]}}
+  ]
+}

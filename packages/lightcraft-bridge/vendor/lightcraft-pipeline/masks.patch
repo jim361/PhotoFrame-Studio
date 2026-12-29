@@ -1,0 +1,41 @@
+--- a/src/masks.rs
++++ b/src/masks.rs
+@@ -7,7 +7,7 @@
+ //! (DNG semantic masks, e.g. iPhone ProRAW's) when it has a matching one, else a heuristic.
+ 
+ use lightcraft_develop::{BrushStroke, LocalAdjustments, Mask, MaskComponent, MaskOp, MaskShape, SegMask};
+-use lightcraft_geom::{Orientation, Point};
++use lightcraft_geom::{Homography, Orientation, Point};
+ use lightcraft_raster::{Image, Plane, Rgb32f};
+ use std::sync::{Arc, Weak};
+ 
+@@ -1445,6 +1445,29 @@
+     if w == 0 || h == 0 {
+         return Some(());
+     }
++    if !strokes.is_empty()
++        && strokes.iter().all(|s| !s.auto_mask)
++        && frame.mask_warp().is_some_and(|warp| warp.persp != Homography::IDENTITY)
++    {
++        // Stamp and compose paint/erase before perspective; moving dab centres alone keeps the
++        // wrong radii and spacing. Guided strokes need the output guide and keep their path.
++        let (sw, sh) = (frame.ow as usize, frame.oh as usize);
++        let source = Frame { crop: Default::default(), flip_h: false, flip_v: false, warp: None, view: None, ..frame.clone() };
++        let mut alpha = Plane::new(sw, sh);
++        rasterize_brush(strokes, &source, None, &mut alpha)?;
++        let map = frame.out_to_mask(w, h);
++        for_rows(&mut out.data, w, |y, row| {
++            for (x, value) in row.iter_mut().enumerate() {
++                let q = map.apply(Point::new(x as f64 + 0.5, y as f64 + 0.5));
++                *value = if (0.0..=1.0).contains(&q.x) && (0.0..=1.0).contains(&q.y) {
++                    bilinear(&alpha, (q.x * frame.ow) as f32, (q.y * frame.oh) as f32)
++                } else {
++                    0.0
++                };
++            }
++        });
++        return Some(());
++    }
+     // one dab budget for the whole mask, as the GPU path keeps: a stroke's own cap alone let a
+     // thousand far-flung two-point strokes build and stamp a billion dabs
+     let mut room = MAX_STROKE_DABS;

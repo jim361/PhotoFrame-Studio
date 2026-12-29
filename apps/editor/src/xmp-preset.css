@@ -1,0 +1,28 @@
+.xmp-anchor { position: relative; }
+.edit-actions > .xmp-open { font-size: 11px; }
+.xmp-controls {
+  position: absolute; z-index: 5; inset: 100% 6px auto; padding: 12px;
+  max-height: min(55vh, 34rem); overflow-y: auto; overflow-wrap: anywhere;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 8px 24px #0008; color: #eee; font-size: 12px; line-height: 1.5;
+}
+.xmp-controls h2 { margin: 0 0 8px; font-size: 15px; }
+.xmp-report { max-height: min(25vh, 15rem); overflow-y: auto; overscroll-behavior: contain; }
+.xmp-report dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; }
+.xmp-report dd { margin: 0; }
+.xmp-report h3 { margin: 8px 0 2px; font-size: inherit; }
+.xmp-report ul { margin: 0 0 6px; padding-left: 18px; }
+.xmp-ack, .xmp-intensity, .xmp-buttons { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.xmp-intensity input { flex: 1; min-width: 0; }
+.xmp-buttons { flex-wrap: wrap; }
+.xmp-buttons button { font-size: inherit; }
+.xmp-controls p { margin: 6px 0 0; }
+.preset-library h3 { margin: 8px 0 2px; font-size: inherit; }
+.preset-library ul { margin: 0; padding: 0; list-style: none; }
+.preset-library li, .preset-import { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.preset-import { flex-wrap: wrap; margin-top: 8px; }
+.preset-import input { max-width: 100%; }
+.preset-library .preset-select { flex: 1; min-width: 0; white-space: normal; text-align: left; }
+.preset-select small { display: block; overflow-wrap: anywhere; }
+.preset-library .xmp-report ul { padding-left: 18px; list-style: disc; }
+.preset-library .xmp-report li { display: list-item; }

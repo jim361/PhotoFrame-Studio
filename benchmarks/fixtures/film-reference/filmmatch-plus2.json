@@ -1,0 +1,61 @@
+{
+  "scene": "FilmMatch 3200 K, +2 stops",
+  "provenance": "https://www.film-match.com/ held-out 3200 K, +2 stops. The reference is the published 500T and physical 2383 print web image. Public untagged JPEGs evaluated as display sRGB. Patch centers were selected using grayscale contact sheets. Candidate frozen after using a separate training scene.",
+  "images": {
+    "reference": {
+      "file": "reference.jpg",
+      "untaggedSpace": "srgb",
+      "url": "https://images.squarespace-cdn.com/content/v1/633bde64e432a20b1cfb848d/fb97b637-af8c-4343-bd22-401d17458ff3/Validations_1.470.1.jpg?format=1500w",
+      "sha256": "53930a86c8bbb8b7ccb6f8da9091a8b05f698da5699edd05d428909b42c73902"
+    },
+    "digital": {
+      "file": "proof-final/neutral.png",
+      "untaggedSpace": "srgb"
+    },
+    "photoframe": {
+      "file": "proof-final/kodak-vision3-500t-v1.png",
+      "untaggedSpace": "srgb"
+    },
+    "candidate": {
+      "file": "proof-final/kodak-vision3-500t-2383-v1.png",
+      "untaggedSpace": "srgb"
+    },
+    "web-digital": {
+      "file": "digital.jpg",
+      "untaggedSpace": "srgb",
+      "url": "https://images.squarespace-cdn.com/content/v1/633bde64e432a20b1cfb848d/28c74897-115d-4798-88d4-f954ea0848b9/Validations_2.15.1.jpg?format=1500w",
+      "sha256": "1e62351daaca5e4a60bd23a9279538cd4648957aed5e58b79162ae7c9f892f87"
+    },
+    "filmmatch": {
+      "file": "filmmatch.jpg",
+      "untaggedSpace": "srgb",
+      "url": "https://images.squarespace-cdn.com/content/v1/633bde64e432a20b1cfb848d/989dc9ea-386c-4ebe-bf26-26f4ef24ae95/Validations_2.14.1.jpg?format=1500w",
+      "sha256": "6cc2607d4712889da56e51b353bbeba8b499bbc59305e8a08e916be3912e28de"
+    }
+  },
+  "patches": [
+    {"id": "dark skin", "boxes": {"reference": [464, 280, 24, 24], "digital": [440, 232, 24, 24], "photoframe": [440, 232, 24, 24], "candidate": [440, 232, 24, 24], "web-digital": [440, 232, 24, 24], "filmmatch": [440, 232, 24, 24]}},
+    {"id": "light skin", "boxes": {"reference": [558, 280, 24, 24], "digital": [556, 232, 24, 24], "photoframe": [556, 232, 24, 24], "candidate": [556, 232, 24, 24], "web-digital": [556, 232, 24, 24], "filmmatch": [556, 232, 24, 24]}},
+    {"id": "blue sky", "boxes": {"reference": [644, 280, 24, 24], "digital": [674, 232, 24, 24], "photoframe": [674, 232, 24, 24], "candidate": [674, 232, 24, 24], "web-digital": [674, 232, 24, 24], "filmmatch": [674, 232, 24, 24]}},
+    {"id": "foliage", "boxes": {"reference": [736, 280, 24, 24], "digital": [790, 232, 24, 24], "photoframe": [790, 232, 24, 24], "candidate": [790, 232, 24, 24], "web-digital": [790, 232, 24, 24], "filmmatch": [790, 232, 24, 24]}},
+    {"id": "blue flower", "boxes": {"reference": [828, 280, 24, 24], "digital": [906, 232, 24, 24], "photoframe": [906, 232, 24, 24], "candidate": [906, 232, 24, 24], "web-digital": [906, 232, 24, 24], "filmmatch": [906, 232, 24, 24]}},
+    {"id": "bluish green", "boxes": {"reference": [918, 280, 24, 24], "digital": [1022, 232, 24, 24], "photoframe": [1022, 232, 24, 24], "candidate": [1022, 232, 24, 24], "web-digital": [1022, 232, 24, 24], "filmmatch": [1022, 232, 24, 24]}},
+    {"id": "orange", "boxes": {"reference": [464, 366, 24, 24], "digital": [440, 342, 24, 24], "photoframe": [440, 342, 24, 24], "candidate": [440, 342, 24, 24], "web-digital": [440, 342, 24, 24], "filmmatch": [440, 342, 24, 24]}},
+    {"id": "purplish blue", "boxes": {"reference": [558, 366, 24, 24], "digital": [556, 342, 24, 24], "photoframe": [556, 342, 24, 24], "candidate": [556, 342, 24, 24], "web-digital": [556, 342, 24, 24], "filmmatch": [556, 342, 24, 24]}},
+    {"id": "moderate red", "boxes": {"reference": [644, 366, 24, 24], "digital": [674, 342, 24, 24], "photoframe": [674, 342, 24, 24], "candidate": [674, 342, 24, 24], "web-digital": [674, 342, 24, 24], "filmmatch": [674, 342, 24, 24]}},
+    {"id": "purple", "boxes": {"reference": [736, 366, 24, 24], "digital": [790, 342, 24, 24], "photoframe": [790, 342, 24, 24], "candidate": [790, 342, 24, 24], "web-digital": [790, 342, 24, 24], "filmmatch": [790, 342, 24, 24]}},
+    {"id": "yellow green", "boxes": {"reference": [828, 366, 24, 24], "digital": [906, 342, 24, 24], "photoframe": [906, 342, 24, 24], "candidate": [906, 342, 24, 24], "web-digital": [906, 342, 24, 24], "filmmatch": [906, 342, 24, 24]}},
+    {"id": "orange yellow", "boxes": {"reference": [918, 366, 24, 24], "digital": [1022, 342, 24, 24], "photoframe": [1022, 342, 24, 24], "candidate": [1022, 342, 24, 24], "web-digital": [1022, 342, 24, 24], "filmmatch": [1022, 342, 24, 24]}},
+    {"id": "blue", "boxes": {"reference": [464, 452, 24, 24], "digital": [440, 454, 24, 24], "photoframe": [440, 454, 24, 24], "candidate": [440, 454, 24, 24], "web-digital": [440, 454, 24, 24], "filmmatch": [440, 456, 24, 24]}},
+    {"id": "green", "boxes": {"reference": [558, 452, 24, 24], "digital": [556, 454, 24, 24], "photoframe": [556, 454, 24, 24], "candidate": [556, 454, 24, 24], "web-digital": [556, 454, 24, 24], "filmmatch": [556, 456, 24, 24]}},
+    {"id": "red", "boxes": {"reference": [644, 452, 24, 24], "digital": [674, 454, 24, 24], "photoframe": [674, 454, 24, 24], "candidate": [674, 454, 24, 24], "web-digital": [674, 454, 24, 24], "filmmatch": [674, 456, 24, 24]}},
+    {"id": "yellow", "boxes": {"reference": [736, 452, 24, 24], "digital": [790, 454, 24, 24], "photoframe": [790, 454, 24, 24], "candidate": [790, 454, 24, 24], "web-digital": [790, 454, 24, 24], "filmmatch": [790, 456, 24, 24]}},
+    {"id": "magenta", "boxes": {"reference": [828, 452, 24, 24], "digital": [906, 454, 24, 24], "photoframe": [906, 454, 24, 24], "candidate": [906, 454, 24, 24], "web-digital": [906, 454, 24, 24], "filmmatch": [906, 456, 24, 24]}},
+    {"id": "cyan", "boxes": {"reference": [918, 452, 24, 24], "digital": [1022, 454, 24, 24], "photoframe": [1022, 454, 24, 24], "candidate": [1022, 454, 24, 24], "web-digital": [1022, 454, 24, 24], "filmmatch": [1022, 456, 24, 24]}},
+    {"id": "white", "boxes": {"reference": [464, 538, 24, 24], "digital": [440, 566, 24, 24], "photoframe": [440, 566, 24, 24], "candidate": [440, 566, 24, 24], "web-digital": [440, 566, 24, 24], "filmmatch": [440, 568, 24, 24]}},
+    {"id": "neutral 8", "boxes": {"reference": [558, 538, 24, 24], "digital": [556, 566, 24, 24], "photoframe": [556, 566, 24, 24], "candidate": [556, 566, 24, 24], "web-digital": [556, 566, 24, 24], "filmmatch": [556, 568, 24, 24]}},
+    {"id": "neutral 6.5", "boxes": {"reference": [644, 538, 24, 24], "digital": [674, 566, 24, 24], "photoframe": [674, 566, 24, 24], "candidate": [674, 566, 24, 24], "web-digital": [674, 566, 24, 24], "filmmatch": [674, 568, 24, 24]}},
+    {"id": "neutral 5", "boxes": {"reference": [736, 538, 24, 24], "digital": [790, 566, 24, 24], "photoframe": [790, 566, 24, 24], "candidate": [790, 566, 24, 24], "web-digital": [790, 566, 24, 24], "filmmatch": [790, 568, 24, 24]}},
+    {"id": "neutral 3.5", "boxes": {"reference": [828, 538, 24, 24], "digital": [906, 566, 24, 24], "photoframe": [906, 566, 24, 24], "candidate": [906, 566, 24, 24], "web-digital": [906, 566, 24, 24], "filmmatch": [906, 568, 24, 24]}}
+  ]
+}

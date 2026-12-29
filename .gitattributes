@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# Film look identities include the exact generated LUT bytes.
+apps/editor/public/film-luts/*.cube -text
+apps/editor/src/filmCatalogData.ts text eol=lf
+*.png binary
+# Preserve upstream license bytes to match dependency-sources.json checksums.
+packages/lightcraft-bridge/licenses/** -text
+packages/lightcraft-bridge/vendor/** -text

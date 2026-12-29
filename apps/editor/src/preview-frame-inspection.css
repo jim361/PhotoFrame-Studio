@@ -1,0 +1,48 @@
+.preview-frame-detail {
+  width: min(calc(100% - 32px), 760px);
+  max-height: clamp(88px, 16vh, 140px);
+  flex-shrink: 0;
+  align-self: center;
+  margin: 4px 0 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: #171717;
+  border: 1px solid #414141;
+  border-radius: 4px;
+}
+
+.preview-frame-detail canvas { display: block; height: auto; }
+.preview-frame-detail > span { display: block; padding: 8px 12px; color: var(--muted); font-size: 12px; }
+
+.preview-frame-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: #191919;
+  border: 1px solid #414141;
+  border-radius: 5px;
+}
+
+.preview-frame-views button,
+.preview-frame-detail-toggle {
+  min-height: 28px;
+  min-width: 0;
+  padding: 0 8px;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.preview-frame-detail-toggle { border: 1px solid #414141; }
+.preview-frame-detail-toggle[aria-pressed="true"],
+.preview-frame-views button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--pressed);
+}
+
+.preview .preview-frame-detail:focus-visible,
+.preview .preview-frame-views button:focus-visible,
+.preview .preview-frame-detail-toggle:focus-visible { outline-color: var(--accent); }

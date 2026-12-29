@@ -1,0 +1,88 @@
+.lc-controls button.crop-open {
+  width:calc(100% - 34px);margin:0 17px 12px;display:flex;align-items:center;gap:8px;
+  padding:10px;color:#fff;border:1px solid #5b554c;border-radius:6px;background:#383530;font-weight:600;
+}
+.lc-controls button.crop-open:hover {background:#45413b;border-color:#907957}
+.crop-open span {margin-left:auto;font-size:11px;color:#d5d1cb;font-weight:400}
+.crop-open svg:first-child {color:var(--accent)}
+dialog.crop-dialog {
+  position:fixed;inset:0;margin:auto;width:min(1540px,96vw);height:min(1080px,94vh);
+  max-width:none;max-height:none;padding:0;overflow:hidden;
+  background:#292929;color:#eee;border:1px solid #505050;border-radius:12px;
+  box-shadow:0 20px 80px #0009;font-size:13px;
+}
+dialog.crop-dialog[open] {display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:52px minmax(0,1fr) 58px}
+.crop-dialog::backdrop {background:#000a}
+.crop-dialog button {
+  display:inline-flex;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:32px;
+  color:#e6e6e6;font-size:12px;background:#363636;border:1px solid #555;border-radius:5px;
+  padding:5px 8px;cursor:pointer;line-height:1.35;white-space:nowrap;
+}
+.crop-dialog button:enabled:hover {background:#484848;color:#fff}
+.crop-dialog button[aria-pressed=true],.crop-dialog button.crop-auto {background:#473e31;border-color:#836943;color:#ffcf8a}
+.crop-dialog button:disabled {opacity:.45;cursor:default}
+.crop-dialog :is(button,input):focus-visible {outline:2px solid #ffca7a;outline-offset:2px}
+.crop-dialog header,.crop-dialog footer,.crop-info {display:flex;align-items:center;gap:10px;min-width:0;padding:0 18px}
+.crop-dialog header,.crop-dialog footer {grid-column:1/-1}
+.crop-dialog header {border-bottom:1px solid #151515}
+.crop-dialog header h2 {font-size:15px;font-weight:650;white-space:nowrap;margin:0}
+.crop-dialog header>svg {color:#ffcb80;flex:none}
+.crop-dialog header span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#aaa;margin-left:6px}
+.crop-dialog header button,.crop-dialog footer button:first-child {border-color:transparent;background:none;padding:5px 7px}
+.crop-dialog header button {margin-left:auto}
+.crop-dialog footer {border-top:1px solid #141414}
+.crop-dialog footer button:first-child {margin-right:auto;color:#ccc}
+.crop-dialog footer button {min-width:76px;height:34px}
+.crop-dialog footer .crop-apply {background:#ffcb80;color:#24190b;border-color:#ffcb80;font-weight:700}
+.crop-dialog footer .crop-apply:enabled:hover {background:#ffda9f;color:#211608}
+.crop-dialog aside {padding:20px 18px;overflow-y:auto;min-height:0;border-left:1px solid #111;scrollbar-width:thin}
+.crop-dialog fieldset {border:none;margin:0;padding:0;min-width:0}
+.crop-dialog fieldset + fieldset {margin-top:23px}
+.crop-dialog legend {padding:0 0 12px;width:100%;font-size:13px;font-weight:650}
+.crop-dialog fieldset + fieldset legend {border-top:1px solid #414141;padding-top:19px}
+.crop-ratios,.crop-options,.crop-actions,.crop-fine {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.crop-actions {grid-template-columns:1fr 1fr}
+.crop-dialog label {display:grid;grid-template-columns:1fr auto;gap:7px;margin:17px 0 9px;font-size:12px}
+.crop-dialog output {color:#ffce89;font-variant-numeric:tabular-nums}
+.crop-dialog input[type=range] {grid-column:1/-1;accent-color:#ffca7a;width:100%;margin:2px 0;height:16px;cursor:ew-resize}
+.crop-fine button {min-height:26px;background:#313131;color:#ccc;border-color:#474747}
+.crop-work {display:grid;grid-template-rows:minmax(0,1fr) 42px;min-width:0;min-height:0;background:#171717}
+.crop-info {font-size:12px;justify-content:space-between;border-top:1px solid #111;background:#222;color:#bbb}
+.crop-info span:first-child {flex:none;font-variant-numeric:tabular-nums;color:#eee}
+.crop-info span:last-child {text-align:right;word-break:keep-all}
+.crop-stage {min-height:0;min-width:0;position:relative;overflow:hidden;display:grid;place-items:center}
+.crop-area {position:relative;touch-action:none;user-select:none;outline:none;isolation:isolate}
+.crop-area:focus-visible::before {content:"";position:absolute;inset:-13px;border:1px dashed #aaa}
+.crop-clip,.crop-line,.crop-guide {position:absolute;inset:0;pointer-events:none}
+.crop-clip {overflow:hidden;background:#111}
+.crop-clip canvas {display:block;max-width:none;max-height:none;width:100%;height:100%;transform-origin:50% 50%}
+.crop-shade {position:absolute;box-shadow:0 0 0 5000px #000a}
+.crop-box {position:absolute;cursor:move;outline:1px solid #fff;box-shadow:0 0 0 2px #0006,inset 0 0 0 1px #0006}
+.crop-guide i {position:absolute;box-shadow:0 0 1px #000a;background:#fffb}
+.crop-guide i:first-child {width:1px;height:100%;top:0}
+.crop-guide i:last-child {height:1px;width:100%;left:0}
+.crop-grip {position:absolute;width:22px;height:22px;transform:translate(-50%,-50%)}
+.crop-grip::after {content:"";position:absolute;inset:3px;border:solid #fff;border-width:0;filter:drop-shadow(0 0 2px #0007)}
+.crop-grip:hover::after {border-color:#ffcb80}
+.crop-nw,.crop-n,.crop-ne {top:0}
+.crop-sw,.crop-s,.crop-se {top:100%}
+.crop-w,.crop-e {top:50%;cursor:ew-resize;height:100%;max-height:calc(100% - 20px)}
+.crop-n,.crop-s {left:50%;cursor:ns-resize;width:100%;max-width:calc(100% - 20px)}
+.crop-nw,.crop-w,.crop-sw {left:0}
+.crop-ne,.crop-e,.crop-se {left:100%}
+.crop-nw,.crop-se {cursor:nwse-resize}
+.crop-sw,.crop-ne {cursor:nesw-resize}
+.crop-nw::after {inset:9px 0 0 9px;border-width:3px 0 0 3px}
+.crop-ne::after {inset:9px 9px 0 0;border-width:3px 3px 0 0}
+.crop-sw::after {inset:0 0 9px 9px;border-width:0 0 3px 3px}
+.crop-se::after {inset:0 9px 9px 0;border-width:0 3px 3px 0}
+.crop-n::after,.crop-s::after {inset:9px auto auto 50%;transform:translateX(-50%);width:26px;border-top-width:3px}
+.crop-w::after,.crop-e::after {inset:50% auto auto 9px;transform:translateY(-50%);height:26px;border-left-width:3px}
+.crop-area[data-line=true],.crop-area[data-line=true] .crop-box {cursor:crosshair}
+.crop-area[data-line=true] .crop-box {outline-color:#fff7}
+.crop-line {overflow:visible;stroke:#ffcb80;stroke-width:2;fill:#211a10;filter:drop-shadow(0 1px 2px #000b)}
+@media (max-height:700px) {
+  .crop-dialog aside {padding:14px}
+  .crop-dialog fieldset + fieldset {margin-top:12px}
+  .crop-dialog fieldset + fieldset legend {padding-top:12px}
+}

@@ -1,0 +1,497 @@
+{
+  "version": "0.1.26",
+  "scope": "Windows x64 Tauri benchmark-folder build",
+  "comparison": "windows-0.1.26-workspace-and-native.json performance compactDecode",
+  "measurements": [
+    {
+      "name": "12MP PNG",
+      "machine": {
+        "windows": "10.0.26300",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": "Edg/158.0.4370.61",
+      "sampledAt": "2026-12-06T04:54:01.863Z",
+      "executableSha256": "a3608e6eb95d6f9cede70d3a86ce4f5ba7ea6c1abb7eea181c68678ac49ad05c",
+      "inputSha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-gold-200-e7022-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 3,
+        "runs": 5,
+        "idleMs": 1500,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "outputDimensions": [
+        4000,
+        3320
+      ],
+      "sampleSpacingMs": {
+        "n": 257,
+        "p50": 110,
+        "p95": 124
+      },
+      "baselinePrivateBytes": 263036928,
+      "peakPrivateBytes": 1070141440,
+      "addedPrivateBytesAtPeak": 807104512,
+      "hostMaxPrivateBytes": 98160640,
+      "peakSampleComponents": {
+        "host": 10010624,
+        "webview": 873295872,
+        "helper": 186834944
+      },
+      "saveMs": {
+        "n": 5,
+        "p50": 1107.2000000029802,
+        "p95": 1117
+      },
+      "importLongTasks": 0,
+      "warmupLongTasks": 0,
+      "previewAndSaveLongTasks": 0,
+      "exportSha256": [
+        "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+        "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+        "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+        "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+        "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+        "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+        "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+        "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+      ]
+    },
+    {
+      "name": "24MP PNG",
+      "machine": {
+        "windows": "10.0.26300",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": "Edg/158.0.4370.61",
+      "sampledAt": "2026-12-06T04:52:52.894Z",
+      "executableSha256": "a3608e6eb95d6f9cede70d3a86ce4f5ba7ea6c1abb7eea181c68678ac49ad05c",
+      "inputSha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89",
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-gold-200-e7022-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 3,
+        "runs": 5,
+        "idleMs": 1500,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "outputDimensions": [
+        4096,
+        3059
+      ],
+      "sampleSpacingMs": {
+        "n": 301,
+        "p50": 110,
+        "p95": 123
+      },
+      "baselinePrivateBytes": 262033408,
+      "peakPrivateBytes": 605110272,
+      "addedPrivateBytesAtPeak": 343076864,
+      "hostMaxPrivateBytes": 94556160,
+      "peakSampleComponents": {
+        "host": 12161024,
+        "webview": 465334272,
+        "helper": 127614976
+      },
+      "saveMs": {
+        "n": 5,
+        "p50": 1213.5999999940395,
+        "p95": 1417.7999999970198
+      },
+      "importLongTasks": 0,
+      "warmupLongTasks": 0,
+      "previewAndSaveLongTasks": 0,
+      "exportSha256": [
+        "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+        "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+        "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+        "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+        "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+        "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+        "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+        "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+      ]
+    },
+    {
+      "name": "24MP JPEG",
+      "machine": {
+        "windows": "10.0.26300",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": "Edg/158.0.4370.61",
+      "sampledAt": "2026-12-06T04:53:28.316Z",
+      "executableSha256": "a3608e6eb95d6f9cede70d3a86ce4f5ba7ea6c1abb7eea181c68678ac49ad05c",
+      "inputSha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89",
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-jpeg",
+        "jpegQuality": 95,
+        "look": "kodak-gold-200-e7022-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 3,
+        "runs": 5,
+        "idleMs": 1500,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "outputDimensions": [
+        4096,
+        3059
+      ],
+      "sampleSpacingMs": {
+        "n": 287,
+        "p50": 110,
+        "p95": 125
+      },
+      "baselinePrivateBytes": 262639616,
+      "peakPrivateBytes": 599285760,
+      "addedPrivateBytesAtPeak": 336646144,
+      "hostMaxPrivateBytes": 86052864,
+      "peakSampleComponents": {
+        "host": 12251136,
+        "webview": 455192576,
+        "helper": 131842048
+      },
+      "saveMs": {
+        "n": 5,
+        "p50": 1087.7000000029802,
+        "p95": 1128.5
+      },
+      "importLongTasks": 0,
+      "warmupLongTasks": 0,
+      "previewAndSaveLongTasks": 0,
+      "exportSha256": [
+        "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+        "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+        "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+        "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+        "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+        "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+        "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+        "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+      ]
+    }
+  ],
+  "beforeExportPeak": [
+    {
+      "name": "24MP PNG",
+      "executableSha256": "4142326683a6e54c3ff7168319901c68c75a7deac722bbddde5661944237ce64",
+      "sampledAtEpochMs": 1796531886740,
+      "beforeOutputOnDiskMs": 424,
+      "privateBytesAtPeak": 942682112,
+      "hostPrivateBytes": 455909376,
+      "helperPresent": false
+    },
+    {
+      "name": "24MP JPEG",
+      "executableSha256": "4142326683a6e54c3ff7168319901c68c75a7deac722bbddde5661944237ce64",
+      "sampledAtEpochMs": 1796531923985,
+      "beforeOutputOnDiskMs": 306,
+      "privateBytesAtPeak": 858439680,
+      "hostPrivateBytes": 410157056,
+      "helperPresent": false
+    }
+  ],
+  "pipelineCompatibility": {
+    "legacy": {
+      "exe": {
+        "bytes": 32997888,
+        "sha256": "a3608e6eb95d6f9cede70d3a86ce4f5ba7ea6c1abb7eea181c68678ac49ad05c"
+      },
+      "browser": "Edg/158.0.4370.61",
+      "outputs": [
+        {
+          "slot": "after",
+          "index": 0,
+          "bytes": 26931205,
+          "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288"
+        },
+        {
+          "slot": "pngSingle",
+          "index": 0,
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        },
+        {
+          "slot": "batchPng",
+          "index": 0,
+          "bytes": 26931205,
+          "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288"
+        },
+        {
+          "slot": "batchPng",
+          "index": 1,
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        },
+        {
+          "slot": "batchJpeg",
+          "index": 0,
+          "bytes": 4785358,
+          "sha256": "120f6e9d0c8e28fe137b5ea109a7c801e5b2cca3458dea1a936318cf83ad9017"
+        },
+        {
+          "slot": "batchJpeg",
+          "index": 1,
+          "bytes": 4776843,
+          "sha256": "9146af2a021dd9f23afa9b69c0d861a684f4a01bfe6a138246d9e8f041768697"
+        },
+        {
+          "slot": "relinkedV11",
+          "index": 0,
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        },
+        {
+          "slot": "legacyResult",
+          "index": 0,
+          "bytes": 2921991,
+          "sha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        }
+      ],
+      "existingV11": {
+        "version": 11,
+        "browser": "Edg/158.0.4370.61",
+        "exe": {
+          "bytes": 32997888,
+          "sha256": "a3608e6eb95d6f9cede70d3a86ce4f5ba7ea6c1abb7eea181c68678ac49ad05c"
+        },
+        "workspace": {
+          "bytes": 37043220,
+          "sha256": "aa9f682d56071c9d5091f3e303097f162bddba54d507b0c75654b1eab2a399f0"
+        },
+        "wrongCubeRejected": true,
+        "lut": {
+          "name": "look-33.cube",
+          "sha256": "b3677ef681b2ec5841f2d2ae872088337e785af8f76a3b29631e4669ec1caf75",
+          "strength": 100
+        },
+        "output": {
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        },
+        "baseline": {
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        }
+      }
+    },
+    "workspace": {
+      "exe": {
+        "bytes": 32997888,
+        "sha256": "a3608e6eb95d6f9cede70d3a86ce4f5ba7ea6c1abb7eea181c68678ac49ad05c"
+      },
+      "project": {
+        "bytes": 1344557,
+        "sha256": "c14fd49ca125e83a5c50f1355a5cd4923ff9e74e58a6835baff38f1368588255"
+      },
+      "original": {
+        "bytes": 11579,
+        "sha256": "8c92926bd1fcecbf77f35357a10836210915f89e3d74f43825f8f7a8b701d9c5"
+      },
+      "reopened": {
+        "bytes": 11579,
+        "sha256": "8c92926bd1fcecbf77f35357a10836210915f89e3d74f43825f8f7a8b701d9c5"
+      },
+      "visibleDimensions": [
+        698,
+        550
+      ],
+      "nativePhotoRenders": {
+        "create": 7,
+        "restore": 4
+      },
+      "photos": 2,
+      "externalLuts": 1
+    }
+  },
+  "nsis": {
+    "extraction": {
+      "exeRelation": "only NSIS bundle marker changed",
+      "installer": {
+        "bytes": 28297537,
+        "sha256": "6cea642d93509f07359b9c81a92be56ed5c87ec5fa773c7ba2c44dbe7644e824"
+      },
+      "files": {
+        "photoframe-studio-desktop.exe": {
+          "bytes": 33015808,
+          "sha256": "5264d96bd34b3fbeb16a4df7e6d28b2eeb158e8dd601f60bc1f3c25312611569"
+        },
+        "native/native_helper.exe": {
+          "bytes": 6390272,
+          "sha256": "f5d6ca109157b4edab2c0e4fd5d83fbf2e5e87825279843ecdb829c703045d1d"
+        },
+        "native/native-manifest.json": {
+          "bytes": 137924,
+          "sha256": "3c8efc3b88d47a847bdfdc4c2ff9aadd9f7c91bc2c902e1b4229e46cf5283ea9"
+        },
+        "native/NOTICE.txt": {
+          "bytes": 1292834,
+          "sha256": "211ce883591746d5290a305e013713d0eba4e94fb96921f787d73c1c0f56ea63"
+        }
+      }
+    },
+    "legacyCompatibility": {
+      "exe": {
+        "bytes": 33015808,
+        "sha256": "5264d96bd34b3fbeb16a4df7e6d28b2eeb158e8dd601f60bc1f3c25312611569"
+      },
+      "browser": "Edg/158.0.4370.61",
+      "outputs": [
+        {
+          "slot": "after",
+          "index": 0,
+          "bytes": 26931205,
+          "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288"
+        },
+        {
+          "slot": "pngSingle",
+          "index": 0,
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        },
+        {
+          "slot": "batchPng",
+          "index": 0,
+          "bytes": 26931205,
+          "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288"
+        },
+        {
+          "slot": "batchPng",
+          "index": 1,
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        },
+        {
+          "slot": "batchJpeg",
+          "index": 0,
+          "bytes": 4785358,
+          "sha256": "120f6e9d0c8e28fe137b5ea109a7c801e5b2cca3458dea1a936318cf83ad9017"
+        },
+        {
+          "slot": "batchJpeg",
+          "index": 1,
+          "bytes": 4776843,
+          "sha256": "9146af2a021dd9f23afa9b69c0d861a684f4a01bfe6a138246d9e8f041768697"
+        },
+        {
+          "slot": "relinkedV11",
+          "index": 0,
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        },
+        {
+          "slot": "legacyResult",
+          "index": 0,
+          "bytes": 2921991,
+          "sha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        }
+      ],
+      "existingV11": {
+        "version": 11,
+        "browser": "Edg/158.0.4370.61",
+        "exe": {
+          "bytes": 33015808,
+          "sha256": "5264d96bd34b3fbeb16a4df7e6d28b2eeb158e8dd601f60bc1f3c25312611569"
+        },
+        "workspace": {
+          "bytes": 37043220,
+          "sha256": "aa9f682d56071c9d5091f3e303097f162bddba54d507b0c75654b1eab2a399f0"
+        },
+        "wrongCubeRejected": true,
+        "lut": {
+          "name": "look-33.cube",
+          "sha256": "b3677ef681b2ec5841f2d2ae872088337e785af8f76a3b29631e4669ec1caf75",
+          "strength": 100
+        },
+        "output": {
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        },
+        "baseline": {
+          "bytes": 27264086,
+          "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+        }
+      }
+    },
+    "workspaceRoundTrip": {
+      "exe": {
+        "bytes": 33015808,
+        "sha256": "5264d96bd34b3fbeb16a4df7e6d28b2eeb158e8dd601f60bc1f3c25312611569"
+      },
+      "project": {
+        "bytes": 1344557,
+        "sha256": "5eece940e3ee41a55ae3de0103c8fc2c9ab0946e54ea7ae2e584f8cb732d78cb"
+      },
+      "original": {
+        "bytes": 11579,
+        "sha256": "8c92926bd1fcecbf77f35357a10836210915f89e3d74f43825f8f7a8b701d9c5"
+      },
+      "reopened": {
+        "bytes": 11579,
+        "sha256": "8c92926bd1fcecbf77f35357a10836210915f89e3d74f43825f8f7a8b701d9c5"
+      },
+      "visibleDimensions": [
+        698,
+        550
+      ],
+      "nativePhotoRenders": {
+        "create": 7,
+        "restore": 4
+      },
+      "photos": 2,
+      "externalLuts": 1
+    },
+    "defaultInstallation": {
+      "from": "0.1.25",
+      "to": "0.1.26",
+      "exeSha256": "5264d96bd34b3fbeb16a4df7e6d28b2eeb158e8dd601f60bc1f3c25312611569",
+      "workFilesUnchanged": true,
+      "preservedWorkFiles": 17,
+      "startMenu": {
+        "name": "PhotoFrame Studio.lnk",
+        "version": "0.1.26",
+        "title": "PhotoFrame Studio",
+        "exeSha256": "5264d96bd34b3fbeb16a4df7e6d28b2eeb158e8dd601f60bc1f3c25312611569",
+        "isolatedWebViewProfile": true,
+        "gracefulClose": true
+      }
+    }
+  }
+}

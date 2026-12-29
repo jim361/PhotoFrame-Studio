@@ -1,0 +1,4 @@
+# Isolated research tools only; not shipped or imported by the product.
+rawpy==0.28.0
+numpy==2.5.4
+pillow==12.0.0

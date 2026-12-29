@@ -1,0 +1,2155 @@
+{
+  "schema": 1,
+  "results": [
+    {
+      "label": "catalog-final-12mp-1",
+      "createdAt": "2026-12-03T19:00:41.879Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-gold-200-e7022-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 4000,
+        "height": 3000,
+        "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 169,
+          "p95": 172.29999995231628
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2123.7000000476837,
+          "p95": 2139.5
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 40.90000009536743,
+          "p95": 52.59999990463257
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2165.9000000953674,
+          "p95": 2210.0999999046326
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2171.89990234375,
+          "p95": 2214.5
+        },
+        "baseline": {
+          "privateBytes": 257863680,
+          "workingSet": 434999296,
+          "at": 1796324443826
+        },
+        "sampledPipelinePeak": {
+          "samples": 134,
+          "privateBytes": 1107296256,
+          "workingSet": 1056391168
+        },
+        "addedPrivateBytesAtPeak": 849432576,
+        "memorySampleSpacingMs": {
+          "n": 140,
+          "p50": 110,
+          "p95": 125
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 148.89999985694885,
+          "renderAndEncodeMs": 2123.7000000476837,
+          "productExportMs": 2165.9000000953674,
+          "clickToDiskMs": 2171.89990234375,
+          "sha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+          "bytes": 2578242
+        },
+        {
+          "previewMs": 172.29999995231628,
+          "renderAndEncodeMs": 2139.5,
+          "productExportMs": 2210.0999999046326,
+          "clickToDiskMs": 2214.5,
+          "sha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+          "bytes": 2578242
+        },
+        {
+          "previewMs": 169,
+          "renderAndEncodeMs": 2105,
+          "productExportMs": 2159,
+          "clickToDiskMs": 2162.89990234375,
+          "sha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+          "bytes": 2578242
+        }
+      ]
+    },
+    {
+      "label": "catalog-final-12mp-2",
+      "createdAt": "2026-12-03T19:00:59.030Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "fujicolor-pro-400h-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 4000,
+        "height": 3000,
+        "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 197.10000014305115,
+          "p95": 197.19999980926514
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2154.2999999523163,
+          "p95": 2171.5999999046326
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 54,
+          "p95": 55.5
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2225.4000000953674,
+          "p95": 2240.0999999046326
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2230.800048828125,
+          "p95": 2251.300048828125
+        },
+        "baseline": {
+          "privateBytes": 259334144,
+          "workingSet": 436977664,
+          "at": 1796324460995
+        },
+        "sampledPipelinePeak": {
+          "samples": 138,
+          "privateBytes": 1085591552,
+          "workingSet": 1036513280
+        },
+        "addedPrivateBytesAtPeak": 826257408,
+        "memorySampleSpacingMs": {
+          "n": 144,
+          "p50": 110,
+          "p95": 125
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 148.79999995231628,
+          "renderAndEncodeMs": 2154.2999999523163,
+          "productExportMs": 2221.699999809265,
+          "clickToDiskMs": 2226.300048828125,
+          "sha256": "87ef4c0020db13d961f137f5d3cd2fec9c513e526f18fb16bc25ab118ce1a873",
+          "bytes": 2496864
+        },
+        {
+          "previewMs": 197.10000014305115,
+          "renderAndEncodeMs": 2171.5999999046326,
+          "productExportMs": 2240.0999999046326,
+          "clickToDiskMs": 2251.300048828125,
+          "sha256": "87ef4c0020db13d961f137f5d3cd2fec9c513e526f18fb16bc25ab118ce1a873",
+          "bytes": 2496864
+        },
+        {
+          "previewMs": 197.19999980926514,
+          "renderAndEncodeMs": 2154,
+          "productExportMs": 2225.4000000953674,
+          "clickToDiskMs": 2230.800048828125,
+          "sha256": "87ef4c0020db13d961f137f5d3cd2fec9c513e526f18fb16bc25ab118ce1a873",
+          "bytes": 2496864
+        }
+      ]
+    },
+    {
+      "label": "catalog-final-12mp-3",
+      "createdAt": "2026-12-03T19:03:23.774Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-vision3-500t-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 4000,
+        "height": 3000,
+        "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 199.29999995231628,
+          "p95": 204.30000019073486
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2147.399999856949,
+          "p95": 2153.0999999046326
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 52.799999952316284,
+          "p95": 55.5
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2213,
+          "p95": 2216.399999856949
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2217.599853515625,
+          "p95": 2223.099853515625
+        },
+        "baseline": {
+          "privateBytes": 256348160,
+          "workingSet": 431251456,
+          "at": 1796324605706
+        },
+        "sampledPipelinePeak": {
+          "samples": 136,
+          "privateBytes": 1051041792,
+          "workingSet": 1098264576
+        },
+        "addedPrivateBytesAtPeak": 794693632,
+        "memorySampleSpacingMs": {
+          "n": 141,
+          "p50": 110,
+          "p95": 125
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 148.79999995231628,
+          "renderAndEncodeMs": 2147.399999856949,
+          "productExportMs": 2216.399999856949,
+          "clickToDiskMs": 2223.099853515625,
+          "sha256": "a6e0cb2565d57abb1f1ea0a6a79982d5c72a4bcb2b9df0c561239500dd99977c",
+          "bytes": 2505345
+        },
+        {
+          "previewMs": 199.29999995231628,
+          "renderAndEncodeMs": 2153.0999999046326,
+          "productExportMs": 2213,
+          "clickToDiskMs": 2217.599853515625,
+          "sha256": "a6e0cb2565d57abb1f1ea0a6a79982d5c72a4bcb2b9df0c561239500dd99977c",
+          "bytes": 2505345
+        },
+        {
+          "previewMs": 204.30000019073486,
+          "renderAndEncodeMs": 2085,
+          "productExportMs": 2126.600000143051,
+          "clickToDiskMs": 2131.5,
+          "sha256": "a6e0cb2565d57abb1f1ea0a6a79982d5c72a4bcb2b9df0c561239500dd99977c",
+          "bytes": 2505345
+        }
+      ]
+    },
+    {
+      "label": "catalog-final-12mp-4",
+      "createdAt": "2026-12-03T19:03:41.066Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-aerochrome-iii-1443-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 4000,
+        "height": 3000,
+        "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 201.20000004768372,
+          "p95": 203.40000009536743
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2162.5999999046326,
+          "p95": 2164.800000190735
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 55,
+          "p95": 55.700000047683716
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2229.399999856949,
+          "p95": 2233
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2235,
+          "p95": 2239.199951171875
+        },
+        "baseline": {
+          "privateBytes": 258949120,
+          "workingSet": 435933184,
+          "at": 1796324622999
+        },
+        "sampledPipelinePeak": {
+          "samples": 136,
+          "privateBytes": 1115148288,
+          "workingSet": 1083625472
+        },
+        "addedPrivateBytesAtPeak": 856199168,
+        "memorySampleSpacingMs": {
+          "n": 142,
+          "p50": 110,
+          "p95": 126
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 148.60000014305115,
+          "renderAndEncodeMs": 2164.800000190735,
+          "productExportMs": 2221.600000143051,
+          "clickToDiskMs": 2225.300048828125,
+          "sha256": "b071cda3e39f58d0906dc5d3c13d279ae1ca4d2281241184465ba30197e160cc",
+          "bytes": 2580989
+        },
+        {
+          "previewMs": 203.40000009536743,
+          "renderAndEncodeMs": 2160.0999999046326,
+          "productExportMs": 2229.399999856949,
+          "clickToDiskMs": 2235,
+          "sha256": "b071cda3e39f58d0906dc5d3c13d279ae1ca4d2281241184465ba30197e160cc",
+          "bytes": 2580989
+        },
+        {
+          "previewMs": 201.20000004768372,
+          "renderAndEncodeMs": 2162.5999999046326,
+          "productExportMs": 2233,
+          "clickToDiskMs": 2239.199951171875,
+          "sha256": "b071cda3e39f58d0906dc5d3c13d279ae1ca4d2281241184465ba30197e160cc",
+          "bytes": 2580989
+        }
+      ]
+    },
+    {
+      "label": "catalog-final-12mp-5",
+      "createdAt": "2026-12-03T19:03:58.469Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-ektachrome-e100-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 4000,
+        "height": 3000,
+        "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 199.5,
+          "p95": 200.29999995231628
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2157.2999999523163,
+          "p95": 2161.199999809265
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 52.700000047683716,
+          "p95": 53
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2224.699999809265,
+          "p95": 2229.899999856949
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2229.39990234375,
+          "p95": 2234.300048828125
+        },
+        "baseline": {
+          "privateBytes": 259485696,
+          "workingSet": 431988736,
+          "at": 1796324640398
+        },
+        "sampledPipelinePeak": {
+          "samples": 137,
+          "privateBytes": 1061945344,
+          "workingSet": 1025830912
+        },
+        "addedPrivateBytesAtPeak": 802459648,
+        "memorySampleSpacingMs": {
+          "n": 143,
+          "p50": 110,
+          "p95": 125
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 149,
+          "renderAndEncodeMs": 2161.199999809265,
+          "productExportMs": 2229.899999856949,
+          "clickToDiskMs": 2234.300048828125,
+          "sha256": "e7479dc816dc4d905e35439ccf80e3f86aa6578bb33cb642796622923072c960",
+          "bytes": 2570584
+        },
+        {
+          "previewMs": 200.29999995231628,
+          "renderAndEncodeMs": 2130.7999999523163,
+          "productExportMs": 2181.9000000953674,
+          "clickToDiskMs": 2186.199951171875,
+          "sha256": "e7479dc816dc4d905e35439ccf80e3f86aa6578bb33cb642796622923072c960",
+          "bytes": 2570584
+        },
+        {
+          "previewMs": 199.5,
+          "renderAndEncodeMs": 2157.2999999523163,
+          "productExportMs": 2224.699999809265,
+          "clickToDiskMs": 2229.39990234375,
+          "sha256": "e7479dc816dc4d905e35439ccf80e3f86aa6578bb33cb642796622923072c960",
+          "bytes": 2570584
+        }
+      ]
+    },
+    {
+      "label": "catalog-final-12mp-6",
+      "createdAt": "2026-12-03T19:04:15.910Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "ilford-hp5-plus-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 4000,
+        "height": 3000,
+        "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 194.60000014305115,
+          "p95": 209.5
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2113.0999999046326,
+          "p95": 2113.800000190735
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 25.799999952316284,
+          "p95": 41.90000009536743
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2150.800000190735,
+          "p95": 2168
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2156.800048828125,
+          "p95": 2173
+        },
+        "baseline": {
+          "privateBytes": 265105408,
+          "workingSet": 437268480,
+          "at": 1796324657861
+        },
+        "sampledPipelinePeak": {
+          "samples": 134,
+          "privateBytes": 1065910272,
+          "workingSet": 1014349824
+        },
+        "addedPrivateBytesAtPeak": 800804864,
+        "memorySampleSpacingMs": {
+          "n": 139,
+          "p50": 110,
+          "p95": 126
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 146.80000019073486,
+          "renderAndEncodeMs": 2113.800000190735,
+          "productExportMs": 2150.800000190735,
+          "clickToDiskMs": 2156.800048828125,
+          "sha256": "bc03474a2caddba6b3f1b40ae022b48df9c08f3640a8a835233ff85605c0cbef",
+          "bytes": 1378986
+        },
+        {
+          "previewMs": 209.5,
+          "renderAndEncodeMs": 2113.0999999046326,
+          "productExportMs": 2168,
+          "clickToDiskMs": 2173,
+          "sha256": "bc03474a2caddba6b3f1b40ae022b48df9c08f3640a8a835233ff85605c0cbef",
+          "bytes": 1378986
+        },
+        {
+          "previewMs": 194.60000014305115,
+          "renderAndEncodeMs": 2097.0999999046326,
+          "productExportMs": 2133.2000000476837,
+          "clickToDiskMs": 2138.199951171875,
+          "sha256": "bc03474a2caddba6b3f1b40ae022b48df9c08f3640a8a835233ff85605c0cbef",
+          "bytes": 1378986
+        }
+      ]
+    },
+    {
+      "label": "catalog-final-12mp-7",
+      "createdAt": "2026-12-03T19:04:33.144Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "lomography-redscale-xr-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 4000,
+        "height": 3000,
+        "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 198.90000009536743,
+          "p95": 215.39999985694885
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2145.699999809265,
+          "p95": 2147.0999999046326
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 48.799999952316284,
+          "p95": 49.5
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2199.399999856949,
+          "p95": 2204
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2204.39990234375,
+          "p95": 2209.099853515625
+        },
+        "baseline": {
+          "privateBytes": 265424896,
+          "workingSet": 437493760,
+          "at": 1796324675165
+        },
+        "sampledPipelinePeak": {
+          "samples": 136,
+          "privateBytes": 1051394048,
+          "workingSet": 1080811520
+        },
+        "addedPrivateBytesAtPeak": 785969152,
+        "memorySampleSpacingMs": {
+          "n": 141,
+          "p50": 110,
+          "p95": 126
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 150,
+          "renderAndEncodeMs": 2145.699999809265,
+          "productExportMs": 2199.399999856949,
+          "clickToDiskMs": 2204.39990234375,
+          "sha256": "d550c0cf4ff199471614036b2a9ec2fd2878b580819fcc33cbca832d27de7317",
+          "bytes": 2258002
+        },
+        {
+          "previewMs": 215.39999985694885,
+          "renderAndEncodeMs": 2136.199999809265,
+          "productExportMs": 2191.899999856949,
+          "clickToDiskMs": 2196.599853515625,
+          "sha256": "d550c0cf4ff199471614036b2a9ec2fd2878b580819fcc33cbca832d27de7317",
+          "bytes": 2258002
+        },
+        {
+          "previewMs": 198.90000009536743,
+          "renderAndEncodeMs": 2147.0999999046326,
+          "productExportMs": 2204,
+          "clickToDiskMs": 2209.099853515625,
+          "sha256": "d550c0cf4ff199471614036b2a9ec2fd2878b580819fcc33cbca832d27de7317",
+          "bytes": 2258002
+        }
+      ]
+    },
+    {
+      "label": "catalog-final-12mp-8",
+      "createdAt": "2026-12-03T19:04:50.517Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "lomochrome-purple-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 4000,
+        "height": 3000,
+        "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 200.29999995231628,
+          "p95": 201.10000014305115
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2157,
+          "p95": 2163.5999999046326
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 52.90000009536743,
+          "p95": 54
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2227,
+          "p95": 2228.7999999523163
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2232.5,
+          "p95": 2232.89990234375
+        },
+        "baseline": {
+          "privateBytes": 256811008,
+          "workingSet": 437432320,
+          "at": 1796324692483
+        },
+        "sampledPipelinePeak": {
+          "samples": 135,
+          "privateBytes": 1092038656,
+          "workingSet": 1030262784
+        },
+        "addedPrivateBytesAtPeak": 835227648,
+        "memorySampleSpacingMs": {
+          "n": 141,
+          "p50": 110,
+          "p95": 125
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 149.20000004768372,
+          "renderAndEncodeMs": 2157,
+          "productExportMs": 2227,
+          "clickToDiskMs": 2232.89990234375,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 201.10000014305115,
+          "renderAndEncodeMs": 2149,
+          "productExportMs": 2215.7999999523163,
+          "clickToDiskMs": 2221.199951171875,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 200.29999995231628,
+          "renderAndEncodeMs": 2163.5999999046326,
+          "productExportMs": 2228.7999999523163,
+          "clickToDiskMs": 2232.5,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        }
+      ]
+    },
+    {
+      "label": "final-24-gold-png",
+      "createdAt": "2026-12-03T19:05:07.911Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-gold-200-e7022-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 6000,
+        "height": 4000,
+        "sha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 73,
+          "p95": 77.60000014305115
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2393.100000143051,
+          "p95": 2403.0999999046326
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 42.69999980926514,
+          "p95": 43.299999952316284
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2449.100000143051,
+          "p95": 2461.0999999046326
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2454.300048828125,
+          "p95": 2465.699951171875
+        },
+        "baseline": {
+          "privateBytes": 257966080,
+          "workingSet": 436146176,
+          "at": 1796324709870
+        },
+        "sampledPipelinePeak": {
+          "samples": 144,
+          "privateBytes": 628076544,
+          "workingSet": 744525824
+        },
+        "addedPrivateBytesAtPeak": 370110464,
+        "memorySampleSpacingMs": {
+          "n": 150,
+          "p50": 110,
+          "p95": 126
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 52.700000047683716,
+          "renderAndEncodeMs": 2391.9000000953674,
+          "productExportMs": 2444.4000000953674,
+          "clickToDiskMs": 2449.89990234375,
+          "sha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+          "bytes": 2921991
+        },
+        {
+          "previewMs": 77.60000014305115,
+          "renderAndEncodeMs": 2393.100000143051,
+          "productExportMs": 2449.100000143051,
+          "clickToDiskMs": 2454.300048828125,
+          "sha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+          "bytes": 2921991
+        },
+        {
+          "previewMs": 73,
+          "renderAndEncodeMs": 2403.0999999046326,
+          "productExportMs": 2461.0999999046326,
+          "clickToDiskMs": 2465.699951171875,
+          "sha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+          "bytes": 2921991
+        }
+      ]
+    },
+    {
+      "label": "final-24-aerial-png",
+      "createdAt": "2026-12-03T19:05:26.275Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-aerochrome-iii-1443-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 6000,
+        "height": 4000,
+        "sha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 100.89999985694885,
+          "p95": 101.90000009536743
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2423.7000000476837,
+          "p95": 2426.2999999523163
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 41.39999985694885,
+          "p95": 42.09999990463257
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2478.9000000953674,
+          "p95": 2484.7000000476837
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2484.60009765625,
+          "p95": 2490.10009765625
+        },
+        "baseline": {
+          "privateBytes": 257019904,
+          "workingSet": 435318784,
+          "at": 1796324728230
+        },
+        "sampledPipelinePeak": {
+          "samples": 147,
+          "privateBytes": 629170176,
+          "workingSet": 755499008
+        },
+        "addedPrivateBytesAtPeak": 372150272,
+        "memorySampleSpacingMs": {
+          "n": 153,
+          "p50": 110,
+          "p95": 125
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 52.5,
+          "renderAndEncodeMs": 2423.7000000476837,
+          "productExportMs": 2475.5,
+          "clickToDiskMs": 2479.300048828125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 101.90000009536743,
+          "renderAndEncodeMs": 2426.2999999523163,
+          "productExportMs": 2484.7000000476837,
+          "clickToDiskMs": 2490.10009765625,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 100.89999985694885,
+          "renderAndEncodeMs": 2422.5,
+          "productExportMs": 2478.9000000953674,
+          "clickToDiskMs": 2484.60009765625,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        }
+      ]
+    },
+    {
+      "label": "final-24-gold-jpeg",
+      "createdAt": "2026-12-03T19:05:44.857Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-jpeg",
+        "jpegQuality": 95,
+        "look": "kodak-gold-200-e7022-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 6000,
+        "height": 4000,
+        "sha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 79,
+          "p95": 79.70000004768372
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2308.600000143051,
+          "p95": 2318.2000000476837
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 20.200000047683716,
+          "p95": 23.59999990463257
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2331.7000000476837,
+          "p95": 2359.5
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2336.199951171875,
+          "p95": 2364.89990234375
+        },
+        "baseline": {
+          "privateBytes": 256294912,
+          "workingSet": 433688576,
+          "at": 1796324746794
+        },
+        "sampledPipelinePeak": {
+          "samples": 142,
+          "privateBytes": 628826112,
+          "workingSet": 779632640
+        },
+        "addedPrivateBytesAtPeak": 372531200,
+        "memorySampleSpacingMs": {
+          "n": 148,
+          "p50": 109,
+          "p95": 112
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 52.59999990463257,
+          "renderAndEncodeMs": 2308.600000143051,
+          "productExportMs": 2331.7000000476837,
+          "clickToDiskMs": 2336.199951171875,
+          "sha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+          "bytes": 998494
+        },
+        {
+          "previewMs": 79.70000004768372,
+          "renderAndEncodeMs": 2298.5,
+          "productExportMs": 2326.2999999523163,
+          "clickToDiskMs": 2331.800048828125,
+          "sha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+          "bytes": 998494
+        },
+        {
+          "previewMs": 79,
+          "renderAndEncodeMs": 2318.2000000476837,
+          "productExportMs": 2359.5,
+          "clickToDiskMs": 2364.89990234375,
+          "sha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+          "bytes": 998494
+        }
+      ]
+    },
+    {
+      "label": "final-24-aerial-jpeg",
+      "createdAt": "2026-12-03T19:06:02.759Z",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-jpeg",
+        "jpegQuality": 95,
+        "look": "kodak-aerochrome-iii-1443-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 1,
+        "runs": 3,
+        "idleMs": 600,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 6000,
+        "height": 4000,
+        "sha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 3,
+          "p50": 100,
+          "p95": 101.09999990463257
+        },
+        "renderAndEncodeMs": {
+          "n": 3,
+          "p50": 2333.300000190735,
+          "p95": 2335.100000143051
+        },
+        "saveMs": {
+          "n": 3,
+          "p50": 18.899999856948853,
+          "p95": 20.09999990463257
+        },
+        "productExportMs": {
+          "n": 3,
+          "p50": 2356.9000000953674,
+          "p95": 2359.2000000476837
+        },
+        "clickToDiskMs": {
+          "n": 3,
+          "p50": 2362.7001953125,
+          "p95": 2364.800048828125
+        },
+        "baseline": {
+          "privateBytes": 251899904,
+          "workingSet": 433143808,
+          "at": 1796324764778
+        },
+        "sampledPipelinePeak": {
+          "samples": 143,
+          "privateBytes": 638672896,
+          "workingSet": 756924416
+        },
+        "addedPrivateBytesAtPeak": 386772992,
+        "memorySampleSpacingMs": {
+          "n": 149,
+          "p50": 110,
+          "p95": 125
+        },
+        "idlePrivateBytesFirstFiveMedian": null,
+        "idlePrivateBytesLastFiveMedian": null,
+        "idlePrivateBytesMedianChange": null,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 52.200000047683716,
+          "renderAndEncodeMs": 2333.300000190735,
+          "productExportMs": 2359.2000000476837,
+          "clickToDiskMs": 2364.800048828125,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100,
+          "renderAndEncodeMs": 2331.2000000476837,
+          "productExportMs": 2355.600000143051,
+          "clickToDiskMs": 2362.10009765625,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 101.09999990463257,
+          "renderAndEncodeMs": 2335.100000143051,
+          "productExportMs": 2356.9000000953674,
+          "clickToDiskMs": 2362.7001953125,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        }
+      ]
+    }
+  ],
+  "finalValidation": [
+    {
+      "label": "catalog-final-12-purple",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "createdAt": "2026-12-03T18:53:37.469Z",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "lomochrome-purple-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 3,
+        "runs": 20,
+        "idleMs": 1500,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 4000,
+        "height": 3000,
+        "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 20,
+          "p50": 199.5,
+          "p95": 215.09999990463257
+        },
+        "renderAndEncodeMs": {
+          "n": 20,
+          "p50": 2159.300000190735,
+          "p95": 2178.600000143051
+        },
+        "saveMs": {
+          "n": 20,
+          "p50": 53.10000014305115,
+          "p95": 56.200000047683716
+        },
+        "productExportMs": {
+          "n": 20,
+          "p50": 2223,
+          "p95": 2246.5
+        },
+        "clickToDiskMs": {
+          "n": 20,
+          "p50": 2233.39990234375,
+          "p95": 2259.300048828125
+        },
+        "baseline": {
+          "privateBytes": 258822144,
+          "workingSet": 434016256,
+          "at": 1796324020311
+        },
+        "sampledPipelinePeak": {
+          "samples": 907,
+          "privateBytes": 1211441152,
+          "workingSet": 1100886016
+        },
+        "addedPrivateBytesAtPeak": 952619008,
+        "memorySampleSpacingMs": {
+          "n": 921,
+          "p50": 110,
+          "p95": 126
+        },
+        "idlePrivateBytesFirstFiveMedian": 795189248,
+        "idlePrivateBytesLastFiveMedian": 842031104,
+        "idlePrivateBytesMedianChange": 46841856,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 199.19999980926514,
+          "renderAndEncodeMs": 2148.0999999046326,
+          "productExportMs": 2200.5999999046326,
+          "clickToDiskMs": 2206.199951171875,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 197.79999995231628,
+          "renderAndEncodeMs": 2168.5999999046326,
+          "productExportMs": 2234.7999999523163,
+          "clickToDiskMs": 2240.300048828125,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 202.39999985694885,
+          "renderAndEncodeMs": 2151.5999999046326,
+          "productExportMs": 2206.2999999523163,
+          "clickToDiskMs": 2211.699951171875,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 197.39999985694885,
+          "renderAndEncodeMs": 2159.300000190735,
+          "productExportMs": 2225.4000000953674,
+          "clickToDiskMs": 2229.800048828125,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 200.30000019073486,
+          "renderAndEncodeMs": 2161.0999999046326,
+          "productExportMs": 2227.7999999523163,
+          "clickToDiskMs": 2233.39990234375,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 202.69999980926514,
+          "renderAndEncodeMs": 2163.5,
+          "productExportMs": 2232.600000143051,
+          "clickToDiskMs": 2238.599853515625,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 200.5,
+          "renderAndEncodeMs": 2151.2000000476837,
+          "productExportMs": 2219.600000143051,
+          "clickToDiskMs": 2224.699951171875,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 215.09999990463257,
+          "renderAndEncodeMs": 2160.5,
+          "productExportMs": 2228,
+          "clickToDiskMs": 2233.39990234375,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 201.29999995231628,
+          "renderAndEncodeMs": 2162.5,
+          "productExportMs": 2217.399999856949,
+          "clickToDiskMs": 2221.199951171875,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 199.39999985694885,
+          "renderAndEncodeMs": 2178.600000143051,
+          "productExportMs": 2245.600000143051,
+          "clickToDiskMs": 2257.39990234375,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 199.19999980926514,
+          "renderAndEncodeMs": 2162.4000000953674,
+          "productExportMs": 2217.600000143051,
+          "clickToDiskMs": 2222.099853515625,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 210.09999990463257,
+          "renderAndEncodeMs": 2155,
+          "productExportMs": 2223,
+          "clickToDiskMs": 2234.199951171875,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 195.79999995231628,
+          "renderAndEncodeMs": 2178.5999999046326,
+          "productExportMs": 2246.5,
+          "clickToDiskMs": 2259.300048828125,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 198.79999995231628,
+          "renderAndEncodeMs": 2134.5999999046326,
+          "productExportMs": 2201.899999856949,
+          "clickToDiskMs": 2212.599853515625,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 199.79999995231628,
+          "renderAndEncodeMs": 2154.800000190735,
+          "productExportMs": 2224.5,
+          "clickToDiskMs": 2234.800048828125,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 200.40000009536743,
+          "renderAndEncodeMs": 2153.399999856949,
+          "productExportMs": 2221.899999856949,
+          "clickToDiskMs": 2232.39990234375,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 199.5,
+          "renderAndEncodeMs": 2189.5,
+          "productExportMs": 2254.2000000476837,
+          "clickToDiskMs": 2264.89990234375,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 217,
+          "renderAndEncodeMs": 2165.7000000476837,
+          "productExportMs": 2237.7999999523163,
+          "clickToDiskMs": 2248.39990234375,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 199.29999995231628,
+          "renderAndEncodeMs": 2156.2000000476837,
+          "productExportMs": 2222.2000000476837,
+          "clickToDiskMs": 2233.800048828125,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        },
+        {
+          "previewMs": 194.60000014305115,
+          "renderAndEncodeMs": 2151.399999856949,
+          "productExportMs": 2221.399999856949,
+          "clickToDiskMs": 2234.5,
+          "sha256": "be3ace8d4f596ba20f1fbcd60b118fefd26bf1473c0535c7973fae38088ae6da",
+          "bytes": 2569343
+        }
+      ]
+    },
+    {
+      "label": "catalog-final-24-aerial-png",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "createdAt": "2026-12-03T18:55:22.845Z",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-aerochrome-iii-1443-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 3,
+        "runs": 20,
+        "idleMs": 1500,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 6000,
+        "height": 4000,
+        "sha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 20,
+          "p50": 101.29999995231628,
+          "p95": 106.90000009536743
+        },
+        "renderAndEncodeMs": {
+          "n": 20,
+          "p50": 2423,
+          "p95": 2436.300000190735
+        },
+        "saveMs": {
+          "n": 20,
+          "p50": 41.299999952316284,
+          "p95": 44.09999990463257
+        },
+        "productExportMs": {
+          "n": 20,
+          "p50": 2476.7999999523163,
+          "p95": 2487.2000000476837
+        },
+        "clickToDiskMs": {
+          "n": 20,
+          "p50": 2482.400146484375,
+          "p95": 2491.60009765625
+        },
+        "baseline": {
+          "privateBytes": 259420160,
+          "workingSet": 433831936,
+          "at": 1796324125686
+        },
+        "sampledPipelinePeak": {
+          "samples": 974,
+          "privateBytes": 666341376,
+          "workingSet": 799682560
+        },
+        "addedPrivateBytesAtPeak": 406921216,
+        "memorySampleSpacingMs": {
+          "n": 988,
+          "p50": 110,
+          "p95": 126
+        },
+        "idlePrivateBytesFirstFiveMedian": 454443008,
+        "idlePrivateBytesLastFiveMedian": 471814144,
+        "idlePrivateBytesMedianChange": 17371136,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 98,
+          "renderAndEncodeMs": 2427,
+          "productExportMs": 2478.7000000476837,
+          "clickToDiskMs": 2484.2001953125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 102.90000009536743,
+          "renderAndEncodeMs": 2403.800000190735,
+          "productExportMs": 2455.5,
+          "clickToDiskMs": 2460.7001953125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 100.59999990463257,
+          "renderAndEncodeMs": 2437.5,
+          "productExportMs": 2492.7999999523163,
+          "clickToDiskMs": 2499,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 96.80000019073486,
+          "renderAndEncodeMs": 2429.699999809265,
+          "productExportMs": 2477.399999856949,
+          "clickToDiskMs": 2483.60009765625,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 101.29999995231628,
+          "renderAndEncodeMs": 2419.7000000476837,
+          "productExportMs": 2464.2000000476837,
+          "clickToDiskMs": 2468.10009765625,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 101.5,
+          "renderAndEncodeMs": 2417.100000143051,
+          "productExportMs": 2467.100000143051,
+          "clickToDiskMs": 2472.5,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 102.09999990463257,
+          "renderAndEncodeMs": 2415.899999856949,
+          "productExportMs": 2465.2000000476837,
+          "clickToDiskMs": 2470.800048828125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 100.09999990463257,
+          "renderAndEncodeMs": 2417.4000000953674,
+          "productExportMs": 2475.5999999046326,
+          "clickToDiskMs": 2482.400146484375,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 101.09999990463257,
+          "renderAndEncodeMs": 2423.100000143051,
+          "productExportMs": 2465.5,
+          "clickToDiskMs": 2470.10009765625,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 100.79999995231628,
+          "renderAndEncodeMs": 2423.5,
+          "productExportMs": 2477.5999999046326,
+          "clickToDiskMs": 2482.800048828125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 106.90000009536743,
+          "renderAndEncodeMs": 2417.5,
+          "productExportMs": 2465.5,
+          "clickToDiskMs": 2470.10009765625,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 101.29999995231628,
+          "renderAndEncodeMs": 2423,
+          "productExportMs": 2476.7999999523163,
+          "clickToDiskMs": 2483.2001953125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 102.09999990463257,
+          "renderAndEncodeMs": 2436.300000190735,
+          "productExportMs": 2481.800000190735,
+          "clickToDiskMs": 2487.400146484375,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 100.70000004768372,
+          "renderAndEncodeMs": 2419.600000143051,
+          "productExportMs": 2479.9000000953674,
+          "clickToDiskMs": 2485.7001953125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 112.5,
+          "renderAndEncodeMs": 2428.5,
+          "productExportMs": 2478.2999999523163,
+          "clickToDiskMs": 2482.7001953125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 100.5,
+          "renderAndEncodeMs": 2429.899999856949,
+          "productExportMs": 2487.2000000476837,
+          "clickToDiskMs": 2491.60009765625,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 101.79999995231628,
+          "renderAndEncodeMs": 2425.5999999046326,
+          "productExportMs": 2483.0999999046326,
+          "clickToDiskMs": 2487.2001953125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 100.79999995231628,
+          "renderAndEncodeMs": 2420.2000000476837,
+          "productExportMs": 2470.7999999523163,
+          "clickToDiskMs": 2476.60009765625,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 102.59999990463257,
+          "renderAndEncodeMs": 2433.2000000476837,
+          "productExportMs": 2477.7999999523163,
+          "clickToDiskMs": 2482.2001953125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        },
+        {
+          "previewMs": 101.90000009536743,
+          "renderAndEncodeMs": 2413.7999999523163,
+          "productExportMs": 2465.2999999523163,
+          "clickToDiskMs": 2471.300048828125,
+          "sha256": "b4d70eb57c582dc407a780f20f8449637eeef2e3ae4c14c4de930705b6e5d49c",
+          "bytes": 2815309
+        }
+      ]
+    },
+    {
+      "label": "catalog-final-24-aerial-jpeg",
+      "scope": "windows-tauri-webview2-benchmark-folder-product-save",
+      "createdAt": "2026-12-03T18:57:15.489Z",
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "memoryBytes": 34180526080,
+        "node": "v22.23.2"
+      },
+      "browser": {
+        "protocolVersion": "1.3",
+        "product": "Edg/158.0.4370.45",
+        "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+        "jsVersion": "15.8.13.4"
+      },
+      "executableSha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f",
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-jpeg",
+        "jpegQuality": 95,
+        "look": "kodak-aerochrome-iii-1443-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 3,
+        "runs": 20,
+        "idleMs": 1500,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "input": {
+        "width": 6000,
+        "height": 4000,
+        "sha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89"
+      },
+      "summary": {
+        "previewMs": {
+          "n": 20,
+          "p50": 101,
+          "p95": 109.90000009536743
+        },
+        "renderAndEncodeMs": {
+          "n": 20,
+          "p50": 2334.9000000953674,
+          "p95": 2350
+        },
+        "saveMs": {
+          "n": 20,
+          "p50": 19.700000047683716,
+          "p95": 22.09999990463257
+        },
+        "productExportMs": {
+          "n": 20,
+          "p50": 2361.600000143051,
+          "p95": 2379.600000143051
+        },
+        "clickToDiskMs": {
+          "n": 20,
+          "p50": 2367,
+          "p95": 2384.199951171875
+        },
+        "baseline": {
+          "privateBytes": 262758400,
+          "workingSet": 436457472,
+          "at": 1796324238340
+        },
+        "sampledPipelinePeak": {
+          "samples": 956,
+          "privateBytes": 695701504,
+          "workingSet": 770662400
+        },
+        "addedPrivateBytesAtPeak": 432943104,
+        "memorySampleSpacingMs": {
+          "n": 970,
+          "p50": 110,
+          "p95": 126
+        },
+        "idlePrivateBytesFirstFiveMedian": 454811648,
+        "idlePrivateBytesLastFiveMedian": 471678976,
+        "idlePrivateBytesMedianChange": 16867328,
+        "mainThreadLongTaskCount": 0
+      },
+      "iterations": [
+        {
+          "previewMs": 101,
+          "renderAndEncodeMs": 2343.2999999523163,
+          "productExportMs": 2367.699999809265,
+          "clickToDiskMs": 2372.699951171875,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 102.39999985694885,
+          "renderAndEncodeMs": 2339.9000000953674,
+          "productExportMs": 2374.0999999046326,
+          "clickToDiskMs": 2379.60009765625,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100.09999990463257,
+          "renderAndEncodeMs": 2350,
+          "productExportMs": 2372.5,
+          "clickToDiskMs": 2377.199951171875,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100.10000014305115,
+          "renderAndEncodeMs": 2330.2000000476837,
+          "productExportMs": 2367.5999999046326,
+          "clickToDiskMs": 2372.89990234375,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100.79999995231628,
+          "renderAndEncodeMs": 2334.9000000953674,
+          "productExportMs": 2361.2000000476837,
+          "clickToDiskMs": 2366.199951171875,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100.40000009536743,
+          "renderAndEncodeMs": 2328.199999809265,
+          "productExportMs": 2362.899999856949,
+          "clickToDiskMs": 2369.10009765625,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100.79999995231628,
+          "renderAndEncodeMs": 2319.600000143051,
+          "productExportMs": 2343,
+          "clickToDiskMs": 2347,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100.79999995231628,
+          "renderAndEncodeMs": 2329.2000000476837,
+          "productExportMs": 2361.4000000953674,
+          "clickToDiskMs": 2367,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 103.29999995231628,
+          "renderAndEncodeMs": 2327.4000000953674,
+          "productExportMs": 2353.2999999523163,
+          "clickToDiskMs": 2357.10009765625,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100.29999995231628,
+          "renderAndEncodeMs": 2342.2000000476837,
+          "productExportMs": 2374.5,
+          "clickToDiskMs": 2379.699951171875,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 101.90000009536743,
+          "renderAndEncodeMs": 2333,
+          "productExportMs": 2365.7000000476837,
+          "clickToDiskMs": 2370.199951171875,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 101.40000009536743,
+          "renderAndEncodeMs": 2338.7999999523163,
+          "productExportMs": 2361.4000000953674,
+          "clickToDiskMs": 2365.89990234375,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100.59999990463257,
+          "renderAndEncodeMs": 2332.0999999046326,
+          "productExportMs": 2358.2999999523163,
+          "clickToDiskMs": 2361.89990234375,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 101.59999990463257,
+          "renderAndEncodeMs": 2338.600000143051,
+          "productExportMs": 2369.5,
+          "clickToDiskMs": 2374.699951171875,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 103.19999980926514,
+          "renderAndEncodeMs": 2336.2999999523163,
+          "productExportMs": 2358.5999999046326,
+          "clickToDiskMs": 2362.699951171875,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 110.80000019073486,
+          "renderAndEncodeMs": 2342.4000000953674,
+          "productExportMs": 2379.600000143051,
+          "clickToDiskMs": 2384.199951171875,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 100.29999995231628,
+          "renderAndEncodeMs": 2399.699999809265,
+          "productExportMs": 2433.5,
+          "clickToDiskMs": 2438.10009765625,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 109.90000009536743,
+          "renderAndEncodeMs": 2325.7999999523163,
+          "productExportMs": 2358.0999999046326,
+          "clickToDiskMs": 2365.10009765625,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 101.70000004768372,
+          "renderAndEncodeMs": 2337.5999999046326,
+          "productExportMs": 2359.7999999523163,
+          "clickToDiskMs": 2363.39990234375,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        },
+        {
+          "previewMs": 102.09999990463257,
+          "renderAndEncodeMs": 2324.600000143051,
+          "productExportMs": 2361.600000143051,
+          "clickToDiskMs": 2366.5,
+          "sha256": "327b85f8835f43382a644c642a11d7da2a05c69723ddef620cdb6ad0c7b163d0",
+          "bytes": 976291
+        }
+      ]
+    }
+  ]
+}

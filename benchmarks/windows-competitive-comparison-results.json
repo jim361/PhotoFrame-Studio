@@ -1,0 +1,3344 @@
+{
+  "schema": 1,
+  "cases": {
+    "fontTiming": {
+      "machine": {
+        "windows": "10.0.26200",
+        "architecture": "x64",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "node": "v22.23.2"
+      },
+      "fixture": {
+        "name": "caption-colors-1024.jpg",
+        "bytes": 18479,
+        "sha256": "7cadf1c3f18bd950b6cbfaff8a9b86d2fb10e6f2e14a3678eaf60267aed39fc7"
+      },
+      "summary": [
+        {
+          "count": 264,
+          "visible": 8,
+          "coldMedianMs": 120.5,
+          "coldTasksMs": [],
+          "searches": 60,
+          "searchP95Ms": 14,
+          "searchTasksMs": []
+        },
+        {
+          "count": 264,
+          "visible": 8,
+          "coldMedianMs": 114.2,
+          "coldTasksMs": [],
+          "searches": 60,
+          "searchP95Ms": 14,
+          "searchTasksMs": []
+        }
+      ],
+      "measurements": [
+        {
+          "executable": "work\\film-catalog-20261204\\candidate-8\\photoframe-studio-desktop.exe",
+          "identity": {
+            "bytes": 15743488,
+            "sha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f"
+          },
+          "runs": [
+            {
+              "browser": "Edg/158.0.4370.45",
+              "count": 264,
+              "visible": 8,
+              "coldPanelMs": 118.7,
+              "coldLongTasksMs": [],
+              "searchP50Ms": 13.9,
+              "searchP95Ms": 14,
+              "searchMaxMs": 14,
+              "searchLongTasksMs": [],
+              "queriesMeasured": [
+                {
+                  "query": "arial",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 14
+                },
+                {
+                  "query": "",
+                  "ms": 13.700000047683716
+                },
+                {
+                  "query": "arial",
+                  "ms": 14
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 14
+                },
+                {
+                  "query": "",
+                  "ms": 13.700000047683716
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 14
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 14
+                },
+                {
+                  "query": "",
+                  "ms": 13.799999952316284
+                }
+              ]
+            },
+            {
+              "browser": "Edg/158.0.4370.45",
+              "count": 264,
+              "visible": 8,
+              "coldPanelMs": 120.5,
+              "coldLongTasksMs": [],
+              "searchP50Ms": 13.9,
+              "searchP95Ms": 14,
+              "searchMaxMs": 14.1,
+              "searchLongTasksMs": [],
+              "queriesMeasured": [
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 14
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 14.100000143051147
+                },
+                {
+                  "query": "",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.800000190734863
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                }
+              ]
+            },
+            {
+              "browser": "Edg/158.0.4370.45",
+              "count": 264,
+              "visible": 8,
+              "coldPanelMs": 121.1,
+              "coldLongTasksMs": [],
+              "searchP50Ms": 13.9,
+              "searchP95Ms": 14,
+              "searchMaxMs": 14,
+              "searchLongTasksMs": [],
+              "queriesMeasured": [
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "",
+                  "ms": 14
+                },
+                {
+                  "query": "arial",
+                  "ms": 14
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.800000190734863
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.800000190734863
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "executable": "work\\competitive-20261204\\final-candidate\\photoframe-studio-desktop.exe",
+          "identity": {
+            "bytes": 16308224,
+            "sha256": "9aa412915fee5a28325012e2281278d25a20376edd7b9edcc5fedabbef441c8f"
+          },
+          "runs": [
+            {
+              "browser": "Edg/158.0.4370.45",
+              "count": 264,
+              "visible": 8,
+              "coldPanelMs": 114.2,
+              "coldLongTasksMs": [],
+              "searchP50Ms": 13.9,
+              "searchP95Ms": 14,
+              "searchMaxMs": 14,
+              "searchLongTasksMs": [],
+              "queriesMeasured": [
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "arial",
+                  "ms": 14
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.800000190734863
+                },
+                {
+                  "query": "",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "arial",
+                  "ms": 14
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.799999952316284
+                }
+              ]
+            },
+            {
+              "browser": "Edg/158.0.4370.45",
+              "count": 264,
+              "visible": 8,
+              "coldPanelMs": 112.1,
+              "coldLongTasksMs": [],
+              "searchP50Ms": 13.9,
+              "searchP95Ms": 14,
+              "searchMaxMs": 14,
+              "searchLongTasksMs": [],
+              "queriesMeasured": [
+                {
+                  "query": "arial",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 14
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "arial",
+                  "ms": 14
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                }
+              ]
+            },
+            {
+              "browser": "Edg/158.0.4370.45",
+              "count": 264,
+              "visible": 8,
+              "coldPanelMs": 115.1,
+              "coldLongTasksMs": [],
+              "searchP50Ms": 13.9,
+              "searchP95Ms": 14,
+              "searchMaxMs": 14,
+              "searchLongTasksMs": [],
+              "queriesMeasured": [
+                {
+                  "query": "arial",
+                  "ms": 14
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 14
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.800000190734863
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "arial",
+                  "ms": 14
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "arial",
+                  "ms": 14
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.800000190734863
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "",
+                  "ms": 13.900000095367432
+                },
+                {
+                  "query": "arial",
+                  "ms": 13.799999952316284
+                },
+                {
+                  "query": "바탕",
+                  "ms": 13.800000190734863
+                },
+                {
+                  "query": "맑은고딕",
+                  "ms": 13.899999856948853
+                },
+                {
+                  "query": "",
+                  "ms": 13.900000095367432
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "fontNavigation": {
+      "before": {
+        "build": {
+          "bytes": 15743488,
+          "sha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f"
+        },
+        "browser": "Edg/158.0.4370.45",
+        "caption": "빛의 기록 · Last Light",
+        "labelsAfterReset": [
+          "Gulim",
+          "GulimChe",
+          "Gungsuh",
+          "GungsuhChe",
+          "NanumGothic",
+          "Dotum",
+          "DotumChe",
+          "Malgun Gothic"
+        ],
+        "checkedInRows": false,
+        "previewUnchanged": true,
+        "currentFontUnchanged": true,
+        "arrow": {
+          "focus": "GulimChe",
+          "selectedAfterArrow": "GulimChe, system-ui, sans-serif"
+        }
+      },
+      "after": {
+        "build": {
+          "bytes": 16308224,
+          "sha256": "9aa412915fee5a28325012e2281278d25a20376edd7b9edcc5fedabbef441c8f"
+        },
+        "browser": "Edg/158.0.4370.45",
+        "caption": "빛의 기록 · Last Light",
+        "labelsAfterReset": [
+          "Gulim",
+          "GulimChe",
+          "Gungsuh",
+          "GungsuhChe",
+          "NanumGothic",
+          "Dotum",
+          "DotumChe",
+          "Malgun Gothic"
+        ],
+        "checkedInRows": false,
+        "currentSampleAfterReset": "빛의 기록 · Last Light",
+        "currentNameAfterReset": "현재 적용바탕",
+        "currentSampleWithNoMatch": "빛의 기록 · Last Light",
+        "previewUnchanged": true,
+        "currentFontUnchanged": true,
+        "arrow": {
+          "focus": "GulimChe",
+          "selectedAfterArrow": "Batang, system-ui, sans-serif"
+        },
+        "enter": "GulimChe",
+        "paged": {
+          "rows": 16,
+          "focused": true
+        },
+        "size": {
+          "initial": {
+            "fontSize": "16px",
+            "height": 36,
+            "width": 272,
+            "scrollWidth": 272,
+            "text": "빛이 머문 오후의 기록    Last Light, After Rain"
+          },
+          "enlarged": {
+            "fontSize": "22px",
+            "height": 50,
+            "width": 272,
+            "scrollWidth": 272,
+            "text": "빛이 머문 오후의 기록    Last Light, After Rain"
+          },
+          "restored": {
+            "fontSize": "16px",
+            "height": 36,
+            "width": 272,
+            "scrollWidth": 272,
+            "text": "빛이 머문 오후의 기록    Last Light, After Rain"
+          },
+          "unchanged": true
+        }
+      }
+    },
+    "finalLook": {
+      "browser": "Edg/158.0.4370.45",
+      "executable": {
+        "bytes": 16308224,
+        "sha256": "9aa412915fee5a28325012e2281278d25a20376edd7b9edcc5fedabbef441c8f"
+      },
+      "fixture": {
+        "bytes": 18479,
+        "sha256": "7cadf1c3f18bd950b6cbfaff8a9b86d2fb10e6f2e14a3678eaf60267aed39fc7"
+      },
+      "beforeOptionCount": 15,
+      "originalPreview": "fa57a79cea68afa6aed273b2f2662c93bb225a6584955bbe9f0e675febcb97ed",
+      "originalOutput": "ee4bd1ab3aee24a88515b91f7c75cf23ee706bb90461403120c9ec15b403d329",
+      "candidatePreview": "85b9f9d7328c75131a5dfdc31253bab52690cd4d45fdb0d2347a23d56c1f8617",
+      "trialStoredNoLook": true,
+      "trialOutput": "ee4bd1ab3aee24a88515b91f7c75cf23ee706bb90461403120c9ec15b403d329",
+      "fastSwitchReturnedToOriginal": true,
+      "referenceToggleMatchesBoth": true,
+      "committedPreview": "85b9f9d7328c75131a5dfdc31253bab52690cd4d45fdb0d2347a23d56c1f8617",
+      "applyUndoCount": 1,
+      "reopenedOutput": "ee4bd1ab3aee24a88515b91f7c75cf23ee706bb90461403120c9ec15b403d329",
+      "actualSizeMatch": true
+    },
+    "cacheTiming": {
+      "mp12": {
+        "mp": 12,
+        "candidates": [
+          "Kodak AEROCHROME III 1443",
+          "LomoChrome Purple"
+        ],
+        "cpu": {
+          "windows": "10.0.26200",
+          "arch": "x64",
+          "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+          "node": "v22.23.2"
+        },
+        "source": {
+          "width": 4000,
+          "height": 3000,
+          "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+        },
+        "results": [
+          {
+            "executable": "work\\competitive-20261204\\round2-candidate\\photoframe-studio-desktop.exe",
+            "identity": {
+              "bytes": 16308224,
+              "sha256": "7b75e2758782531b8487e8941c0e9c2bf985dc6470dd28c864006c2451dc147a"
+            },
+            "browser": "Edg/158.0.4370.45",
+            "runs": [
+              {
+                "warmup": true,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 214.9,
+                "longTasksMs": []
+              },
+              {
+                "warmup": true,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 181.4,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 179.7,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 180.8,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 187.2,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 187.7,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 181,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 186.8,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 180.8,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 180.9,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 187.4,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 186.9,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 180.6,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 180.4,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "cancel",
+                "ms": 118,
+                "longTasksMs": []
+              }
+            ],
+            "summary": {
+              "count": 12,
+              "p50Ms": 180.9,
+              "p95Ms": 187.7,
+              "longTasksMs": []
+            }
+          },
+          {
+            "executable": "work\\competitive-20261204\\cache-candidate\\photoframe-studio-desktop.exe",
+            "identity": {
+              "bytes": 16308224,
+              "sha256": "5fd918e7483f8fa918ffb68dbef935c586b7d05b723c4f960d7831ee6ef6fc2a"
+            },
+            "browser": "Edg/158.0.4370.45",
+            "runs": [
+              {
+                "warmup": true,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 214.9,
+                "longTasksMs": []
+              },
+              {
+                "warmup": true,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 181,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 166,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 159.7,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 159.6,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 166.7,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 159.7,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 159.6,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 159.7,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 159.8,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 159.6,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 159.8,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 159.6,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 159.6,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "cancel",
+                "ms": 118.1,
+                "longTasksMs": []
+              }
+            ],
+            "summary": {
+              "count": 12,
+              "p50Ms": 159.7,
+              "p95Ms": 166.7,
+              "longTasksMs": []
+            }
+          }
+        ]
+      },
+      "mp24": {
+        "mp": 24,
+        "candidates": [
+          "Kodak AEROCHROME III 1443",
+          "LomoChrome Purple"
+        ],
+        "cpu": {
+          "windows": "10.0.26200",
+          "arch": "x64",
+          "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+          "node": "v22.23.2"
+        },
+        "source": {
+          "width": 6000,
+          "height": 4000,
+          "sha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89"
+        },
+        "results": [
+          {
+            "executable": "work\\competitive-20261204\\round2-candidate\\photoframe-studio-desktop.exe",
+            "identity": {
+              "bytes": 16308224,
+              "sha256": "7b75e2758782531b8487e8941c0e9c2bf985dc6470dd28c864006c2451dc147a"
+            },
+            "browser": "Edg/158.0.4370.45",
+            "runs": [
+              {
+                "warmup": true,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 117.7,
+                "longTasksMs": []
+              },
+              {
+                "warmup": true,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 90.2,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 83.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 83.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 90.2,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 90.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 83.2,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 83.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 90.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 83.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 83.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 83.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 83.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 83.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "cancel",
+                "ms": 27.7,
+                "longTasksMs": []
+              }
+            ],
+            "summary": {
+              "count": 12,
+              "p50Ms": 83.3,
+              "p95Ms": 90.3,
+              "longTasksMs": []
+            }
+          },
+          {
+            "executable": "work\\competitive-20261204\\cache-candidate\\photoframe-studio-desktop.exe",
+            "identity": {
+              "bytes": 16308224,
+              "sha256": "5fd918e7483f8fa918ffb68dbef935c586b7d05b723c4f960d7831ee6ef6fc2a"
+            },
+            "browser": "Edg/158.0.4370.45",
+            "runs": [
+              {
+                "warmup": true,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 124.6,
+                "longTasksMs": []
+              },
+              {
+                "warmup": true,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 83.2,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 64.4,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 60.7,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 62.2,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 62.5,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 62.5,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 62.5,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 62.5,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 62.4,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 62.5,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 62.5,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "Kodak AEROCHROME III 1443",
+                "ms": 62.3,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "candidate",
+                "name": "LomoChrome Purple",
+                "ms": 62.7,
+                "longTasksMs": []
+              },
+              {
+                "warmup": false,
+                "action": "cancel",
+                "ms": 27.6,
+                "longTasksMs": []
+              }
+            ],
+            "summary": {
+              "count": 12,
+              "p50Ms": 62.5,
+              "p95Ms": 64.4,
+              "longTasksMs": []
+            }
+          }
+        ]
+      }
+    },
+    "ffmpeg": {
+      "stage": "accuracy",
+      "startedAt": "2026-12-04T02:13:46.615Z",
+      "finishedAt": "2026-12-04T02:13:55.413Z",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "release": "10.0.26200",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "node": "v22.23.2"
+      },
+      "ffmpeg": {
+        "version": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r\nbuilt with gcc 16.2.0 (Rev6, Built by MSYS2 project)\r\nconfiguration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libcurl --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-vapoursynth --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband\r\nlibavutil      61. 19.100 / 61. 19.100\r\nlibavcodec     63. 24.100 / 63. 24.100\r\nlibavformat    63. 16.100 / 63. 16.100\r\nlibavdevice    63.  5.100 / 63.  5.100\r\nlibavfilter    12.  8.100 / 12.  8.100\r\nlibswscale     10.  5.100 / 10.  5.100\r\nlibswresample   7.  6.100 /  7.  6.100\r\n\r\nExiting with exit code 0",
+        "executable": "work\\competitive-20261204\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe",
+        "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+        "archive": {
+          "filename": "ffmpeg-9.1-essentials_build.zip",
+          "sha256": "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd",
+          "url": "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip",
+          "checksumUrl": "https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.zip.sha256"
+        }
+      },
+      "width": 271,
+      "height": 263,
+      "pixels": 71273,
+      "lut": {
+        "size": 33,
+        "domain": [
+          0,
+          1
+        ],
+        "interpolation": "trilinear",
+        "strength": 100
+      },
+      "source": {
+        "definition": "RGB16 PNG; 256 grays, 8 RGB corners, all 32³ cell centers, then procedural mixed RGB",
+        "pngSha256": "a5b96dc1c880d2a070212a13d45438d2c477df47c8e057e7262b40b57836f480",
+        "samplesSha256Rgb48le": "564639f8e4f28662d1b0e7f82b0fb295d70f1c14815eff0a4cbfd97868736ed4"
+      },
+      "conditions": {
+        "settings": {
+          "format": "photoframe-lightcraft",
+          "version": 2,
+          "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+          "process": 2,
+          "controls": {}
+        },
+        "lightcraft8": "render_settings → apply_external_look; RGB extracted from opaque RGBA",
+        "lightcraft16": "export_rgb16_external",
+        "ffmpegInput": "LightCraft neutral pre-LUT RGB at the same bit depth",
+        "ffmpegOutput": "packed rawvideo on stdout; no automatic conversion filters; no YUV or ICC transform",
+        "filterThreads": 1,
+        "hashBytes": "row-major packed RGB24 or RGB48LE with no headers or padding",
+        "errorSign": "FFmpeg minus LightCraft, integer RGB codes",
+        "sourceToPreLutSign": "LightCraft pre-LUT minus fixture code"
+      },
+      "lightcraft": {
+        "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+        "pipeline": 2,
+        "wasmSha256": "961c9f21bc9e349ac843b250e05941d4bd8b80c43f6f071c854bda3ab8be5f82",
+        "glueSha256": "c1a3c4f13f1077e131949dfb2d90147efb91c5a0b53e66e5b603484fb9e178f2"
+      },
+      "inputs": [
+        {
+          "bits": 8,
+          "pixelFormat": "rgb24",
+          "preLutSha256": "4f34068bf81dd2ce528a7a2ebadfecda90e7b7e68defb1e0dca2fd0f8c2bd1e4",
+          "passthroughSha256": "4f34068bf81dd2ce528a7a2ebadfecda90e7b7e68defb1e0dca2fd0f8c2bd1e4",
+          "sourceToPreLut": {
+            "samples": 213819,
+            "unequal": 6,
+            "equal": 213813,
+            "maxAbs": 1,
+            "mae": 0.000028061117113072273,
+            "rmse": 0.00529727449855794,
+            "signedCountsByChannel": {
+              "r": {
+                "0": 71270,
+                "-1": 3
+              },
+              "g": {
+                "0": 71271,
+                "-1": 2
+              },
+              "b": {
+                "0": 71272,
+                "-1": 1
+              }
+            }
+          }
+        },
+        {
+          "bits": 16,
+          "pixelFormat": "rgb48le",
+          "preLutSha256": "d7d1cc9629f1f51a7e9fff4c0813535f391f761d3db476b6e52494993f619db5",
+          "passthroughSha256": "d7d1cc9629f1f51a7e9fff4c0813535f391f761d3db476b6e52494993f619db5",
+          "sourceToPreLut": {
+            "samples": 213819,
+            "unequal": 11,
+            "equal": 213808,
+            "maxAbs": 26,
+            "mae": 0.0005752529008179816,
+            "rmse": 0.09443917825301533,
+            "signedCountsByChannel": {
+              "r": {
+                "0": 71269,
+                "2": 1,
+                "5": 1,
+                "-14": 2
+              },
+              "g": {
+                "0": 71270,
+                "1": 1,
+                "-14": 2
+              },
+              "b": {
+                "0": 71269,
+                "5": 1,
+                "26": 1,
+                "-14": 2
+              }
+            }
+          }
+        }
+      ],
+      "quantizationReference": {
+        "ffmpegSource": "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_lut3d.c",
+        "lightcraftSource": "packages/lut-core/src/lib.rs",
+        "details": "Matches are sample counts out of difference.samples. Float64 nearest uses independent eight-corner weights and Float32 LUT nodes; Float64 truncate isolates the quantizer; Float32 truncate models FFmpeg packed C arithmetic without fused multiply-add."
+      },
+      "cubes": [
+        {
+          "id": "fujicolor-pro-400h-v1",
+          "filename": "fujicolor-pro-400h-v1.cube",
+          "sha256": "0e12a6f1f3950f6e686d63f7310e5875c7af7bac4d8bd6c7aef0a618813464a8",
+          "comparisons": [
+            {
+              "bits": 8,
+              "pixelFormat": "rgb24",
+              "outputBytes": 213819,
+              "lightcraftSha256": "1d9e81bbc48376f21df8a5e3af4d29d1a46459b7c30b2ccdc39f7b97c205497f",
+              "ffmpegSha256": "1d064444aff93f732317dc3c782e6a25f7a1194ed2f5f37d9fb31daa58565f63",
+              "difference": {
+                "samples": 213819,
+                "unequal": 107842,
+                "equal": 105977,
+                "maxAbs": 1,
+                "mae": 0.5043611652846567,
+                "rmse": 0.7101838953993935,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35565,
+                    "-1": 35708
+                  },
+                  "g": {
+                    "0": 34995,
+                    "-1": 36278
+                  },
+                  "b": {
+                    "0": 35417,
+                    "-1": 35856
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213819,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 0,
+                "firstFloat32TruncationChanges": []
+              }
+            },
+            {
+              "bits": 16,
+              "pixelFormat": "rgb48le",
+              "outputBytes": 427638,
+              "lightcraftSha256": "e1879fe996779cb07950cd947b3a5cda9da7af3a2bb2c62c762adc100959f57f",
+              "ffmpegSha256": "f708158e392bfe44eda7d38f1913b0640f949c635e5815f3ece0723fb853f0e3",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106646,
+                "equal": 107173,
+                "maxAbs": 1,
+                "mae": 0.4987676492734509,
+                "rmse": 0.7062348400308859,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35709,
+                    "-1": 35564
+                  },
+                  "g": {
+                    "0": 35825,
+                    "-1": 35448
+                  },
+                  "b": {
+                    "0": 35639,
+                    "-1": 35634
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213527,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 292,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 168,
+                    "input": [
+                      43176,
+                      43176,
+                      43176
+                    ],
+                    "channel": "R",
+                    "code64": 44573.99787836908,
+                    "code32": 44574,
+                    "lightcraft": 44574,
+                    "ffmpeg": 44574
+                  },
+                  {
+                    "pixel": 168,
+                    "input": [
+                      43176,
+                      43176,
+                      43176
+                    ],
+                    "channel": "G",
+                    "code64": 44573.99787836908,
+                    "code32": 44574,
+                    "lightcraft": 44574,
+                    "ffmpeg": 44574
+                  },
+                  {
+                    "pixel": 538,
+                    "input": [
+                      37887,
+                      17408,
+                      1024
+                    ],
+                    "channel": "G",
+                    "code64": 19090.998472631498,
+                    "code32": 19091,
+                    "lightcraft": 19091,
+                    "ffmpeg": 19091
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kodak-vision3-500t-v1",
+          "filename": "kodak-vision3-500t-v1.cube",
+          "sha256": "af285b2aa0f0332b3f3af9c862e7e2612e4b30239d3939554d9f28e08506cb9a",
+          "comparisons": [
+            {
+              "bits": 8,
+              "pixelFormat": "rgb24",
+              "outputBytes": 213819,
+              "lightcraftSha256": "38bbd4bb3534403cc184f3ff71a7855df097366cd0f538d05783bdfd4060941d",
+              "ffmpegSha256": "65b8447c94a7e8fb8f3907b534ae81b57d5b832d87d4285b57be089ffd7ac83a",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106660,
+                "equal": 107159,
+                "maxAbs": 1,
+                "mae": 0.4988331252133814,
+                "rmse": 0.7062811941524292,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35671,
+                    "-1": 35602
+                  },
+                  "g": {
+                    "0": 35807,
+                    "-1": 35466
+                  },
+                  "b": {
+                    "0": 35681,
+                    "-1": 35592
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213816,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 3,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 52376,
+                    "input": [
+                      135,
+                      28,
+                      213
+                    ],
+                    "channel": "R",
+                    "code64": 126.99999863996226,
+                    "code32": 127.00000762939453,
+                    "lightcraft": 127,
+                    "ffmpeg": 127
+                  },
+                  {
+                    "pixel": 59926,
+                    "input": [
+                      241,
+                      75,
+                      155
+                    ],
+                    "channel": "G",
+                    "code64": 81.99999342585518,
+                    "code32": 82,
+                    "lightcraft": 82,
+                    "ffmpeg": 82
+                  },
+                  {
+                    "pixel": 70407,
+                    "input": [
+                      13,
+                      59,
+                      144
+                    ],
+                    "channel": "R",
+                    "code64": 12.999998971542823,
+                    "code32": 13,
+                    "lightcraft": 13,
+                    "ffmpeg": 13
+                  }
+                ]
+              }
+            },
+            {
+              "bits": 16,
+              "pixelFormat": "rgb48le",
+              "outputBytes": 427638,
+              "lightcraftSha256": "753b0e755b96528447bf0e791660b548c14fc27cf374d6746226fd5ceeab15b7",
+              "ffmpegSha256": "0b27d82056419d69dd1c3f2392562d1493bb0e406cf8227ec06c8d63d42251a3",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106671,
+                "equal": 107148,
+                "maxAbs": 1,
+                "mae": 0.4988845705947554,
+                "rmse": 0.7063176131137856,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35838,
+                    "-1": 35435
+                  },
+                  "g": {
+                    "0": 35671,
+                    "-1": 35602
+                  },
+                  "b": {
+                    "0": 35639,
+                    "-1": 35634
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213477,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 342,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 34,
+                    "input": [
+                      8738,
+                      8738,
+                      8738
+                    ],
+                    "channel": "R",
+                    "code64": 8171.999432477322,
+                    "code32": 8172,
+                    "lightcraft": 8172,
+                    "ffmpeg": 8172
+                  },
+                  {
+                    "pixel": 226,
+                    "input": [
+                      58082,
+                      58082,
+                      58082
+                    ],
+                    "channel": "G",
+                    "code64": 58793.99835266407,
+                    "code32": 58794,
+                    "lightcraft": 58794,
+                    "ffmpeg": 58794
+                  },
+                  {
+                    "pixel": 477,
+                    "input": [
+                      44031,
+                      13312,
+                      1024
+                    ],
+                    "channel": "G",
+                    "code64": 13959.999503881743,
+                    "code32": 13960,
+                    "lightcraft": 13960,
+                    "ffmpeg": 13960
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kodak-aerochrome-iii-1443-v1",
+          "filename": "kodak-aerochrome-iii-1443-v1.cube",
+          "sha256": "c4a9af4e715e029d321d82c40cc92f4abf9ed28360ccaa8aac29682b59158020",
+          "comparisons": [
+            {
+              "bits": 8,
+              "pixelFormat": "rgb24",
+              "outputBytes": 213819,
+              "lightcraftSha256": "96d8d4911800322f57a3f364e784b95d05276a3b01314cbe674c8c2ccbbc52a7",
+              "ffmpegSha256": "0b0ee875aef6ab62ef9eeb6e509c3b827878ddcf6c03cc5a32b5c0e90c1ba4b0",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106885,
+                "equal": 106934,
+                "maxAbs": 1,
+                "mae": 0.49988541710512163,
+                "rmse": 0.7070257542021519,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35505,
+                    "-1": 35768
+                  },
+                  "g": {
+                    "0": 35719,
+                    "-1": 35554
+                  },
+                  "b": {
+                    "0": 35710,
+                    "-1": 35563
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213816,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 3,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 1341,
+                    "input": [
+                      171,
+                      12,
+                      12
+                    ],
+                    "channel": "R",
+                    "code64": 70.99999733878667,
+                    "code32": 71,
+                    "lightcraft": 71,
+                    "ffmpeg": 71
+                  },
+                  {
+                    "pixel": 25861,
+                    "input": [
+                      235,
+                      251,
+                      195
+                    ],
+                    "channel": "G",
+                    "code64": 218.99999585744283,
+                    "code32": 219,
+                    "lightcraft": 219,
+                    "ffmpeg": 219
+                  },
+                  {
+                    "pixel": 49590,
+                    "input": [
+                      193,
+                      26,
+                      241
+                    ],
+                    "channel": "R",
+                    "code64": 80.99999381631486,
+                    "code32": 81,
+                    "lightcraft": 81,
+                    "ffmpeg": 81
+                  }
+                ]
+              }
+            },
+            {
+              "bits": 16,
+              "pixelFormat": "rgb48le",
+              "outputBytes": 427638,
+              "lightcraftSha256": "f71dbee92f53e25553c94fc29f57de0d00b0e34ab86f7321467eae142fcc929d",
+              "ffmpegSha256": "ab64936f002296521a2f76a6efc8ef7d5231b9cc1ee585c31a5bae7a97c24149",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106333,
+                "equal": 107486,
+                "maxAbs": 1,
+                "mae": 0.497303794330719,
+                "rmse": 0.7051976987559723,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35748,
+                    "-1": 35525
+                  },
+                  "g": {
+                    "0": 35877,
+                    "-1": 35396
+                  },
+                  "b": {
+                    "0": 35861,
+                    "-1": 35412
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213486,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 333,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 81,
+                    "input": [
+                      20817,
+                      20817,
+                      20817
+                    ],
+                    "channel": "G",
+                    "code64": 20077.99966778509,
+                    "code32": 20078,
+                    "lightcraft": 20078,
+                    "ffmpeg": 20078
+                  },
+                  {
+                    "pixel": 121,
+                    "input": [
+                      31097,
+                      31097,
+                      31097
+                    ],
+                    "channel": "R",
+                    "code64": 32404.998400141627,
+                    "code32": 32405,
+                    "lightcraft": 32405,
+                    "ffmpeg": 32405
+                  },
+                  {
+                    "pixel": 137,
+                    "input": [
+                      35209,
+                      35209,
+                      35209
+                    ],
+                    "channel": "G",
+                    "code64": 37321.99882821317,
+                    "code32": 37322,
+                    "lightcraft": 37322,
+                    "ffmpeg": 37322
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kodak-ektachrome-e100-v1",
+          "filename": "kodak-ektachrome-e100-v1.cube",
+          "sha256": "5050edc8a16df22de2573bdbe981cc6361407139905e134b78a54db6a4d2b168",
+          "comparisons": [
+            {
+              "bits": 8,
+              "pixelFormat": "rgb24",
+              "outputBytes": 213819,
+              "lightcraftSha256": "dc311b2b67b3de653dec9ed3866724046e5db546019bbddb9eb96fefefd6399c",
+              "ffmpegSha256": "4cac1bf9cd6f9bf442a78f0600b5fb15fbcd9ef51c5a3416ecbbf219fefc43bb",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106871,
+                "equal": 106948,
+                "maxAbs": 1,
+                "mae": 0.49981994116519113,
+                "rmse": 0.7069794488987576,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35825,
+                    "-1": 35448
+                  },
+                  "g": {
+                    "0": 35546,
+                    "-1": 35727
+                  },
+                  "b": {
+                    "0": 35577,
+                    "-1": 35696
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213819,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 0,
+                "firstFloat32TruncationChanges": []
+              }
+            },
+            {
+              "bits": 16,
+              "pixelFormat": "rgb48le",
+              "outputBytes": 427638,
+              "lightcraftSha256": "dafbd2bd0a06870277306da76871b3e4a7d62b11440589fad9b4a3bb3d43d436",
+              "ffmpegSha256": "e2edc6bacb4b37d3e766116264d2ad9ad0e12421259fdc67f0397e8aefe8aff4",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106523,
+                "equal": 107296,
+                "maxAbs": 1,
+                "mae": 0.4981923963726329,
+                "rmse": 0.7058274550997806,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35958,
+                    "-1": 35315
+                  },
+                  "g": {
+                    "0": 35471,
+                    "-1": 35802
+                  },
+                  "b": {
+                    "0": 35867,
+                    "-1": 35406
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213526,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 293,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 602,
+                    "input": [
+                      37887,
+                      21504,
+                      1024
+                    ],
+                    "channel": "R",
+                    "code64": 37465.99928636571,
+                    "code32": 37466,
+                    "lightcraft": 37466,
+                    "ffmpeg": 37466
+                  },
+                  {
+                    "pixel": 804,
+                    "input": [
+                      58367,
+                      33791,
+                      1024
+                    ],
+                    "channel": "R",
+                    "code64": 59468.99723474272,
+                    "code32": 59469,
+                    "lightcraft": 59469,
+                    "ffmpeg": 59469
+                  },
+                  {
+                    "pixel": 964,
+                    "input": [
+                      58367,
+                      44031,
+                      1024
+                    ],
+                    "channel": "R",
+                    "code64": 60689.99730275416,
+                    "code32": 60690,
+                    "lightcraft": 60690,
+                    "ffmpeg": 60690
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ilford-hp5-plus-v1",
+          "filename": "ilford-hp5-plus-v1.cube",
+          "sha256": "afbac3c9727d06ecb241282e5964e12532bc0182b46e7982184dc9dd80cd1c4b",
+          "comparisons": [
+            {
+              "bits": 8,
+              "pixelFormat": "rgb24",
+              "outputBytes": 213819,
+              "lightcraftSha256": "a7227d5fcc9d99f9b2fea0fbbc620147cf2e50f938b726b5c4aa74707f3d28bf",
+              "ffmpegSha256": "bff8b1b598a2681793a110aeb205553a6021cb77817e179162006fac5eb1dd54",
+              "difference": {
+                "samples": 213819,
+                "unequal": 107037,
+                "equal": 106782,
+                "maxAbs": 1,
+                "mae": 0.5005962987386527,
+                "rmse": 0.7075283024294171,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35594,
+                    "-1": 35679
+                  },
+                  "g": {
+                    "0": 35594,
+                    "-1": 35679
+                  },
+                  "b": {
+                    "0": 35594,
+                    "-1": 35679
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213816,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 3,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 5144,
+                    "input": [
+                      131,
+                      195,
+                      36
+                    ],
+                    "channel": "R",
+                    "code64": 166.9999852244829,
+                    "code32": 167,
+                    "lightcraft": 167,
+                    "ffmpeg": 167
+                  },
+                  {
+                    "pixel": 5144,
+                    "input": [
+                      131,
+                      195,
+                      36
+                    ],
+                    "channel": "G",
+                    "code64": 166.9999852244829,
+                    "code32": 167,
+                    "lightcraft": 167,
+                    "ffmpeg": 167
+                  },
+                  {
+                    "pixel": 5144,
+                    "input": [
+                      131,
+                      195,
+                      36
+                    ],
+                    "channel": "B",
+                    "code64": 166.9999852244829,
+                    "code32": 167,
+                    "lightcraft": 167,
+                    "ffmpeg": 167
+                  }
+                ]
+              }
+            },
+            {
+              "bits": 16,
+              "pixelFormat": "rgb48le",
+              "outputBytes": 427638,
+              "lightcraftSha256": "326f6ae09b3418290999927c5076c8501bb7fe410bf19339dc1d3b8834b4a1a6",
+              "ffmpegSha256": "b0d125cabf8f4caa64580ab6f455f06aaa673cc0e0242690aef76140fdb23321",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106839,
+                "equal": 106980,
+                "maxAbs": 1,
+                "mae": 0.4996702818739214,
+                "rmse": 0.7068735968148204,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35660,
+                    "-1": 35613
+                  },
+                  "g": {
+                    "0": 35660,
+                    "-1": 35613
+                  },
+                  "b": {
+                    "0": 35660,
+                    "-1": 35613
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213390,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 429,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 892,
+                    "input": [
+                      41983,
+                      39935,
+                      1024
+                    ],
+                    "channel": "R",
+                    "code64": 37494.99556601667,
+                    "code32": 37495,
+                    "lightcraft": 37495,
+                    "ffmpeg": 37495
+                  },
+                  {
+                    "pixel": 892,
+                    "input": [
+                      41983,
+                      39935,
+                      1024
+                    ],
+                    "channel": "G",
+                    "code64": 37494.99556601667,
+                    "code32": 37495,
+                    "lightcraft": 37495,
+                    "ffmpeg": 37495
+                  },
+                  {
+                    "pixel": 892,
+                    "input": [
+                      41983,
+                      39935,
+                      1024
+                    ],
+                    "channel": "B",
+                    "code64": 37494.99556601667,
+                    "code32": 37495,
+                    "lightcraft": 37495,
+                    "ffmpeg": 37495
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "lomography-redscale-xr-v1",
+          "filename": "lomography-redscale-xr-v1.cube",
+          "sha256": "d56202cf505d4fdc9a3da98c9e5b18ece7a3e9faeffaec4fae2e2978a4fe65e5",
+          "comparisons": [
+            {
+              "bits": 8,
+              "pixelFormat": "rgb24",
+              "outputBytes": 213819,
+              "lightcraftSha256": "73e987a9db4002cb1c606652c50372ed9cdb8b9fbf47fddcbeccb77d33bea118",
+              "ffmpegSha256": "595357cf2e4dd604955ca81532e79a9d48de745c3438912b1d2db6969366b25e",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106669,
+                "equal": 107150,
+                "maxAbs": 1,
+                "mae": 0.498875216889051,
+                "rmse": 0.7063109916241224,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35686,
+                    "-1": 35587
+                  },
+                  "g": {
+                    "0": 35622,
+                    "-1": 35651
+                  },
+                  "b": {
+                    "0": 35842,
+                    "-1": 35431
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213817,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 2,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 38003,
+                    "input": [
+                      71,
+                      210,
+                      39
+                    ],
+                    "channel": "R",
+                    "code64": 175.9999986757869,
+                    "code32": 176,
+                    "lightcraft": 176,
+                    "ffmpeg": 176
+                  },
+                  {
+                    "pixel": 41144,
+                    "input": [
+                      245,
+                      229,
+                      27
+                    ],
+                    "channel": "R",
+                    "code64": 249.99999300059974,
+                    "code32": 250,
+                    "lightcraft": 250,
+                    "ffmpeg": 250
+                  }
+                ]
+              }
+            },
+            {
+              "bits": 16,
+              "pixelFormat": "rgb48le",
+              "outputBytes": 427638,
+              "lightcraftSha256": "7aedaa9bbc833d41aa51ed649a915f7c3080fabfcecd3962548060b4b494ee2b",
+              "ffmpegSha256": "575df67947f37a7ca9aee8a8eeb613e0dc4381218d9a323e0e1e5fe9db508507",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106531,
+                "equal": 107288,
+                "maxAbs": 1,
+                "mae": 0.49822981119545035,
+                "rmse": 0.7058539588296224,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35791,
+                    "-1": 35482
+                  },
+                  "g": {
+                    "0": 35720,
+                    "-1": 35553
+                  },
+                  "b": {
+                    "0": 35777,
+                    "-1": 35496
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213547,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 272,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 54,
+                    "input": [
+                      13878,
+                      13878,
+                      13878
+                    ],
+                    "channel": "G",
+                    "code64": 8031.999554849247,
+                    "code32": 8032,
+                    "lightcraft": 8032,
+                    "ffmpeg": 8032
+                  },
+                  {
+                    "pixel": 205,
+                    "input": [
+                      52685,
+                      52685,
+                      52685
+                    ],
+                    "channel": "G",
+                    "code64": 48005.998582236476,
+                    "code32": 48006,
+                    "lightcraft": 48006,
+                    "ffmpeg": 48006
+                  },
+                  {
+                    "pixel": 246,
+                    "input": [
+                      63222,
+                      63222,
+                      63222
+                    ],
+                    "channel": "R",
+                    "code64": 64274.99884389871,
+                    "code32": 64275,
+                    "lightcraft": 64275,
+                    "ffmpeg": 64275
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "lomochrome-purple-v1",
+          "filename": "lomochrome-purple-v1.cube",
+          "sha256": "f63a7694a848b69a31342ba518973dadf534f7a18ee9d9db0f7cc460a1cd13a8",
+          "comparisons": [
+            {
+              "bits": 8,
+              "pixelFormat": "rgb24",
+              "outputBytes": 213819,
+              "lightcraftSha256": "d0bc6a4611b9b75b5b0176787966e2e25391cfac407a9e71130100d497a63820",
+              "ffmpegSha256": "aea2b2ce4d6ea98079d5fe62937da7cce417fcb5ac4156e9cabe13491e0b4b69",
+              "difference": {
+                "samples": 213819,
+                "unequal": 107068,
+                "equal": 106751,
+                "maxAbs": 1,
+                "mae": 0.5007412811770703,
+                "rmse": 0.7076307520006958,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35523,
+                    "-1": 35750
+                  },
+                  "g": {
+                    "0": 35673,
+                    "-1": 35600
+                  },
+                  "b": {
+                    "0": 35555,
+                    "-1": 35718
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213818,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 1,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 32133,
+                    "input": [
+                      235,
+                      28,
+                      251
+                    ],
+                    "channel": "B",
+                    "code64": 218.99999926093906,
+                    "code32": 219,
+                    "lightcraft": 219,
+                    "ffmpeg": 219
+                  }
+                ]
+              }
+            },
+            {
+              "bits": 16,
+              "pixelFormat": "rgb48le",
+              "outputBytes": 427638,
+              "lightcraftSha256": "1190ef07dfd169802278ee3e81252721414a90e926d8f6485db57575c97a5301",
+              "ffmpegSha256": "10637b666e1ee8a3478a03dd51d7409c46b1f71ca980fbfa4e296644c2a2d71e",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106649,
+                "equal": 107170,
+                "maxAbs": 1,
+                "mae": 0.49878167983200744,
+                "rmse": 0.7062447733130542,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35752,
+                    "-1": 35521
+                  },
+                  "g": {
+                    "0": 35731,
+                    "-1": 35542
+                  },
+                  "b": {
+                    "0": 35687,
+                    "-1": 35586
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213476,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 343,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 161,
+                    "input": [
+                      41377,
+                      41377,
+                      41377
+                    ],
+                    "channel": "R",
+                    "code64": 43084.99800902451,
+                    "code32": 43085,
+                    "lightcraft": 43085,
+                    "ffmpeg": 43085
+                  },
+                  {
+                    "pixel": 310,
+                    "input": [
+                      29696,
+                      3072,
+                      1024
+                    ],
+                    "channel": "R",
+                    "code64": 27760.99836928533,
+                    "code32": 27761,
+                    "lightcraft": 27761,
+                    "ffmpeg": 27761
+                  },
+                  {
+                    "pixel": 508,
+                    "input": [
+                      41983,
+                      15360,
+                      1024
+                    ],
+                    "channel": "B",
+                    "code64": 5592.99998480497,
+                    "code32": 5593,
+                    "lightcraft": 5593,
+                    "ffmpeg": 5593
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fomapan-r-100-v1",
+          "filename": "fomapan-r-100-v1.cube",
+          "sha256": "17d373f5b42fa4e0f3c6834127ec6217bed29801e8e9d05a99d21945c22d9b26",
+          "comparisons": [
+            {
+              "bits": 8,
+              "pixelFormat": "rgb24",
+              "outputBytes": 213819,
+              "lightcraftSha256": "d672b784916bb5ab769badaa7768736fef1a289cc7bd82d1d21860fc15b7337d",
+              "ffmpegSha256": "5154f0e9fa7cff56165770553c22bf39d4f32b19d162cc3d4bbfd2b31bfc3f2a",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106875,
+                "equal": 106944,
+                "maxAbs": 1,
+                "mae": 0.4998386485765998,
+                "rmse": 0.706992679294913,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35648,
+                    "-1": 35625
+                  },
+                  "g": {
+                    "0": 35648,
+                    "-1": 35625
+                  },
+                  "b": {
+                    "0": 35648,
+                    "-1": 35625
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213819,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 0,
+                "firstFloat32TruncationChanges": []
+              }
+            },
+            {
+              "bits": 16,
+              "pixelFormat": "rgb48le",
+              "outputBytes": 427638,
+              "lightcraftSha256": "094ee2acee946c56149a38269ae970fae9b42e5e42ac8d0085feb649896e8c3b",
+              "ffmpegSha256": "de64fe0da01d0fc1aa36148566be21650286abb8528195897a8ea7a9a5de2b54",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106686,
+                "equal": 107133,
+                "maxAbs": 1,
+                "mae": 0.49895472338753805,
+                "rmse": 0.7063672723077833,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35711,
+                    "-1": 35562
+                  },
+                  "g": {
+                    "0": 35711,
+                    "-1": 35562
+                  },
+                  "b": {
+                    "0": 35711,
+                    "-1": 35562
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213585,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 234,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 987,
+                    "input": [
+                      39935,
+                      46079,
+                      1024
+                    ],
+                    "channel": "R",
+                    "code64": 44102.998416550545,
+                    "code32": 44103,
+                    "lightcraft": 44103,
+                    "ffmpeg": 44103
+                  },
+                  {
+                    "pixel": 987,
+                    "input": [
+                      39935,
+                      46079,
+                      1024
+                    ],
+                    "channel": "G",
+                    "code64": 44102.998416550545,
+                    "code32": 44103,
+                    "lightcraft": 44103,
+                    "ffmpeg": 44103
+                  },
+                  {
+                    "pixel": 987,
+                    "input": [
+                      39935,
+                      46079,
+                      1024
+                    ],
+                    "channel": "B",
+                    "code64": 44102.998416550545,
+                    "code32": 44103,
+                    "lightcraft": 44103,
+                    "ffmpeg": 44103
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "kodak-kodachrome-64-v1",
+          "filename": "kodak-kodachrome-64-v1.cube",
+          "sha256": "bd604911a4fc6800661a623696ea9ed4a9a72d4b9996bf73bbd2041f5732712c",
+          "comparisons": [
+            {
+              "bits": 8,
+              "pixelFormat": "rgb24",
+              "outputBytes": 213819,
+              "lightcraftSha256": "2eea1e7657b2dec4b3a24854cafaa2f0a227c3999d1520566dadfeb818988de8",
+              "ffmpegSha256": "e501a200d5189c4086781dfec63fe831dae3f7e20ad1f5c92cc3572c58b3dd49",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106736,
+                "equal": 107083,
+                "maxAbs": 1,
+                "mae": 0.499188566030147,
+                "rmse": 0.7065327777464729,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35666,
+                    "-1": 35607
+                  },
+                  "g": {
+                    "0": 35727,
+                    "-1": 35546
+                  },
+                  "b": {
+                    "0": 35690,
+                    "-1": 35583
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213815,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 4,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 35288,
+                    "input": [
+                      45,
+                      138,
+                      232
+                    ],
+                    "channel": "R",
+                    "code64": 30.999999872994657,
+                    "code32": 31,
+                    "lightcraft": 31,
+                    "ffmpeg": 31
+                  },
+                  {
+                    "pixel": 36951,
+                    "input": [
+                      205,
+                      25,
+                      78
+                    ],
+                    "channel": "R",
+                    "code64": 201.99998834423266,
+                    "code32": 202,
+                    "lightcraft": 202,
+                    "ffmpeg": 202
+                  },
+                  {
+                    "pixel": 58870,
+                    "input": [
+                      103,
+                      134,
+                      156
+                    ],
+                    "channel": "B",
+                    "code64": 155.99999787166732,
+                    "code32": 156,
+                    "lightcraft": 156,
+                    "ffmpeg": 156
+                  }
+                ]
+              }
+            },
+            {
+              "bits": 16,
+              "pixelFormat": "rgb48le",
+              "outputBytes": 427638,
+              "lightcraftSha256": "79b0dbcaa7e62fda95301d7f80ed3f011161f24841ac5a7ced8486a350a8922b",
+              "ffmpegSha256": "ab11b5376ad99de5f635be4f1098f7999003f6d0827da4cf3da45f0b3ebc48ab",
+              "difference": {
+                "samples": 213819,
+                "unequal": 106572,
+                "equal": 107247,
+                "maxAbs": 1,
+                "mae": 0.4984215621623897,
+                "rmse": 0.7059897748284955,
+                "signedCountsByChannel": {
+                  "r": {
+                    "0": 35828,
+                    "-1": 35445
+                  },
+                  "g": {
+                    "0": 35682,
+                    "-1": 35591
+                  },
+                  "b": {
+                    "0": 35737,
+                    "-1": 35536
+                  }
+                }
+              },
+              "quantizationMatches": {
+                "float64Nearest": 213819,
+                "float64Truncate": 213516,
+                "float32Truncate": 213819,
+                "float32ChangesTruncationPrediction": 303,
+                "firstFloat32TruncationChanges": [
+                  {
+                    "pixel": 642,
+                    "input": [
+                      54271,
+                      23552,
+                      1024
+                    ],
+                    "channel": "R",
+                    "code64": 54575.99968393211,
+                    "code32": 54576,
+                    "lightcraft": 54576,
+                    "ffmpeg": 54576
+                  },
+                  {
+                    "pixel": 848,
+                    "input": [
+                      17408,
+                      37887,
+                      1024
+                    ],
+                    "channel": "G",
+                    "code64": 35809.99821187462,
+                    "code32": 35810,
+                    "lightcraft": 35810,
+                    "ffmpeg": 35810
+                  },
+                  {
+                    "pixel": 1627,
+                    "input": [
+                      39935,
+                      21504,
+                      3072
+                    ],
+                    "channel": "G",
+                    "code64": 18559.999192970394,
+                    "code32": 18560,
+                    "lightcraft": 18560,
+                    "ffmpeg": 18560
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ffmpegFilterTiming": {
+      "startedAt": "2026-12-04T02:20:49.515Z",
+      "finishedAt": "2026-12-04T02:21:48.872Z",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "release": "10.0.26200",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "node": "v22.23.2",
+        "affinity": "Windows scheduler default"
+      },
+      "ffmpeg": {
+        "version": "ffmpeg version 9.1-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r\nbuilt with gcc 16.2.0 (Rev6, Built by MSYS2 project)\r\nconfiguration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-cairo --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-zlib --enable-libcurl --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-sdl2 --enable-vapoursynth --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxvid --enable-libaom --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-openal --enable-libgme --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libtheora --enable-libvo-amrwbenc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-librubberband\r\nlibavutil      61. 19.100 / 61. 19.100\r\nlibavcodec     63. 24.100 / 63. 24.100\r\nlibavformat    63. 16.100 / 63. 16.100\r\nlibavdevice    63.  5.100 / 63.  5.100\r\nlibavfilter    12.  8.100 / 12.  8.100\r\nlibswscale     10.  5.100 / 10.  5.100\r\nlibswresample   7.  6.100 /  7.  6.100\r\n\r\nExiting with exit code 0",
+        "executable": "work\\competitive-20261204\\ffmpeg\\ffmpeg-9.1-essentials_build\\bin\\ffmpeg.exe",
+        "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07"
+      },
+      "rust": {
+        "version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2",
+        "executable": "work\\competitive-20261204\\comparable-lut-timing\\run-nnwLKh\\target\\x86_64-pc-windows-msvc\\release\\examples\\measure.exe",
+        "sha256": "43fd17121badaa7b805ffdf10993d25ec7424af65ced29dcf5e848c4d0cf9046",
+        "profile": "release",
+        "target": "x86_64-pc-windows-msvc"
+      },
+      "lut": {
+        "filename": "kodak-aerochrome-iii-1443-v1.cube",
+        "sha256": "c4a9af4e715e029d321d82c40cc92f4abf9ed28360ccaa8aac29682b59158020",
+        "size": 33,
+        "interpolation": "trilinear",
+        "strength": 100
+      },
+      "conditions": {
+        "blocks": 4,
+        "warmupsPerBlock": 2,
+        "samplesPerBlock": 6,
+        "samplesPerSizeAndMethod": 24,
+        "pixelFormat": "rgb24",
+        "threadsPerLut": 1,
+        "quantiles": "nearest rank over all retained samples",
+        "schedule": "sequential alternating block order; new process per block; FFmpeg input paced at two PPM frames/s",
+        "ffmpegTimer": "bench stop t: per-frame wall seconds converted to ms; includes filter dispatch and any LUT frame management",
+        "rustTimer": "Instant around in-place Lut3d::apply_u8 only, including per-call coordinate tables",
+        "excluded": "process startup, PPM file read and decode, LUT parse, Rust input buffer reset, output transfer, encoding, encryption, hashing and storage",
+        "validation": "showinfo checks every timed frame before and after LUT; separate rawvideo checks before and after each size",
+        "output": "FFmpeg wrapped_avframe + null muxer during timing; Rust returns pixels after timing"
+      },
+      "results": [
+        {
+          "mp": 12,
+          "width": 4000,
+          "height": 3000,
+          "path": "benchmarks\\fixtures\\generated\\gradient-12mp.ppm",
+          "inputSha256": "fb253224e6b3e94de169024b2f1d77fa27c20b448cd91ace719beb12114d91d0",
+          "batches": [
+            {
+              "order": [
+                "ffmpeg",
+                "rust"
+              ],
+              "ffmpeg": {
+                "warmupMs": [
+                  196.67200000000003,
+                  193.488
+                ],
+                "milliseconds": [
+                  192.188,
+                  202.826,
+                  196.58,
+                  200.203,
+                  213.18200000000002,
+                  221.232
+                ]
+              },
+              "rust": {
+                "milliseconds": [
+                  235.14589999999998,
+                  236.16580000000002,
+                  234.1731,
+                  237.87369999999999,
+                  239.5684,
+                  233.4359
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              }
+            },
+            {
+              "order": [
+                "rust",
+                "ffmpeg"
+              ],
+              "rust": {
+                "milliseconds": [
+                  243.612,
+                  230.18959999999998,
+                  236.1476,
+                  239.2165,
+                  237.655,
+                  233.1775
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              },
+              "ffmpeg": {
+                "warmupMs": [
+                  195.212,
+                  195.803
+                ],
+                "milliseconds": [
+                  197.113,
+                  191.42000000000002,
+                  193.924,
+                  190.439,
+                  194.387,
+                  191.62699999999998
+                ]
+              }
+            },
+            {
+              "order": [
+                "ffmpeg",
+                "rust"
+              ],
+              "ffmpeg": {
+                "warmupMs": [
+                  190.036,
+                  197.36100000000002
+                ],
+                "milliseconds": [
+                  192.697,
+                  188.63,
+                  189.199,
+                  189.059,
+                  189.979,
+                  189.466
+                ]
+              },
+              "rust": {
+                "milliseconds": [
+                  227.5584,
+                  228.2044,
+                  227.76,
+                  227.9658,
+                  227.9557,
+                  229.3622
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              }
+            },
+            {
+              "order": [
+                "rust",
+                "ffmpeg"
+              ],
+              "rust": {
+                "milliseconds": [
+                  228.2283,
+                  227.0854,
+                  227.0976,
+                  227.4324,
+                  227.38569999999999,
+                  228.2336
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              },
+              "ffmpeg": {
+                "warmupMs": [
+                  190.84,
+                  188.477
+                ],
+                "milliseconds": [
+                  189.37300000000002,
+                  188.585,
+                  188.654,
+                  188.772,
+                  188.579,
+                  188.752
+                ]
+              }
+            }
+          ],
+          "summaryMs": {
+            "ffmpeg": {
+              "min": 188.579,
+              "p50": 190.439,
+              "p95": 213.18200000000002,
+              "max": 221.232
+            },
+            "rust": {
+              "min": 227.0854,
+              "p50": 229.3622,
+              "p95": 239.5684,
+              "max": 243.612
+            }
+          },
+          "validation": {
+            "pixelFormat": "rgb24",
+            "passthroughMatchesPpmBeforeAndAfter": true,
+            "beforeSha256": "0d15fb049f3c4b5c492b0a57bf4a522a4aad15e37dba7fca741a35304dc4231c",
+            "afterSha256": "0d15fb049f3c4b5c492b0a57bf4a522a4aad15e37dba7fca741a35304dc4231c",
+            "rustSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e",
+            "maxAbs": 1,
+            "differingCodes": 17988290,
+            "totalCodes": 36000000
+          }
+        },
+        {
+          "mp": 24,
+          "width": 6000,
+          "height": 4000,
+          "path": "benchmarks\\fixtures\\generated\\gradient-24mp.ppm",
+          "inputSha256": "c5061df507fb2d2b928a6de0957828591c3fa53979241576cb42316c852d1443",
+          "batches": [
+            {
+              "order": [
+                "rust",
+                "ffmpeg"
+              ],
+              "rust": {
+                "milliseconds": [
+                  473.1817,
+                  460.2067,
+                  464.6369,
+                  465.37420000000003,
+                  460.29940000000005,
+                  460.6308
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              },
+              "ffmpeg": {
+                "warmupMs": [
+                  376.521,
+                  376.96200000000005
+                ],
+                "milliseconds": [
+                  379.40299999999996,
+                  377.95099999999996,
+                  377.112,
+                  376.866,
+                  376.456,
+                  378.14799999999997
+                ]
+              }
+            },
+            {
+              "order": [
+                "ffmpeg",
+                "rust"
+              ],
+              "ffmpeg": {
+                "warmupMs": [
+                  377.803,
+                  377.02799999999996
+                ],
+                "milliseconds": [
+                  376.11899999999997,
+                  377.618,
+                  376.831,
+                  377.932,
+                  376.758,
+                  377.044
+                ]
+              },
+              "rust": {
+                "milliseconds": [
+                  455.23400000000004,
+                  459.6935,
+                  456.6628,
+                  456.1289,
+                  456.5421,
+                  457.0476
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              }
+            },
+            {
+              "order": [
+                "rust",
+                "ffmpeg"
+              ],
+              "rust": {
+                "milliseconds": [
+                  454.621,
+                  456.4664,
+                  456.519,
+                  455.852,
+                  478.9464,
+                  461.1749
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              },
+              "ffmpeg": {
+                "warmupMs": [
+                  376.393,
+                  378.762
+                ],
+                "milliseconds": [
+                  375.69,
+                  376.72,
+                  377.454,
+                  377.02799999999996,
+                  379.266,
+                  385.5
+                ]
+              }
+            },
+            {
+              "order": [
+                "ffmpeg",
+                "rust"
+              ],
+              "ffmpeg": {
+                "warmupMs": [
+                  378.42199999999997,
+                  379.772
+                ],
+                "milliseconds": [
+                  377.554,
+                  381.73699999999997,
+                  380.805,
+                  381.96200000000005,
+                  380.647,
+                  378.81
+                ]
+              },
+              "rust": {
+                "milliseconds": [
+                  459.09499999999997,
+                  458.6752,
+                  461.1957,
+                  460.7105,
+                  460.0108,
+                  465.42260000000005
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              }
+            }
+          ],
+          "summaryMs": {
+            "ffmpeg": {
+              "min": 375.69,
+              "p50": 377.554,
+              "p95": 381.96200000000005,
+              "max": 385.5
+            },
+            "rust": {
+              "min": 454.621,
+              "p50": 459.6935,
+              "p95": 473.1817,
+              "max": 478.9464
+            }
+          },
+          "validation": {
+            "pixelFormat": "rgb24",
+            "passthroughMatchesPpmBeforeAndAfter": true,
+            "beforeSha256": "3b7abd906df23b6045784b79a3f45f4d26cf9b56a883e88ce2cf2aae80ce7162",
+            "afterSha256": "3b7abd906df23b6045784b79a3f45f4d26cf9b56a883e88ce2cf2aae80ce7162",
+            "rustSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581",
+            "maxAbs": 1,
+            "differingCodes": 35976711,
+            "totalCodes": 72000000
+          }
+        }
+      ]
+    },
+    "rustKernel": {
+      "startedAt": "2026-12-04T02:26:08.140Z",
+      "finishedAt": "2026-12-04T02:26:54.836Z",
+      "host": {
+        "platform": "win32",
+        "arch": "x64",
+        "release": "10.0.26200",
+        "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+        "logicalCpus": 20,
+        "node": "v22.23.2",
+        "affinity": "Windows scheduler default"
+      },
+      "lut": {
+        "filename": "kodak-aerochrome-iii-1443-v1.cube",
+        "sha256": "c4a9af4e715e029d321d82c40cc92f4abf9ed28360ccaa8aac29682b59158020",
+        "size": 33,
+        "interpolation": "trilinear",
+        "strength": 100
+      },
+      "baseline": {
+        "version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2",
+        "executable": "work\\competitive-20261204\\comparable-lut-timing\\optimization-baseline\\measure.exe",
+        "sha256": "43fd17121badaa7b805ffdf10993d25ec7424af65ced29dcf5e848c4d0cf9046",
+        "profile": "release",
+        "target": "x86_64-pc-windows-msvc",
+        "reportPath": "work\\competitive-20261204\\comparable-lut-timing\\optimization-baseline\\timing.json",
+        "sourceSha256": "0c5bb8719e3acfbf5397cc23398194ae954ca1515b4a85753526a201edc30fd1"
+      },
+      "candidate": {
+        "version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.95.0\nLLVM version: 22.1.2",
+        "executable": "work\\competitive-20261204\\comparable-lut-timing\\rust-ab-XeCRon\\target\\x86_64-pc-windows-msvc\\release\\examples\\measure.exe",
+        "sha256": "7f40564a19ab1a6bf174d9984e5241ff63f0de345dbbd149a89ee9556adb27b0",
+        "sourceSha256": "820ec626c09488477837880b59740eac4fcdab1e41f83bc02fedf63849e848c4",
+        "profile": "release",
+        "target": "x86_64-pc-windows-msvc"
+      },
+      "conditions": {
+        "blocks": 4,
+        "warmupsPerBlock": 2,
+        "samplesPerBlock": 6,
+        "samplesPerSizeAndMethod": 24,
+        "pixelFormat": "rgb24",
+        "threadsPerLut": 1,
+        "quantiles": "nearest rank over all retained samples",
+        "rustTimer": "Instant around in-place Lut3d::apply_u8 only, including per-call coordinate tables",
+        "excluded": "process startup, PPM file read and decode, LUT parse, Rust input buffer reset, output transfer, encoding, encryption, hashing and storage",
+        "schedule": "sequential alternating baseline/candidate block order; new process per block",
+        "validation": "full output byte equality and preserved SHA-256 for each block"
+      },
+      "results": [
+        {
+          "mp": 12,
+          "width": 4000,
+          "height": 3000,
+          "path": "benchmarks\\fixtures\\generated\\gradient-12mp.ppm",
+          "inputSha256": "fb253224e6b3e94de169024b2f1d77fa27c20b448cd91ace719beb12114d91d0",
+          "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e",
+          "outputBytes": 36000000,
+          "equalAcrossAllBlocks": true,
+          "batches": [
+            {
+              "order": [
+                "baseline",
+                "candidate"
+              ],
+              "baseline": {
+                "milliseconds": [
+                  232.8323,
+                  232.3136,
+                  232.20499999999998,
+                  239.02100000000002,
+                  233.7461,
+                  232.73930000000001
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              },
+              "candidate": {
+                "milliseconds": [
+                  220.3714,
+                  220.5539,
+                  219.03539999999998,
+                  219.3458,
+                  218.89690000000002,
+                  219.3255
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              }
+            },
+            {
+              "order": [
+                "candidate",
+                "baseline"
+              ],
+              "candidate": {
+                "milliseconds": [
+                  218.4117,
+                  218.4035,
+                  217.709,
+                  217.5718,
+                  217.8105,
+                  217.49669999999998
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              },
+              "baseline": {
+                "milliseconds": [
+                  230.3151,
+                  228.377,
+                  228.9948,
+                  228.5374,
+                  227.97629999999998,
+                  229.2169
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              }
+            },
+            {
+              "order": [
+                "baseline",
+                "candidate"
+              ],
+              "baseline": {
+                "milliseconds": [
+                  229.0993,
+                  230.45280000000002,
+                  228.7051,
+                  228.7954,
+                  228.75390000000002,
+                  228.3545
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              },
+              "candidate": {
+                "milliseconds": [
+                  219.7612,
+                  221.6763,
+                  218.91379999999998,
+                  219.2792,
+                  218.7807,
+                  219.27859999999998
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              }
+            },
+            {
+              "order": [
+                "candidate",
+                "baseline"
+              ],
+              "candidate": {
+                "milliseconds": [
+                  217.3271,
+                  216.7895,
+                  217.8886,
+                  216.13379999999998,
+                  215.6263,
+                  216.5061
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              },
+              "baseline": {
+                "milliseconds": [
+                  228.9013,
+                  230.5861,
+                  228.59879999999998,
+                  228.4124,
+                  229.50209999999998,
+                  230.15109999999999
+                ],
+                "outputSha256": "138be2b45953dbf03e9ca66930d8b8eba82b685dc5db13eaeeb7a7ce91426e1e"
+              }
+            }
+          ],
+          "summaryMs": {
+            "baseline": {
+              "min": 227.97629999999998,
+              "p50": 229.0993,
+              "p95": 233.7461,
+              "max": 239.02100000000002
+            },
+            "candidate": {
+              "min": 215.6263,
+              "p50": 218.4117,
+              "p95": 220.5539,
+              "max": 221.6763
+            }
+          },
+          "p50ReductionPercent": 4.66505135546027
+        },
+        {
+          "mp": 24,
+          "width": 6000,
+          "height": 4000,
+          "path": "benchmarks\\fixtures\\generated\\gradient-24mp.ppm",
+          "inputSha256": "c5061df507fb2d2b928a6de0957828591c3fa53979241576cb42316c852d1443",
+          "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581",
+          "outputBytes": 72000000,
+          "equalAcrossAllBlocks": true,
+          "batches": [
+            {
+              "order": [
+                "candidate",
+                "baseline"
+              ],
+              "candidate": {
+                "milliseconds": [
+                  438.2228,
+                  440.0406,
+                  438.3624,
+                  441.542,
+                  443.0671,
+                  445.5289
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              },
+              "baseline": {
+                "milliseconds": [
+                  463.8186,
+                  467.59869999999995,
+                  468.2644,
+                  464.8616,
+                  470.00849999999997,
+                  462.00190000000003
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              }
+            },
+            {
+              "order": [
+                "baseline",
+                "candidate"
+              ],
+              "baseline": {
+                "milliseconds": [
+                  459.7275,
+                  462.1947,
+                  460.6783,
+                  461.6901,
+                  462.80539999999996,
+                  460.8211
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              },
+              "candidate": {
+                "milliseconds": [
+                  437.65880000000004,
+                  437.3082,
+                  437.5953,
+                  438.102,
+                  437.2967,
+                  439.12449999999995
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              }
+            },
+            {
+              "order": [
+                "candidate",
+                "baseline"
+              ],
+              "candidate": {
+                "milliseconds": [
+                  436.5594,
+                  448.7686,
+                  437.80809999999997,
+                  438.0022,
+                  437.8864,
+                  438.1705
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              },
+              "baseline": {
+                "milliseconds": [
+                  465.141,
+                  468.3912,
+                  468.4803,
+                  466.9487,
+                  470.37420000000003,
+                  466.0425
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              }
+            },
+            {
+              "order": [
+                "baseline",
+                "candidate"
+              ],
+              "baseline": {
+                "milliseconds": [
+                  461.5244,
+                  460.9027,
+                  460.4633,
+                  459.7771,
+                  462.48339999999996,
+                  461.0079
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              },
+              "candidate": {
+                "milliseconds": [
+                  437.34479999999996,
+                  436.9913,
+                  436.4195,
+                  436.9498,
+                  435.6574,
+                  440.2314
+                ],
+                "outputSha256": "dd4dd3b0c0a6e1548ea3b94c6a66858cb306573f66250394430fb3deb5b9a581"
+              }
+            }
+          ],
+          "summaryMs": {
+            "baseline": {
+              "min": 459.7275,
+              "p50": 462.48339999999996,
+              "p95": 470.00849999999997,
+              "max": 470.37420000000003
+            },
+            "candidate": {
+              "min": 435.6574,
+              "p50": 437.8864,
+              "p95": 445.5289,
+              "max": 448.7686
+            }
+          },
+          "p50ReductionPercent": 5.318461159903254
+        }
+      ]
+    }
+  }
+}

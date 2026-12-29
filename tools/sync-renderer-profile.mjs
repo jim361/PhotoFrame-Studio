@@ -1,0 +1,23 @@
+// Run after replacing the WASM package so that framed 16-bit exports use the renderer's ICC.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import init, { LightCraftPhoto } from '../packages/lightcraft-bridge/pkg/lightcraft_bridge.js';
+import { rgbPng, readRgb16 } from '../packages/lightcraft-bridge/tests/stage3-fixtures.mjs';
+const path = file => new URL('../' + file, import.meta.url);
+const bridge = 'packages/lightcraft-bridge/';
+const wasm = readFileSync(path(bridge + 'pkg/lightcraft_bridge_bg.wasm'));
+const sha = value => createHash('sha256').update(value).digest('hex');
+await init({ module_or_path: wasm });
+const photo = new LightCraftPhoto(rgbPng(16, 12, 8, (x, y) => [x*10, y*10, 123]));
+const { revision, process } = JSON.parse(readFileSync(path(bridge + 'control-schema.json')));
+const settings = JSON.stringify({ version: 1, format: 'photoframe-lightcraft', process, revision, controls: {} });
+const { icc } = readRgb16(photo.export_png16_original(settings));
+photo.free();
+assert.equal(icc.readUInt32BE(0), icc.length);
+assert.equal(icc.toString('ascii', 16, 20), 'RGB ');
+assert.equal(icc.toString('ascii', 36, 40), 'acsp');
+assert.match(icc.toString('latin1').replaceAll('\0', ''), /srgb/i);
+const comment = '// Fixed product WASM ' + sha(wasm).slice(0,8) + '… generated sRGB ICC; SHA-256 ' + sha(icc) + '.';
+console.log(comment);
+writeFileSync(path('apps/editor/src/frame16Profile.ts'), comment + '\nexport const frame16SrgbProfile = Uint8Array.from([' + [...icc].join(',') + ']);\n');

@@ -1,0 +1,83 @@
+/* The rail and inspector use the existing panel focus boundary. */
+:root {
+  --chrome:#2c2c2c;
+  --surface:#2b2b2b;
+  --raised:#3a3a3a;
+  --well:#222;
+  --inset:#323232;
+  --surround:#1c1c1c;
+  --line:#414141;
+  --control-line:#535353;
+  --muted:#bfbfbf;
+  --accent:#ffcb80;
+}
+@media (min-width:901px) {
+  .app:not(.preview-expanded) { --editor-tools-width:clamp(380px,30vw,416px) }
+  .app .controls-panel.lc-panel {
+    grid-template-columns:minmax(0,1fr) 56px;
+    grid-template-rows:44px minmax(0,1fr);
+    grid-template-areas:"heading tabs" "content tabs";
+    background:var(--surface);
+  }
+  .app .lc-panel .panel-content { min-width:0; min-height:0; grid-area:content }
+}
+.app .lc-panel .editor-tabs {
+  grid-area:tabs; display:flex; flex-direction:column; gap:7px; align-items:center;
+  align-self:stretch; background:#282828; border:0; border-left:1px solid #171717;
+  padding:12px 0; overflow-y:auto; scrollbar-width:thin;
+}
+.app .lc-panel .editor-tabs::before,.app .lc-panel .editor-tabs::after,
+.app .lc-panel .editor-tabs > button::after,.app .lc-panel .editor-tabs > button::before {content:none}
+.app .lc-panel .editor-tabs > button {
+  display:flex; flex-direction:column; gap:5px; align-items:center; justify-content:center; flex:none;
+  width:44px; height:52px; min-height:0; font-weight:500; font-size:11px; line-height:1.15;
+  border:0; border-radius:6px; color:#c0c0c0; padding:0; background:transparent;
+}
+.app .lc-panel .editor-tabs > button:is(:hover,:focus-visible) {background:#393939;color:#fff}
+.app .lc-panel .editor-tabs > button[aria-selected=true] {color:var(--accent); background:#43403c}
+.app .lc-panel .editor-tabs > button[aria-selected=true] span { transform:none }
+.app .lc-panel .editor-tabs > button:focus-visible {outline:2px solid #fff;outline-offset:1px}
+.app .lc-panel .editor-tabs > #tab-frame {margin-top:12px; position:relative}
+.app .lc-panel .editor-tabs > #tab-frame::before {
+  content:"";position:absolute;top:-10px;height:1px;left:5px;right:5px;background:#505050;
+}
+.lc-panel-heading {grid-area:heading;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #181818;padding:0 17px}
+.lc-panel-heading strong{font-size:15px;font-weight:650;letter-spacing:-.02em}
+.lc-controls{padding:0 0 18px;text-align:left;font-size:13px;color:#eee}
+.lc-row,.lc-control{display:flex;align-items:center;justify-content:space-between}
+.lc-row{min-height:52px;padding:10px 17px}
+.lc-controls :is(button,select){min-height:28px;background:#333;border:1px solid #515151;color:#eee;border-radius:5px;font-size:12px;padding:4px 9px}
+.lc-controls button:enabled:hover{background:#444}
+.lc-controls button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.lc-controls details{border-top:1px solid #181818;padding:0 17px}
+.lc-controls details[open]{padding-bottom:10px}
+.lc-controls summary{display:flex;align-items:center;gap:9px;min-height:45px;cursor:pointer;font-size:14px;font-weight:600}
+.lc-controls summary::-webkit-details-marker{display:none}
+.lc-controls details:not([open]) summary svg{transform:rotate(-90deg)}
+.lc-control{flex-wrap:wrap;gap:0 9px;min-height:55px;padding-bottom:7px;color:#d3d3d3}
+.lc-controls .lc-reset{background:transparent;border:0;display:flex;gap:7px;align-items:center;padding:0;color:#eee;font-variant-numeric:tabular-nums}
+.lc-controls .lc-reset:disabled{opacity:1;color:#bdbdbd}
+.lc-controls .lc-reset:enabled{color:var(--accent)}
+.lc-control input[type=range]{width:100%;margin:0;height:20px;appearance:none;background:transparent;cursor:ew-resize}
+.lc-control input[type=range]::-webkit-slider-runnable-track{height:3px; background:#616161; border-radius:3px}
+.lc-control input[type=range]::-webkit-slider-thumb{appearance:none;height:14px;width:14px;margin-top:-5.5px;border:2px solid #c9c9c9;border-radius:50%;background:var(--surface)}
+.lc-control input[type=range]:is(:focus-visible,:hover)::-webkit-slider-thumb{border-color:var(--accent)}
+.lc-controls .lc-note {color:var(--accent);margin:0 17px 12px;line-height:1.5}
+.lc-geometry .native-geometry {display:grid;gap:15px;padding:0 17px}
+.lc-geometry .advanced-picker,.lc-geometry .advanced-fine{display:flex;gap:4px;flex-wrap:wrap}
+.lc-geometry .advanced-picker>button {flex:auto}
+.lc-geometry .advanced-scalar{display:grid;gap:6px;padding:8px 0}
+.lc-geometry :is(.slider-heading,.advanced-extremes){display:flex;align-items:center;justify-content:space-between}
+.lc-geometry .advanced-extremes,.lc-geometry p{font-size:12px;color:var(--muted);margin:0}
+.lc-geometry .advanced-fine{justify-content:flex-end}
+.lc-geometry .context-help{padding:0}
+.lc-geometry label select{margin-left:10px}
+.lc-geometry input[type=range]{width:100%}
+@media(max-width:900px){
+  .app .controls-panel.lc-panel {grid-template-columns:minmax(0,1fr) 52px; grid-template-rows:36px minmax(0,1fr);grid-template-areas:"heading tabs" "content tabs"}
+  .app .lc-panel .editor-tabs{padding:5px 0}
+}
+
+.local-logos > div { display: flex; gap: 6px; flex-wrap: wrap; }
+.local-logos .frame-action { flex: 1 0 auto; width: auto; }
+.local-logos .control-note:empty { display: none; }

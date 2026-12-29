@@ -1,0 +1,30 @@
+{
+  "exe": {
+    "bytes": 32798720,
+    "sha256": "8aaa858c53036e0d364a3d9dfe4f6f1c7ed2b306c9cbc33e100f909e9317ba02"
+  },
+  "browser": "Edg/158.0.4370.61",
+  "positive": {
+    "bytes": 14146417,
+    "sha256": "75bac988fdfbe1fc6e1a4b2ecfb219e348e03cec229f94a3c4ac2063e7c2c997"
+  },
+  "project": {
+    "bytes": 20305167,
+    "sha256": "a4a22990c48c0ce0aede192bd7fbae62b3bf11ead3a8db0fae549e259b9690be",
+    "version": 2
+  },
+  "initialOutput": {
+    "bytes": 15771611,
+    "sha256": "f6ca96c6bf5ab7f0180401e4df39f080393f9ff665c384fa411dc57fbdb0389e",
+    "width": 2020,
+    "height": 1363,
+    "bitDepth": 16
+  },
+  "restoredOutput": {
+    "bytes": 15771611,
+    "sha256": "f6ca96c6bf5ab7f0180401e4df39f080393f9ff665c384fa411dc57fbdb0389e",
+    "width": 2020,
+    "height": 1363,
+    "bitDepth": 16
+  }
+}

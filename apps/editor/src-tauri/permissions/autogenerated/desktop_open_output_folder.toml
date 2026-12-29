@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desktop-open-output-folder"
+description = "Enables the desktop_open_output_folder command without any pre-configured scope."
+commands.allow = ["desktop_open_output_folder"]
+
+[[permission]]
+identifier = "deny-desktop-open-output-folder"
+description = "Denies the desktop_open_output_folder command without any pre-configured scope."
+commands.deny = ["desktop_open_output_folder"]

@@ -1,0 +1,31 @@
+PhotoFrameStudio — independent LightCraft WASM bridge proof
+
+This package uses LightCraft at commit
+3fce8cc399e982319f362c7d819221fd1b379562
+https://github.com/storytold/lightcraft
+
+LightCraft
+Copyright (c) 2026 ArtCraft Team and the LightCraft contributors.
+Licensed under the MIT License or the Apache License, Version 2.0, at your option.
+The original LICENSE-MIT, LICENSE-APACHE and NOTICE are reproduced unchanged in
+licenses/lightcraft/. The original assets/ATTRIBUTION.md is reproduced there as
+ATTRIBUTION.md. Those notices describe the entire upstream project; reproducing
+them does not mean this bridge embeds its UI, fonts, models or brand assets.
+
+LightCraft v0.24.0 crates are pinned Git dependencies except the local pipeline.
+Studio adapts perspective crop bounds, resampling of large inputs and brush placement.
+The source changes and checksums are recorded in vendor/lightcraft-pipeline.
+The test-only owned blur adapts the v0.24 raster code. The sRGB selector swatch
+and PNG output sink retain adaptations of the 0.18 pipeline and encoder.
+control-schema.json records the process-2 document format for existing Studio edits.
+The engine revision is recorded separately in build-provenance.json.
+
+Additional upstream source https://github.com/storytold/craft-libs
+ef61dfcc77558e2c2caea9664c19b35c31a54456
+Dependency and license records accompany the build under licenses and dependency-sources.json.
+
+Straighten editor crop fitting and coordinate conversion in
+apps/editor/src/nativeComposition.ts are adapted from LightCraft
+crates/geom/src/crop.rs at ae7ac42a109e3a18481c916d55516ed60535e49f
+(CropGeometry, with_angle and max_inscribed_scale), MIT OR Apache-2.0.
+The pinned license texts are included under licenses/.

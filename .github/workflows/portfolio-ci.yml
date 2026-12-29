@@ -1,0 +1,94 @@
+name: Portfolio CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '22.23.2'
+
+jobs:
+  editor:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Check desktop version and release tag
+        run: npm run check:version
+
+      - name: Install locked npm dependencies
+        id: install
+        run: npm ci
+
+      - name: Test the editor
+        run: npm test --workspace @photoframe/editor
+
+      - name: Build the editor
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+
+  engine:
+    runs-on: ubuntu-24.04
+    env:
+      RUSTUP_TOOLCHAIN: '1.95.0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install locked editor dependencies for WASM tests
+        run: npm ci
+
+      - name: Generate and verify pinned LUT fixtures
+        run: node --experimental-strip-types benchmarks/fixtures/generate.mjs
+
+      - name: Verify packaged WASM and built-in looks
+        run: |
+          (cd packages/lightcraft-bridge/pkg && sha256sum --check --strict SHA256SUMS)
+          node --experimental-strip-types packages/lightcraft-bridge/tests/look-proof.mjs
+          node --experimental-strip-types --test apps/editor/tests/batchWasm.test.mjs apps/editor/tests/presetBatchOutput.test.mjs
+
+      - name: Install pinned Rust
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+
+      - name: Test the pure Rust LUT core
+        run: cargo test --locked --manifest-path packages/lut-core/Cargo.toml
+
+      - name: Test the experimental Rust negative converter
+        run: cargo test --locked --manifest-path packages/negative-scan/Cargo.toml
+
+      - name: Test the Rust bridge
+        run: |
+          node packages/lightcraft-bridge/scripts/verify-vendored-pipeline.mjs
+          range_root="$(mktemp -d "$RUNNER_TEMP/photoframe-range.XXXXXX")"
+          PHOTOFRAME_RANGE_FIXTURES="$range_root/fixtures" cargo test --locked --manifest-path packages/lightcraft-bridge/Cargo.toml --lib --tests
+
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Check portfolio documentation links
+        run: npm run check:docs

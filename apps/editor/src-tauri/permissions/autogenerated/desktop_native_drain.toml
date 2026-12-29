@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-desktop-native-drain"
+description = "Enables the desktop_native_drain command without any pre-configured scope."
+commands.allow = ["desktop_native_drain"]
+
+[[permission]]
+identifier = "deny-desktop-native-drain"
+description = "Denies the desktop_native_drain command without any pre-configured scope."
+commands.deny = ["desktop_native_drain"]

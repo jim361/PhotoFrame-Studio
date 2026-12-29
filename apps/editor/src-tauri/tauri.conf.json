@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PhotoFrame Studio",
+  "version": "0.1.89",
+  "identifier": "io.photoframestudio.desktop",
+  "build": {
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{
+      "label": "main",
+      "create": false,
+      "title": "PhotoFrame Studio",
+      "width": 1440,
+      "height": 960,
+      "minWidth": 1024,
+      "minHeight": 700,
+      "dragDropEnabled": false
+    }],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'",
+      "capabilities": ["main"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "category": "Photography",
+    "shortDescription": "Local photo editing and frames",
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "resources": {
+      "resources/native/native_helper.exe": "native/native_helper.exe",
+      "resources/native/native-manifest.json": "native/native-manifest.json",
+      "resources/native/NOTICE.txt": "native/NOTICE.txt"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": { "installMode": "currentUser", "languages": ["Korean", "English"], "displayLanguageSelector": false }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1600" viewBox="0 0 1400 1600">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8caba9"/><stop offset="1" stop-color="#e9dbc3"/></linearGradient>
+    <linearGradient id="sand" x2=".7" y2="1"><stop stop-color="#e4bd8d"/><stop offset="1" stop-color="#ba8a64"/></linearGradient>
+    <linearGradient id="shade" x2="1" y2="1"><stop stop-color="#a57659"/><stop offset="1" stop-color="#d8ae82"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".06"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#grain)">
+    <path fill="url(#sky)" d="M0 0h1400v1600H0z"/>
+    <circle cx="970" cy="380" r="105" fill="#f3e7c8"/>
+    <path d="M0 830Q260 640 570 849T1400 755V1600H0Z" fill="#d6b89a"/>
+    <path d="M0 1051Q376 687 864 950Q1142 1120 1400 912V1600H0Z" fill="url(#sand)"/>
+    <path d="M0 1068Q260 1144 549 1018Q732 933 864 950Q660 1043 573 1201Q472 1392 665 1600H0Z" fill="url(#shade)"/>
+    <path d="M0 1068Q260 1144 549 1018Q732 933 864 950" fill="none" stroke="#f1d1a5" stroke-width="4"/>
+    <path d="M770 1262q195-105 630-42M806 1301q215-98 594-39M845 1340q200-83 555-35M870 1380q202-73 530-30M906 1421q199-63 494-28M944 1464q188-55 456-24" fill="none" stroke="#e4be93" stroke-width="3" opacity=".6"/>
+    <g fill="#4d6050"><path d="m239 938 9-170 9 170Z"/><path d="M252 849q-85 9-92-49q51-11 92 49M249 821q-53-63-25-95q37 33 25 95M250 844q60-64 102-40q-19 50-102 40"/></g>
+    <path d="M730 1160l9 5m14 14 10 5m11 17 9 5m13 17 8 5" stroke="#8e6c51" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

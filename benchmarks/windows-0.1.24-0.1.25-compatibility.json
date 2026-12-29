@@ -1,0 +1,82 @@
+{
+  "baseline": "0.1.22",
+  "browser": "Edg/158.0.4370.61",
+  "builds": {
+    "0.1.24": {
+      "executable": {
+        "bytes": 32798208,
+        "sha256": "fa8a263ea5ea6528cd1c2a162152d8cf33f17b039cb48c2e7881b4d3e5729560"
+      },
+      "matchedOutputs": 8,
+      "rejectedUnexpectedExternalLut": true
+    },
+    "0.1.25": {
+      "executable": {
+        "bytes": 32798720,
+        "sha256": "8aaa858c53036e0d364a3d9dfe4f6f1c7ed2b306c9cbc33e100f909e9317ba02"
+      },
+      "matchedOutputs": 8,
+      "rejectedUnexpectedExternalLut": true
+    }
+  },
+  "matchedOutputHashes": [
+    {
+      "slot": "after",
+      "index": 0,
+      "bytes": 26931205,
+      "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288"
+    },
+    {
+      "slot": "pngSingle",
+      "index": 0,
+      "bytes": 27264086,
+      "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+    },
+    {
+      "slot": "batchPng",
+      "index": 0,
+      "bytes": 26931205,
+      "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288"
+    },
+    {
+      "slot": "batchPng",
+      "index": 1,
+      "bytes": 27264086,
+      "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+    },
+    {
+      "slot": "batchJpeg",
+      "index": 0,
+      "bytes": 4785358,
+      "sha256": "120f6e9d0c8e28fe137b5ea109a7c801e5b2cca3458dea1a936318cf83ad9017"
+    },
+    {
+      "slot": "batchJpeg",
+      "index": 1,
+      "bytes": 4776843,
+      "sha256": "9146af2a021dd9f23afa9b69c0d861a684f4a01bfe6a138246d9e8f041768697"
+    },
+    {
+      "slot": "relinkedV11",
+      "index": 0,
+      "bytes": 27264086,
+      "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+    },
+    {
+      "slot": "legacyResult",
+      "index": 0,
+      "bytes": 2921991,
+      "sha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+    }
+  ],
+  "matchedSeparateV11": {
+    "workspace": {
+      "bytes": 37043220,
+      "sha256": "aa9f682d56071c9d5091f3e303097f162bddba54d507b0c75654b1eab2a399f0"
+    },
+    "output": {
+      "bytes": 27264086,
+      "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+    }
+  }
+}

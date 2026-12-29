@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "path": "apps/editor/src/filmLook.ts",
+    "sha256": "9d11db9ab7e4bca09bdd182202bf0fa2235a7104592a4e50a182dca8f3ad4c6b"
+  },
+  "files": {
+    "golden-amber-fade-v1-0-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "7ded71e2daa80f89f34b7413d600cb6f571beaa396268c0c8e60ba2babc0aa87"
+    },
+    "golden-amber-fade-v1-0-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "fd9bda62cd4963a3b15b6f97790364fb6d0540ca4f45f4401256ffa26b391bef"
+    },
+    "golden-amber-fade-v1-0-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "f741337efb54632773e15e7e61e4b6d56126df57109a5620cfffdf4ae52a1d0b"
+    },
+    "golden-amber-fade-v1-0-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "fcf9eebb5583ee638b05d3f90384b24dd4b7a8b0984509778dd10236f7602863"
+    },
+    "golden-amber-fade-v1-100-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "83bd201d6cfae840feb60e0ce20b318a565271d1b4ddb0f1d0d18b993bff090c"
+    },
+    "golden-amber-fade-v1-100-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "516e7e5521bafd6d33135304297c1c89efc3fd98fe57abfca470cca9d96b330e"
+    },
+    "golden-amber-fade-v1-100-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "fbb8376e7e1cbb7723a309f54e5e68118e63030673141cb4ee4f060c3893e613"
+    },
+    "golden-amber-fade-v1-100-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "8dbe77bf2e473aa72c0cfbc55029f3a7d329d36b7d702469ebc3562f23b16ada"
+    },
+    "golden-amber-fade-v1-37-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "6f75a084f06fa229af0bf74d16f6ca35a31a1c472df9aff01c13700dda689648"
+    },
+    "golden-amber-fade-v1-37-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "772d7c136110f9ef2877954028f197e7445cc9a256b1ac321f0faf74716ca3bc"
+    },
+    "golden-amber-fade-v1-37-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "503588f3cd572ec44a06f48a3a9e69cb03cf452b39339cb5dae252dec0c5909a"
+    },
+    "golden-amber-fade-v1-37-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "bca7cf768e314c8ec2904084d997841c485d258771e4d1da5c85e5ee94a8ac91"
+    },
+    "golden-cases.tsv": {
+      "bytes": 8750,
+      "sha256": "76a7443eee80d1c152dd104e867af53674abd588372a527d5657ee83dfa95edd"
+    },
+    "golden-coastal-blue-v1-0-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "7ded71e2daa80f89f34b7413d600cb6f571beaa396268c0c8e60ba2babc0aa87"
+    },
+    "golden-coastal-blue-v1-0-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "fd9bda62cd4963a3b15b6f97790364fb6d0540ca4f45f4401256ffa26b391bef"
+    },
+    "golden-coastal-blue-v1-0-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "f741337efb54632773e15e7e61e4b6d56126df57109a5620cfffdf4ae52a1d0b"
+    },
+    "golden-coastal-blue-v1-0-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "fcf9eebb5583ee638b05d3f90384b24dd4b7a8b0984509778dd10236f7602863"
+    },
+    "golden-coastal-blue-v1-100-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "63c863858bb54fe0d9140e1b4195f1d5f7f11735e2227c1272cd9ba33ca3ac45"
+    },
+    "golden-coastal-blue-v1-100-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "f2ed7deed9837a37905ac2e267c309574569e9a70078b819839df54007d43a5d"
+    },
+    "golden-coastal-blue-v1-100-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "2cac532c5dc9050b1c7618103827943e5b1dd85312fb3f915bc41df9f0b436c5"
+    },
+    "golden-coastal-blue-v1-100-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "281221970e9e869830fcd92cb3465e551b7de66d101e6762aaf469282c23b2aa"
+    },
+    "golden-coastal-blue-v1-37-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "34f26ed372122b47b92ab29878f283b0cd726e5cc3d4d6633170a2e7005f160e"
+    },
+    "golden-coastal-blue-v1-37-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "5f34254056bed7261d18245d2c272388c953ebfa6535b649da8e342d02c6abef"
+    },
+    "golden-coastal-blue-v1-37-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "aa23316c751c5a2145e55d53aa71db5f7016832f1661c2ec62875dc4ce69ed01"
+    },
+    "golden-coastal-blue-v1-37-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "85463b46a4f6d71982793155f96fa6b4a98ad02e27020a93d4ada489cefb2775"
+    },
+    "golden-kodak-ektar-100-e4046-v1-0-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "7ded71e2daa80f89f34b7413d600cb6f571beaa396268c0c8e60ba2babc0aa87"
+    },
+    "golden-kodak-ektar-100-e4046-v1-0-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "fd9bda62cd4963a3b15b6f97790364fb6d0540ca4f45f4401256ffa26b391bef"
+    },
+    "golden-kodak-ektar-100-e4046-v1-0-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "f741337efb54632773e15e7e61e4b6d56126df57109a5620cfffdf4ae52a1d0b"
+    },
+    "golden-kodak-ektar-100-e4046-v1-0-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "fcf9eebb5583ee638b05d3f90384b24dd4b7a8b0984509778dd10236f7602863"
+    },
+    "golden-kodak-ektar-100-e4046-v1-100-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "5c98d5161b82f77be6e060c778b717a723228180dc2fd3cbda1f5d8037be955d"
+    },
+    "golden-kodak-ektar-100-e4046-v1-100-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "13a12ae86233adb3b3ecfd8ec5e5b9b1ab90135155134612de7d9fa25378ef83"
+    },
+    "golden-kodak-ektar-100-e4046-v1-100-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "dc3d34adf534473b4636d7677b3f3ec9bd424343e156e72d18d48316460106b7"
+    },
+    "golden-kodak-ektar-100-e4046-v1-100-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "c16240875dc77acfd046ff022d1fa78134c9e521c12628718098231069a1a027"
+    },
+    "golden-kodak-ektar-100-e4046-v1-37-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "3ab9dc84dd17191b9cfa7e3b8568abdd6cf2b9d136cf54d0f05512bcf69fb273"
+    },
+    "golden-kodak-ektar-100-e4046-v1-37-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "6191e3e915e06fecddfe89a1dd6a302b7548a8504f6fc9d34b983468582dafd6"
+    },
+    "golden-kodak-ektar-100-e4046-v1-37-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "82c24f36a4ed91706ea560cd5485ebe39f714b95ad1ea4350d0cc3ab7e6958c3"
+    },
+    "golden-kodak-ektar-100-e4046-v1-37-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "e79a29f1a5d0bc1a2be3cf47082a53849621af953125e0bf1db10ee5c5d5a5b6"
+    },
+    "golden-kodak-gold-200-e7022-v1-0-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "7ded71e2daa80f89f34b7413d600cb6f571beaa396268c0c8e60ba2babc0aa87"
+    },
+    "golden-kodak-gold-200-e7022-v1-0-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "fd9bda62cd4963a3b15b6f97790364fb6d0540ca4f45f4401256ffa26b391bef"
+    },
+    "golden-kodak-gold-200-e7022-v1-0-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "f741337efb54632773e15e7e61e4b6d56126df57109a5620cfffdf4ae52a1d0b"
+    },
+    "golden-kodak-gold-200-e7022-v1-0-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "fcf9eebb5583ee638b05d3f90384b24dd4b7a8b0984509778dd10236f7602863"
+    },
+    "golden-kodak-gold-200-e7022-v1-100-gradient-1.3mp.rgb8": {
+      "bytes": 3900000,
+      "sha256": "f8f541d1f8f80e2daf4eaa9a3a5bb711f1ebc992f035a66d375c3a790f566cb6"
+    },
+    "golden-kodak-gold-200-e7022-v1-100-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "60598193b14f1943ab240a5c4cd5c7e3f8ce63ea1d3c1b4dddcb8e238be8656f"
+    },
+    "golden-kodak-gold-200-e7022-v1-100-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "ef4ca3950292e7a9e3ac10544e311a5efcc27143eea154ac41b618f3d995a509"
+    },
+    "golden-kodak-gold-200-e7022-v1-100-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "844f35614a47882c0aefe32fd8ab6241c4974d9d8fbcee0203d8798446826c1b"
+    },
+    "golden-kodak-gold-200-e7022-v1-100-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "5bcc90a08580a36696fb91c7a734bc455572e7a6d5414f9210389a85c4dca009"
+    },
+    "golden-kodak-gold-200-e7022-v1-37-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "a8202e4e6ad25fe8d4f3d2c549ef23eaf6eaefbfb1ae3c413f734ebb7f971f9e"
+    },
+    "golden-kodak-gold-200-e7022-v1-37-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "9a66725a73f3c0013667423a40e56294ac96bc82675500ff3af0140a336017ed"
+    },
+    "golden-kodak-gold-200-e7022-v1-37-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "9a6168d17653787c3c5ef5514716201be77bfcbc1b1b16757090edf6b17454a5"
+    },
+    "golden-kodak-gold-200-e7022-v1-37-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "c7ec735b6fee0f986ed5926e599a501d58726d597ad58049350e237f3cf17f99"
+    },
+    "golden-kodak-portra-400-e4050-v1-0-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "7ded71e2daa80f89f34b7413d600cb6f571beaa396268c0c8e60ba2babc0aa87"
+    },
+    "golden-kodak-portra-400-e4050-v1-0-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "fd9bda62cd4963a3b15b6f97790364fb6d0540ca4f45f4401256ffa26b391bef"
+    },
+    "golden-kodak-portra-400-e4050-v1-0-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "f741337efb54632773e15e7e61e4b6d56126df57109a5620cfffdf4ae52a1d0b"
+    },
+    "golden-kodak-portra-400-e4050-v1-0-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "fcf9eebb5583ee638b05d3f90384b24dd4b7a8b0984509778dd10236f7602863"
+    },
+    "golden-kodak-portra-400-e4050-v1-100-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "13681decf3f7f1a99929a5634ef7d034aaf228c54641da999abecdd7eeb76dad"
+    },
+    "golden-kodak-portra-400-e4050-v1-100-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "98275dd483366fa748b3763598480eaa49d7a6a100abb237fedc0ba5eb21f6cb"
+    },
+    "golden-kodak-portra-400-e4050-v1-100-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "40bdb979c685beda98c1aa6895e5f24706dfa847634c1ba4368f28a682a37c2b"
+    },
+    "golden-kodak-portra-400-e4050-v1-100-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "5539c86b6ec3a03412fff3f429486e143f6bc18383fb42e6bdabb10f3e6f8985"
+    },
+    "golden-kodak-portra-400-e4050-v1-37-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "277b76dd9eb8dd2f2d22a7b88416ae9c93eb06c036412a6a5dab4812623f3369"
+    },
+    "golden-kodak-portra-400-e4050-v1-37-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "849a86074b937cc5d82af1769d9469cd2e6f894d2d79ae625ae72477d4f924ac"
+    },
+    "golden-kodak-portra-400-e4050-v1-37-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "33c6a91d8d757158d6cfd480c2eac1b073c7a9d8c261c3aafb51e9b861ef8041"
+    },
+    "golden-kodak-portra-400-e4050-v1-37-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "612ccfc7e548685231b62600ee7096fbf270041e4de357f94a06ec1b4cdb9b76"
+    },
+    "golden-silver-noir-v1-0-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "7ded71e2daa80f89f34b7413d600cb6f571beaa396268c0c8e60ba2babc0aa87"
+    },
+    "golden-silver-noir-v1-0-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "fd9bda62cd4963a3b15b6f97790364fb6d0540ca4f45f4401256ffa26b391bef"
+    },
+    "golden-silver-noir-v1-0-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "f741337efb54632773e15e7e61e4b6d56126df57109a5620cfffdf4ae52a1d0b"
+    },
+    "golden-silver-noir-v1-0-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "fcf9eebb5583ee638b05d3f90384b24dd4b7a8b0984509778dd10236f7602863"
+    },
+    "golden-silver-noir-v1-100-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "02398d13be684ae289551775dfdbeccc4dbbc5615e2665f6cacb53ffa1635374"
+    },
+    "golden-silver-noir-v1-100-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "e3978fa3004fffd7ac6b79f7db63c6fba1a7c280f1cd8eef3ee734c4cb6d83b4"
+    },
+    "golden-silver-noir-v1-100-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "1f19458ef680a000cbe8e05ac482ea1ae869fa8c2df6cb9e425cf32ca27a5fbe"
+    },
+    "golden-silver-noir-v1-100-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "e2b806463ee6ceead739ef297decb0524a0df30b96af3c7ff272aa8273335403"
+    },
+    "golden-silver-noir-v1-37-samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "ac010e2cca7d54f1b60ab37895a515a00010baf93534ade6a7a9694e63722540"
+    },
+    "golden-silver-noir-v1-37-samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "a0ef1652205c6ab3b54ff7fe308bd1dd3229e4890c7a16cb0cad437d33a6de4e"
+    },
+    "golden-silver-noir-v1-37-samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "ca37d5b3d12b7659a2e29b2662a07e4dcc9e5661eaf73850a91335d951d52497"
+    },
+    "golden-silver-noir-v1-37-samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "6b200eae40a602e79450b7ff74e89c049bf199920f878055d5ff814ef9a2d5bc"
+    },
+    "gradient-1.3mp.ppm": {
+      "bytes": 3900017,
+      "sha256": "232fd9a4c2da2e1cadbd15c5ce4be0eb8d115fcc42b5f049975ab147806fe6f3"
+    },
+    "gradient-1.3mp.rgb8": {
+      "bytes": 3900000,
+      "sha256": "be6d9fdb0067846d112873927c4ad4a58a255b9c939bb10a9fcfaec3b5005b18"
+    },
+    "gradient-12mp.ppm": {
+      "bytes": 36000017,
+      "sha256": "fb253224e6b3e94de169024b2f1d77fa27c20b448cd91ace719beb12114d91d0"
+    },
+    "gradient-24mp.ppm": {
+      "bytes": 72000017,
+      "sha256": "c5061df507fb2d2b928a6de0957828591c3fa53979241576cb42316c852d1443"
+    },
+    "look-33.cube": {
+      "bytes": 1306570,
+      "sha256": "b3677ef681b2ec5841f2d2ae872088337e785af8f76a3b29631e4669ec1caf75"
+    },
+    "look-65.cube": {
+      "bytes": 9980750,
+      "sha256": "391b90b9accd65e38da6ec30f4a3318938b83aba8866bc012b3191c0fedd662b"
+    },
+    "samples.rgb16": {
+      "bytes": 63888,
+      "sha256": "7ded71e2daa80f89f34b7413d600cb6f571beaa396268c0c8e60ba2babc0aa87"
+    },
+    "samples.rgb8": {
+      "bytes": 31944,
+      "sha256": "fd9bda62cd4963a3b15b6f97790364fb6d0540ca4f45f4401256ffa26b391bef"
+    },
+    "samples.rgba16": {
+      "bytes": 85184,
+      "sha256": "f741337efb54632773e15e7e61e4b6d56126df57109a5620cfffdf4ae52a1d0b"
+    },
+    "samples.rgba8": {
+      "bytes": 42592,
+      "sha256": "fcf9eebb5583ee638b05d3f90384b24dd4b7a8b0984509778dd10236f7602863"
+    },
+    "table-amber-fade-v1.f32le": {
+      "bytes": 431244,
+      "sha256": "80c191ed5319df93b7cb4f0a3f66971397e658f026b6fc908acdc40b91f31da1"
+    },
+    "table-coastal-blue-v1.f32le": {
+      "bytes": 431244,
+      "sha256": "6dbda2f2826890c495253be97734ab14614a07de17f36836a1fc1730ff376800"
+    },
+    "table-kodak-ektar-100-e4046-v1.f32le": {
+      "bytes": 431244,
+      "sha256": "e54954cbc112d507f542311ce07dd801c0d7ce6d19c4ba39861586dd9c6a98be"
+    },
+    "table-kodak-gold-200-e7022-v1.f32le": {
+      "bytes": 431244,
+      "sha256": "67dad5104305ea47f8d609ac29fad79d541bbdd9b810779f93b1cdd730946ac4"
+    },
+    "table-kodak-portra-400-e4050-v1.f32le": {
+      "bytes": 431244,
+      "sha256": "99ecf99272633c83256b94db9bd2217f5b7405d4036f433c9ecee075e108744c"
+    },
+    "table-silver-noir-v1.f32le": {
+      "bytes": 431244,
+      "sha256": "2785ea43c05b31c2adef5a2b269cfa46e35cb2dfafae93528bef25a7445ca184"
+    }
+  }
+}

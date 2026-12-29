@@ -1,0 +1,1235 @@
+{
+  "machine": {
+    "windows": "10.0.26200",
+    "architecture": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+    "node": "v22.23.2"
+  },
+  "fixture": {
+    "name": "caption-colors-1024.jpg",
+    "bytes": 18479,
+    "sha256": "7cadf1c3f18bd950b6cbfaff8a9b86d2fb10e6f2e14a3678eaf60267aed39fc7"
+  },
+  "summary": [
+    {
+      "count": 264,
+      "visible": 264,
+      "coldMedianMs": 150.4,
+      "coldTasksMs": [
+        77,
+        79,
+        79
+      ],
+      "searches": 60,
+      "searchP95Ms": 16.3,
+      "searchTasksMs": []
+    },
+    {
+      "count": 264,
+      "visible": 24,
+      "coldMedianMs": 145.4,
+      "coldTasksMs": [
+        73,
+        74,
+        72
+      ],
+      "searches": 60,
+      "searchP95Ms": 16.1,
+      "searchTasksMs": []
+    },
+    {
+      "count": 264,
+      "visible": 16,
+      "coldMedianMs": 130.2,
+      "coldTasksMs": [
+        59,
+        60,
+        58
+      ],
+      "searches": 60,
+      "searchP95Ms": 16.1,
+      "searchTasksMs": []
+    },
+    {
+      "count": 264,
+      "visible": 8,
+      "coldMedianMs": 114.1,
+      "coldTasksMs": [],
+      "searches": 60,
+      "searchP95Ms": 16.1,
+      "searchTasksMs": []
+    }
+  ],
+  "measurements": [
+    {
+      "executable": "work\\windows-font-caption-sample-20261204\\candidate\\photoframe-studio-desktop.exe",
+      "identity": {
+        "bytes": 12446720,
+        "sha256": "3239da6084817b45f99845be35fa27c2cbb39bda8075b644e01a5eb466480d95"
+      },
+      "runs": [
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 264,
+          "coldPanelMs": 150.4,
+          "coldLongTasksMs": [
+            77
+          ],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.5,
+          "searchMaxMs": 17.1,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 15.799999952316284
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16.5
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "바탕",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 17.100000143051147
+            },
+            {
+              "query": "arial",
+              "ms": 13.899999856948853
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "",
+              "ms": 16.09999990463257
+            }
+          ]
+        },
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 264,
+          "coldPanelMs": 152.4,
+          "coldLongTasksMs": [
+            79
+          ],
+          "searchP50Ms": 15.9,
+          "searchP95Ms": 16.1,
+          "searchMaxMs": 16.3,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 15
+            },
+            {
+              "query": "바탕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "",
+              "ms": 15.599999904632568
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.599999904632568
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "바탕",
+              "ms": 15.5
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16.299999952316284
+            }
+          ]
+        },
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 264,
+          "coldPanelMs": 150.2,
+          "coldLongTasksMs": [
+            79
+          ],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.1,
+          "searchMaxMs": 16.9,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.5
+            },
+            {
+              "query": "",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "arial",
+              "ms": 15.5
+            },
+            {
+              "query": "바탕",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15
+            },
+            {
+              "query": "",
+              "ms": 15.5
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16.90000009536743
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "executable": "work\\windows-font-caption-sample-20261204\\candidate-paged\\photoframe-studio-desktop.exe",
+      "identity": {
+        "bytes": 12446720,
+        "sha256": "b1c9ea2c2e27d7d7629e011e1af29967a5a174dac9af62236d0a56cda06f41c8"
+      },
+      "runs": [
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 24,
+          "coldPanelMs": 143.3,
+          "coldLongTasksMs": [
+            73
+          ],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.2,
+          "searchMaxMs": 16.4,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 14.899999856948853
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "",
+              "ms": 15.399999856948853
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.399999856948853
+            },
+            {
+              "query": "",
+              "ms": 16.40000009536743
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 15.799999952316284
+            },
+            {
+              "query": "바탕",
+              "ms": 16.200000047683716
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16.09999990463257
+            }
+          ]
+        },
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 24,
+          "coldPanelMs": 153.9,
+          "coldLongTasksMs": [
+            74
+          ],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.1,
+          "searchMaxMs": 16.1,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.400000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "",
+              "ms": 15
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "바탕",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.600000143051147
+            },
+            {
+              "query": "",
+              "ms": 15.5
+            },
+            {
+              "query": "arial",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16.100000143051147
+            }
+          ]
+        },
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 24,
+          "coldPanelMs": 145.4,
+          "coldLongTasksMs": [
+            72
+          ],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.1,
+          "searchMaxMs": 16.6,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 15.600000143051147
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.799999952316284
+            },
+            {
+              "query": "",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "arial",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.5
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "바탕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16.59999990463257
+            },
+            {
+              "query": "바탕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 15.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "executable": "work\\film-catalog-20261204\\candidate-final\\photoframe-studio-desktop.exe",
+      "identity": {
+        "bytes": 15743488,
+        "sha256": "288c791b94a757861ab6b3b044b4d9e7532b69b6a0ec3b61d626ce073a2cfc65"
+      },
+      "runs": [
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 16,
+          "coldPanelMs": 130.2,
+          "coldLongTasksMs": [
+            59
+          ],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.1,
+          "searchMaxMs": 16.1,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.5
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 15
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "arial",
+              "ms": 15.5
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 15.400000095367432
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            }
+          ]
+        },
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 16,
+          "coldPanelMs": 131.1,
+          "coldLongTasksMs": [
+            60
+          ],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.1,
+          "searchMaxMs": 16.4,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "바탕",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.399999856948853
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "바탕",
+              "ms": 15.399999856948853
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.5
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "바탕",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "",
+              "ms": 16.399999856948853
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.400000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            }
+          ]
+        },
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 16,
+          "coldPanelMs": 130.2,
+          "coldLongTasksMs": [
+            58
+          ],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.5,
+          "searchMaxMs": 16.6,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16.5
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 15.5
+            },
+            {
+              "query": "arial",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16.59999990463257
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.799999952316284
+            },
+            {
+              "query": "",
+              "ms": 15.199999809265137
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "executable": "work\\film-catalog-20261204\\candidate-8\\photoframe-studio-desktop.exe",
+      "identity": {
+        "bytes": 15743488,
+        "sha256": "5b6f3af413fce370409c244a8759044b9832cfb0bb3d4b716f0822a1315a046f"
+      },
+      "runs": [
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 8,
+          "coldPanelMs": 113.5,
+          "coldLongTasksMs": [],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.1,
+          "searchMaxMs": 16.1,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.5
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 15.5
+            },
+            {
+              "query": "바탕",
+              "ms": 15
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.100000143051147
+            },
+            {
+              "query": "",
+              "ms": 15.5
+            },
+            {
+              "query": "arial",
+              "ms": 15.5
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 15
+            },
+            {
+              "query": "arial",
+              "ms": 15.599999904632568
+            },
+            {
+              "query": "바탕",
+              "ms": 15.400000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "",
+              "ms": 16
+            }
+          ]
+        },
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 8,
+          "coldPanelMs": 114.2,
+          "coldLongTasksMs": [],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16.1,
+          "searchMaxMs": 16.1,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "바탕",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "",
+              "ms": 15.699999809265137
+            },
+            {
+              "query": "arial",
+              "ms": 15.800000190734863
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.5
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 15.599999904632568
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "",
+              "ms": 16
+            }
+          ]
+        },
+        {
+          "browser": "Edg/158.0.4370.45",
+          "count": 264,
+          "visible": 8,
+          "coldPanelMs": 114.1,
+          "coldLongTasksMs": [],
+          "searchP50Ms": 16,
+          "searchP95Ms": 16,
+          "searchMaxMs": 16.1,
+          "searchLongTasksMs": [],
+          "queriesMeasured": [
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 16
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 15.5
+            },
+            {
+              "query": "arial",
+              "ms": 15.899999856948853
+            },
+            {
+              "query": "바탕",
+              "ms": 15.100000143051147
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.099999904632568
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            },
+            {
+              "query": "arial",
+              "ms": 15.900000095367432
+            },
+            {
+              "query": "바탕",
+              "ms": 16.09999990463257
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 15.5
+            },
+            {
+              "query": "arial",
+              "ms": 16
+            },
+            {
+              "query": "바탕",
+              "ms": 15.5
+            },
+            {
+              "query": "맑은고딕",
+              "ms": 16
+            },
+            {
+              "query": "",
+              "ms": 16
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

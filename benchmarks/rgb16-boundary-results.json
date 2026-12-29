@@ -1,0 +1,169 @@
+{
+  "scope": "node-real-wasm-12mp-photo-png16",
+  "node": "v22.23.2",
+  "width": 4000,
+  "height": 3000,
+  "inputSha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac",
+  "warmup": 3,
+  "runs": 7,
+  "beforeWasmSha256": "44db3ada962f28e15c4dac58529eba9a4f89d50cb8466ed9fc23ad20822743c9",
+  "afterWasmSha256": "a657ebe8c2cbf6d9ffa23b1583fba3afc96acf9c8dbbbaa63b1c8658a86749e6",
+  "before": [
+    {
+      "totalMs": 7526.311300000001,
+      "decodeMs": 113.4230000000025,
+      "exportMs": 7412.888299999999,
+      "intermediatePngBytes": 2816513,
+      "intermediateEncodeMs": 2628.737000000001,
+      "intermediateDecodeMs": 3644.788799999995,
+      "outputBytes": 3824999,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 7525.132900000004,
+      "decodeMs": 109.63990000000194,
+      "exportMs": 7415.493000000002,
+      "intermediatePngBytes": 2816513,
+      "intermediateEncodeMs": 2664.2319999999963,
+      "intermediateDecodeMs": 3643.176100000004,
+      "outputBytes": 3824999,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 7537.077599999997,
+      "decodeMs": 109.45730000000185,
+      "exportMs": 7427.620299999995,
+      "intermediatePngBytes": 2816513,
+      "intermediateEncodeMs": 2649.8466000000044,
+      "intermediateDecodeMs": 3678.3237999999983,
+      "outputBytes": 3824999,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 7500.708199999994,
+      "decodeMs": 112.37320000000182,
+      "exportMs": 7388.334999999992,
+      "intermediatePngBytes": 2816513,
+      "intermediateEncodeMs": 2655.3055999999924,
+      "intermediateDecodeMs": 3617.085300000006,
+      "outputBytes": 3824999,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 7459.968099999998,
+      "decodeMs": 110.28080000000773,
+      "exportMs": 7349.6872999999905,
+      "intermediatePngBytes": 2816513,
+      "intermediateEncodeMs": 2628.8957999999984,
+      "intermediateDecodeMs": 3612.367100000003,
+      "outputBytes": 3824999,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 7539.6437000000005,
+      "decodeMs": 112.68850000000384,
+      "exportMs": 7426.955199999997,
+      "intermediatePngBytes": 2816513,
+      "intermediateEncodeMs": 2663.5080000000016,
+      "intermediateDecodeMs": 3649.571100000001,
+      "outputBytes": 3824999,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 7511.352399999989,
+      "decodeMs": 112.1128999999928,
+      "exportMs": 7399.239499999996,
+      "intermediatePngBytes": 2816513,
+      "intermediateEncodeMs": 2622.5626000000047,
+      "intermediateDecodeMs": 3656.316500000001,
+      "outputBytes": 3824999,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    }
+  ],
+  "after": [
+    {
+      "totalMs": 3229.3027,
+      "decodeMs": 114.50600000000122,
+      "exportMs": 3114.796699999999,
+      "intermediatePngBytes": 0,
+      "intermediateEncodeMs": 0,
+      "intermediateDecodeMs": 0,
+      "outputBytes": 4812298,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 3224.8842000000004,
+      "decodeMs": 111.5028999999995,
+      "exportMs": 3113.381300000001,
+      "intermediatePngBytes": 0,
+      "intermediateEncodeMs": 0,
+      "intermediateDecodeMs": 0,
+      "outputBytes": 4812298,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 3229.274000000005,
+      "decodeMs": 112.45410000000265,
+      "exportMs": 3116.8199000000022,
+      "intermediatePngBytes": 0,
+      "intermediateEncodeMs": 0,
+      "intermediateDecodeMs": 0,
+      "outputBytes": 4812298,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 3223.316500000001,
+      "decodeMs": 111.41370000000461,
+      "exportMs": 3111.902799999996,
+      "intermediatePngBytes": 0,
+      "intermediateEncodeMs": 0,
+      "intermediateDecodeMs": 0,
+      "outputBytes": 4812298,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 3261.4616000000096,
+      "decodeMs": 114.7606999999989,
+      "exportMs": 3146.7009000000107,
+      "intermediatePngBytes": 0,
+      "intermediateEncodeMs": 0,
+      "intermediateDecodeMs": 0,
+      "outputBytes": 4812298,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 3208.3754999999946,
+      "decodeMs": 113.03079999999318,
+      "exportMs": 3095.3447000000015,
+      "intermediatePngBytes": 0,
+      "intermediateEncodeMs": 0,
+      "intermediateDecodeMs": 0,
+      "outputBytes": 4812298,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    },
+    {
+      "totalMs": 3227.1147999999957,
+      "decodeMs": 113.24099999999453,
+      "exportMs": 3113.873800000001,
+      "intermediatePngBytes": 0,
+      "intermediateEncodeMs": 0,
+      "intermediateDecodeMs": 0,
+      "outputBytes": 4812298,
+      "pixelSha256": "9ed75a029351dde1ac7790cce7e4f9ba32b9affd1339d591d84552d3c2be6f4c",
+      "iccSha256": "b5e381758afd146933555c5ecfb06156344461c493b9acd048a71e17b0a39b84"
+    }
+  ]
+}

@@ -1,0 +1,1892 @@
+{
+  "schema": 1,
+  "imageUse": "Public photography retained in the work folder, not distributed as a product asset.",
+  "digibase": "https://www.fotoimpex.com/shop/images/products/media/56765_5_PDF-Datasheet.pdf",
+  "precisa": "https://emulsive.org/articles/opinion/stop-cross-processing-your-slide-film-saynotoxpro",
+  "scenes": [
+    {
+      "scene": "entrance",
+      "split": "fit",
+      "group": "slide-in-c41",
+      "provenance": "https://emulsive.org/articles/opinion/stop-cross-processing-your-slide-film-saynotoxpro",
+      "inputs": [
+        {
+          "sha256": "4af87376c4cc007514e2d8785496660e2590ec1931b02bb3f4f7d364de465646",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        },
+        {
+          "sha256": "5fc48b801bf159321a4de86a1c4380103611dfc37a11e5170a3de1a661475f69",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        }
+      ],
+      "note": "Expired Prescia CT self-reported by photographer. Two shooting days and automatic exposure. Compare original E-6 to C-41 scans at corresponding scene regions.",
+      "folder": "frozen/slide-in-c41/entrance",
+      "patches": {
+        "left-shadow": [
+          [
+            127,
+            454,
+            50,
+            44
+          ],
+          [
+            127,
+            460,
+            50,
+            44
+          ]
+        ],
+        "left-foliage": [
+          [
+            127,
+            300,
+            50,
+            44
+          ],
+          [
+            149,
+            336,
+            50,
+            44
+          ]
+        ],
+        "open-leaves": [
+          [
+            339,
+            157,
+            50,
+            44
+          ],
+          [
+            309,
+            174,
+            50,
+            44
+          ]
+        ],
+        "upper-sky-left": [
+          [
+            604,
+            39,
+            50,
+            44
+          ],
+          [
+            552,
+            44,
+            50,
+            44
+          ]
+        ],
+        "top-right-leaves": [
+          [
+            968,
+            116,
+            50,
+            44
+          ],
+          [
+            963,
+            118,
+            50,
+            44
+          ]
+        ],
+        "right-deep": [
+          [
+            1098,
+            603,
+            50,
+            44
+          ],
+          [
+            1092,
+            617,
+            50,
+            44
+          ]
+        ],
+        "right-middle": [
+          [
+            897,
+            460,
+            50,
+            44
+          ],
+          [
+            894,
+            501,
+            50,
+            44
+          ]
+        ],
+        "gravel-dark": [
+          [
+            549,
+            675,
+            50,
+            44
+          ],
+          [
+            599,
+            705,
+            50,
+            44
+          ]
+        ],
+        "gravel-mid": [
+          [
+            681,
+            581,
+            50,
+            44
+          ],
+          [
+            601,
+            694,
+            50,
+            44
+          ]
+        ],
+        "gravel-bright": [
+          [
+            588,
+            573,
+            50,
+            44
+          ],
+          [
+            552,
+            611,
+            50,
+            44
+          ]
+        ],
+        "wood-bridge": [
+          [
+            750,
+            471,
+            50,
+            44
+          ],
+          [
+            585,
+            589,
+            50,
+            44
+          ]
+        ],
+        "left-grass": [
+          [
+            152,
+            683,
+            50,
+            44
+          ],
+          [
+            210,
+            689,
+            50,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "pylon",
+      "split": "fit",
+      "group": "slide-in-c41",
+      "provenance": "https://emulsive.org/articles/opinion/stop-cross-processing-your-slide-film-saynotoxpro",
+      "inputs": [
+        {
+          "sha256": "f3fd891cf1c2e9c84d266821f15da99efb61e5260617182dcf205b5371fa3088",
+          "size": [
+            796,
+            1200
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        },
+        {
+          "sha256": "dd9ea3d224f83e9e6ed8d9fccdabdf023fbe53219c44651d572249c2c73ccc7f",
+          "size": [
+            796,
+            1200
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        }
+      ],
+      "note": "Expired Prescia CT self-reported by photographer. Two shooting days and automatic exposure. Compare original E-6 to C-41 scans at corresponding scene regions.",
+      "folder": "frozen/slide-in-c41/pylon",
+      "patches": {
+        "sky-left-top": [
+          [
+            117,
+            55,
+            70,
+            63
+          ],
+          [
+            105,
+            66,
+            70,
+            63
+          ]
+        ],
+        "sky-right-top": [
+          [
+            581,
+            78,
+            70,
+            63
+          ],
+          [
+            605,
+            74,
+            70,
+            63
+          ]
+        ],
+        "sky-left-mid": [
+          [
+            86,
+            450,
+            70,
+            63
+          ],
+          [
+            101,
+            453,
+            70,
+            63
+          ]
+        ],
+        "sky-right-mid": [
+          [
+            613,
+            442,
+            70,
+            63
+          ],
+          [
+            597,
+            450,
+            70,
+            63
+          ]
+        ],
+        "sky-left-bottom": [
+          [
+            133,
+            754,
+            70,
+            63
+          ],
+          [
+            121,
+            762,
+            70,
+            63
+          ]
+        ],
+        "sky-right-bottom": [
+          [
+            574,
+            758,
+            70,
+            63
+          ],
+          [
+            585,
+            782,
+            70,
+            63
+          ]
+        ],
+        "foliage-bottom-left": [
+          [
+            86,
+            1020,
+            70,
+            63
+          ],
+          [
+            78,
+            1040,
+            70,
+            63
+          ]
+        ],
+        "foliage-bottom-right": [
+          [
+            620,
+            1001,
+            70,
+            63
+          ],
+          [
+            593,
+            1012,
+            70,
+            63
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "flowers",
+      "split": "fit",
+      "group": "slide-in-c41",
+      "provenance": "https://emulsive.org/articles/opinion/stop-cross-processing-your-slide-film-saynotoxpro",
+      "inputs": [
+        {
+          "sha256": "b713a9ea210afa1e688f7e3b5ba99b1d0bd5cdc35d8fedbd4ccf9931a051adb5",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        },
+        {
+          "sha256": "7971658541f10fc6c215499f68aca50ff3964f2d816a8d4fcac17a5e027e02a1",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        }
+      ],
+      "note": "Expired Prescia CT self-reported by photographer. Two shooting days and automatic exposure. Compare original E-6 to C-41 scans at corresponding scene regions.",
+      "folder": "frozen/slide-in-c41/flowers",
+      "patches": {
+        "dark-leaves": [
+          [
+            168,
+            231,
+            28,
+            28
+          ],
+          [
+            124,
+            226,
+            28,
+            28
+          ]
+        ],
+        "middle-leaves": [
+          [
+            279,
+            292,
+            28,
+            28
+          ],
+          [
+            204,
+            320,
+            28,
+            28
+          ]
+        ],
+        "upper-yellow": [
+          [
+            546,
+            135,
+            28,
+            28
+          ],
+          [
+            549,
+            132,
+            28,
+            28
+          ]
+        ],
+        "left-yellow": [
+          [
+            378,
+            163,
+            28,
+            28
+          ],
+          [
+            389,
+            99,
+            28,
+            28
+          ]
+        ],
+        "green-surround": [
+          [
+            786,
+            551,
+            28,
+            28
+          ],
+          [
+            839,
+            545,
+            28,
+            28
+          ]
+        ],
+        "wooden-border": [
+          [
+            130,
+            565,
+            28,
+            28
+          ],
+          [
+            124,
+            678,
+            28,
+            28
+          ]
+        ],
+        "bright-grass": [
+          [
+            977,
+            226,
+            28,
+            28
+          ],
+          [
+            988,
+            311,
+            28,
+            28
+          ]
+        ],
+        "open-grass": [
+          [
+            1059,
+            465,
+            28,
+            28
+          ],
+          [
+            1117,
+            479,
+            28,
+            28
+          ]
+        ],
+        "red-flower": [
+          [
+            210,
+            559,
+            28,
+            28
+          ],
+          [
+            389,
+            617,
+            28,
+            28
+          ]
+        ],
+        "dark-grass": [
+          [
+            737,
+            667,
+            28,
+            28
+          ],
+          [
+            668,
+            672,
+            28,
+            28
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "playground",
+      "split": "test",
+      "group": "slide-in-c41",
+      "provenance": "https://emulsive.org/articles/opinion/stop-cross-processing-your-slide-film-saynotoxpro",
+      "inputs": [
+        {
+          "sha256": "116c01a7569ad7b005a1e0dc0079647e222bbc6bc075ed8c1bbbf99d11b3b44a",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        },
+        {
+          "sha256": "8633bd323b22d0a30e810c35252e1dcaa8dd92fda480dc66183b14f78d0c4f6f",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        }
+      ],
+      "note": "Expired Prescia CT self-reported by photographer. Two shooting days and automatic exposure. Compare original E-6 to C-41 scans at corresponding scene regions.",
+      "folder": "frozen/slide-in-c41/playground",
+      "patches": {
+        "sky": [
+          [
+            535,
+            63,
+            50,
+            44
+          ],
+          [
+            519,
+            66,
+            50,
+            44
+          ]
+        ],
+        "tree": [
+          [
+            695,
+            193,
+            50,
+            44
+          ],
+          [
+            690,
+            182,
+            50,
+            44
+          ]
+        ],
+        "distant-grass": [
+          [
+            792,
+            289,
+            50,
+            44
+          ],
+          [
+            742,
+            248,
+            50,
+            44
+          ]
+        ],
+        "left-roof": [
+          [
+            246,
+            187,
+            50,
+            44
+          ],
+          [
+            168,
+            138,
+            50,
+            44
+          ]
+        ],
+        "sand-path": [
+          [
+            811,
+            388,
+            50,
+            44
+          ],
+          [
+            806,
+            333,
+            50,
+            44
+          ]
+        ],
+        "rubber-tarmac": [
+          [
+            494,
+            454,
+            50,
+            44
+          ],
+          [
+            455,
+            446,
+            50,
+            44
+          ]
+        ],
+        "blue-surface": [
+          [
+            786,
+            443,
+            50,
+            44
+          ],
+          [
+            750,
+            504,
+            50,
+            44
+          ]
+        ],
+        "front-orange-circle": [
+          [
+            601,
+            680,
+            50,
+            44
+          ],
+          [
+            543,
+            669,
+            50,
+            44
+          ]
+        ],
+        "black-shadow": [
+          [
+            963,
+            656,
+            50,
+            44
+          ],
+          [
+            866,
+            653,
+            50,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "park",
+      "split": "test",
+      "group": "slide-in-c41",
+      "provenance": "https://emulsive.org/articles/opinion/stop-cross-processing-your-slide-film-saynotoxpro",
+      "inputs": [
+        {
+          "sha256": "86078d3b11a4028a3409051af75aed9ba9757089db07aa20c50c28c68e925433",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        },
+        {
+          "sha256": "05ac2d1c8c0a0367e31612aed63864524952d2b6326e66ad46b82e57fddb32c2",
+          "size": [
+            1200,
+            795
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        }
+      ],
+      "note": "Expired Prescia CT self-reported by photographer. Two shooting days and automatic exposure. Compare original E-6 to C-41 scans at corresponding scene regions.",
+      "folder": "frozen/slide-in-c41/park",
+      "patches": {
+        "sky-top-left": [
+          [
+            188,
+            72,
+            50,
+            44
+          ],
+          [
+            207,
+            69,
+            50,
+            44
+          ]
+        ],
+        "sky-top-right": [
+          [
+            1001,
+            88,
+            50,
+            44
+          ],
+          [
+            985,
+            94,
+            50,
+            44
+          ]
+        ],
+        "sky-near-trees": [
+          [
+            651,
+            218,
+            50,
+            44
+          ],
+          [
+            665,
+            248,
+            50,
+            44
+          ]
+        ],
+        "tree-line-left": [
+          [
+            248,
+            336,
+            50,
+            44
+          ],
+          [
+            262,
+            395,
+            50,
+            44
+          ]
+        ],
+        "tree-line-right": [
+          [
+            839,
+            320,
+            50,
+            44
+          ],
+          [
+            847,
+            398,
+            50,
+            44
+          ]
+        ],
+        "grass-left": [
+          [
+            270,
+            452,
+            50,
+            44
+          ],
+          [
+            257,
+            524,
+            50,
+            44
+          ]
+        ],
+        "grass-mid-right": [
+          [
+            863,
+            540,
+            50,
+            44
+          ],
+          [
+            894,
+            555,
+            50,
+            44
+          ]
+        ],
+        "grass-front": [
+          [
+            491,
+            686,
+            50,
+            44
+          ],
+          [
+            505,
+            707,
+            50,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "goalpost",
+      "split": "test",
+      "group": "slide-in-c41",
+      "provenance": "https://emulsive.org/articles/opinion/stop-cross-processing-your-slide-film-saynotoxpro",
+      "inputs": [
+        {
+          "sha256": "b8ec5c7f1508eb8943644e676b0f39efa8caa545bf779d672b8cf3b6a6512fed",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        },
+        {
+          "sha256": "b8331f345e49451573d48f1506354a56951c6cd9a5a768eb5a58764348fdcd1d",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        }
+      ],
+      "note": "Expired Prescia CT self-reported by photographer. Two shooting days and automatic exposure. Compare original E-6 to C-41 scans at corresponding scene regions.",
+      "folder": "frozen/slide-in-c41/goalpost",
+      "patches": {
+        "left-sky": [
+          [
+            212,
+            154,
+            50,
+            44
+          ],
+          [
+            215,
+            179,
+            50,
+            44
+          ]
+        ],
+        "right-sky": [
+          [
+            957,
+            149,
+            50,
+            44
+          ],
+          [
+            966,
+            149,
+            50,
+            44
+          ]
+        ],
+        "left-trees": [
+          [
+            130,
+            375,
+            50,
+            44
+          ],
+          [
+            72,
+            405,
+            50,
+            44
+          ]
+        ],
+        "right-trees": [
+          [
+            996,
+            410,
+            50,
+            44
+          ],
+          [
+            996,
+            443,
+            50,
+            44
+          ]
+        ],
+        "pitch-far": [
+          [
+            494,
+            482,
+            50,
+            44
+          ],
+          [
+            480,
+            512,
+            50,
+            44
+          ]
+        ],
+        "pitch-near": [
+          [
+            298,
+            611,
+            50,
+            44
+          ],
+          [
+            317,
+            636,
+            50,
+            44
+          ]
+        ],
+        "left-front": [
+          [
+            226,
+            713,
+            50,
+            44
+          ],
+          [
+            248,
+            702,
+            50,
+            44
+          ]
+        ],
+        "right-front": [
+          [
+            894,
+            636,
+            50,
+            44
+          ],
+          [
+            908,
+            664,
+            50,
+            44
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "swing",
+      "split": "test",
+      "group": "slide-in-c41",
+      "provenance": "https://emulsive.org/articles/opinion/stop-cross-processing-your-slide-film-saynotoxpro",
+      "inputs": [
+        {
+          "sha256": "e9b08a6d9620a16e9e6e7aeef68a464bee1006a97d816243d802a46e425d5f62",
+          "size": [
+            1200,
+            796
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        },
+        {
+          "sha256": "97243158461ef6654dab76010fd0de8833cd3074af1d1242299698d4c1cc14d5",
+          "size": [
+            796,
+            1200
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest"
+        }
+      ],
+      "note": "Expired Prescia CT self-reported by photographer. Two shooting days and automatic exposure. Compare original E-6 to C-41 scans at corresponding scene regions.",
+      "folder": "frozen/slide-in-c41/swing",
+      "patches": {
+        "leaf-shadows": [
+          [
+            265,
+            229,
+            50,
+            44
+          ],
+          [
+            43,
+            399,
+            70,
+            63
+          ]
+        ],
+        "leaf-highlights": [
+          [
+            745,
+            204,
+            50,
+            44
+          ],
+          [
+            332,
+            301,
+            70,
+            63
+          ]
+        ],
+        "left-lawn": [
+          [
+            243,
+            454,
+            50,
+            44
+          ],
+          [
+            74,
+            668,
+            70,
+            63
+          ]
+        ],
+        "right-lawn": [
+          [
+            957,
+            463,
+            50,
+            44
+          ],
+          [
+            659,
+            672,
+            70,
+            63
+          ]
+        ],
+        "near-rubber": [
+          [
+            764,
+            656,
+            50,
+            44
+          ],
+          [
+            476,
+            985,
+            70,
+            63
+          ]
+        ],
+        "far-rubber": [
+          [
+            640,
+            562,
+            50,
+            44
+          ],
+          [
+            347,
+            833,
+            70,
+            63
+          ]
+        ],
+        "under-swing": [
+          [
+            618,
+            598,
+            50,
+            44
+          ],
+          [
+            378,
+            879,
+            70,
+            63
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "arch",
+      "split": "fit",
+      "group": "negative-in-e6",
+      "provenance": "https://www.fotoimpex.com/shop/images/products/media/56765_5_PDF-Datasheet.pdf#page=4",
+      "inputs": [
+        {
+          "page": 4,
+          "rect": [
+            79,
+            124,
+            234,
+            382
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        },
+        {
+          "page": 4,
+          "rect": [
+            79,
+            415,
+            252,
+            697
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        }
+      ],
+      "note": "Digibase CN200 manufacturer plates. Compare C-41 to E-6 RGB crops from the PDF. Printed display results depend on exposure, scan, and conversion.",
+      "folder": "frozen/negative-in-e6/arch",
+      "patches": {
+        "lit-wall": [
+          [
+            29,
+            92,
+            8,
+            18
+          ],
+          [
+            32,
+            97,
+            9,
+            20
+          ]
+        ],
+        "wall-low": [
+          [
+            18,
+            187,
+            8,
+            18
+          ],
+          [
+            20,
+            199,
+            9,
+            20
+          ]
+        ],
+        "window-inner": [
+          [
+            125,
+            115,
+            8,
+            18
+          ],
+          [
+            146,
+            128,
+            9,
+            20
+          ]
+        ],
+        "window-dark": [
+          [
+            112,
+            135,
+            8,
+            18
+          ],
+          [
+            130,
+            154,
+            9,
+            20
+          ]
+        ],
+        "upper-shingles": [
+          [
+            117,
+            12,
+            8,
+            18
+          ],
+          [
+            132,
+            13,
+            9,
+            20
+          ]
+        ],
+        "wall-angle": [
+          [
+            98,
+            63,
+            8,
+            18
+          ],
+          [
+            118,
+            66,
+            9,
+            20
+          ]
+        ],
+        "pale-window-edge": [
+          [
+            122,
+            174,
+            8,
+            18
+          ],
+          [
+            139,
+            193,
+            9,
+            20
+          ]
+        ],
+        "wall-bottom": [
+          [
+            72,
+            236,
+            8,
+            18
+          ],
+          [
+            75,
+            255,
+            9,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "old-wall",
+      "split": "fit",
+      "group": "negative-in-e6",
+      "provenance": "https://www.fotoimpex.com/shop/images/products/media/56765_5_PDF-Datasheet.pdf#page=4",
+      "inputs": [
+        {
+          "page": 4,
+          "rect": [
+            79,
+            782,
+            267,
+            900
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        },
+        {
+          "page": 4,
+          "rect": [
+            79,
+            933,
+            272,
+            1052
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        }
+      ],
+      "note": "Digibase CN200 manufacturer plates. Compare C-41 to E-6 RGB crops from the PDF. Printed display results depend on exposure, scan, and conversion.",
+      "folder": "frozen/negative-in-e6/old-wall",
+      "patches": {
+        "light-wall": [
+          [
+            110,
+            29,
+            10,
+            8
+          ],
+          [
+            117,
+            26,
+            10,
+            8
+          ]
+        ],
+        "plaster": [
+          [
+            8,
+            37,
+            10,
+            8
+          ],
+          [
+            10,
+            37,
+            10,
+            8
+          ]
+        ],
+        "window-left": [
+          [
+            46,
+            47,
+            10,
+            8
+          ],
+          [
+            51,
+            41,
+            10,
+            8
+          ]
+        ],
+        "window-right": [
+          [
+            82,
+            42,
+            10,
+            8
+          ],
+          [
+            90,
+            41,
+            10,
+            8
+          ]
+        ],
+        "lower-wall": [
+          [
+            97,
+            74,
+            10,
+            8
+          ],
+          [
+            107,
+            77,
+            10,
+            8
+          ]
+        ],
+        "bright-grass": [
+          [
+            38,
+            97,
+            10,
+            8
+          ],
+          [
+            43,
+            101,
+            10,
+            8
+          ]
+        ],
+        "shadow-grass": [
+          [
+            159,
+            100,
+            10,
+            8
+          ],
+          [
+            159,
+            101,
+            10,
+            8
+          ]
+        ],
+        "upper-crack": [
+          [
+            144,
+            42,
+            10,
+            8
+          ],
+          [
+            149,
+            45,
+            10,
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "ivy",
+      "split": "test",
+      "group": "negative-in-e6",
+      "provenance": "https://www.fotoimpex.com/shop/images/products/media/56765_5_PDF-Datasheet.pdf#page=6",
+      "inputs": [
+        {
+          "page": 6,
+          "rect": [
+            79,
+            74,
+            311,
+            451
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        },
+        {
+          "page": 6,
+          "rect": [
+            359,
+            75,
+            586,
+            451
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        }
+      ],
+      "note": "Digibase CN200 manufacturer plates. Compare C-41 to E-6 RGB crops from the PDF. Printed display results depend on exposure, scan, and conversion.",
+      "folder": "frozen/negative-in-e6/ivy",
+      "patches": {
+        "white-wall": [
+          [
+            24,
+            141,
+            12,
+            26
+          ],
+          [
+            26,
+            141,
+            12,
+            26
+          ]
+        ],
+        "top-wall": [
+          [
+            66,
+            13,
+            12,
+            26
+          ],
+          [
+            51,
+            9,
+            12,
+            26
+          ]
+        ],
+        "wood": [
+          [
+            108,
+            149,
+            12,
+            26
+          ],
+          [
+            103,
+            152,
+            12,
+            26
+          ]
+        ],
+        "shadow-wood": [
+          [
+            89,
+            74,
+            12,
+            26
+          ],
+          [
+            87,
+            81,
+            12,
+            26
+          ]
+        ],
+        "ivy": [
+          [
+            182,
+            179,
+            12,
+            26
+          ],
+          [
+            173,
+            186,
+            12,
+            26
+          ]
+        ],
+        "grass": [
+          [
+            163,
+            334,
+            12,
+            26
+          ],
+          [
+            162,
+            325,
+            12,
+            26
+          ]
+        ],
+        "red-wall": [
+          [
+            26,
+            266,
+            12,
+            26
+          ],
+          [
+            28,
+            273,
+            12,
+            26
+          ]
+        ],
+        "white-lower": [
+          [
+            38,
+            209,
+            12,
+            26
+          ],
+          [
+            39,
+            212,
+            12,
+            26
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "pond",
+      "split": "test",
+      "group": "negative-in-e6",
+      "provenance": "https://www.fotoimpex.com/shop/images/products/media/56765_5_PDF-Datasheet.pdf#page=6",
+      "inputs": [
+        {
+          "page": 6,
+          "rect": [
+            79,
+            485,
+            280,
+            607
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        },
+        {
+          "page": 6,
+          "rect": [
+            288,
+            484,
+            490,
+            606
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        }
+      ],
+      "note": "Digibase CN200 manufacturer plates. Compare C-41 to E-6 RGB crops from the PDF. Printed display results depend on exposure, scan, and conversion.",
+      "folder": "frozen/negative-in-e6/pond",
+      "patches": {
+        "bright-tree": [
+          [
+            81,
+            19,
+            10,
+            9
+          ],
+          [
+            84,
+            19,
+            11,
+            9
+          ]
+        ],
+        "dark-tree": [
+          [
+            107,
+            31,
+            10,
+            9
+          ],
+          [
+            108,
+            31,
+            11,
+            9
+          ]
+        ],
+        "right-shrub": [
+          [
+            150,
+            38,
+            10,
+            9
+          ],
+          [
+            152,
+            40,
+            11,
+            9
+          ]
+        ],
+        "grass": [
+          [
+            35,
+            54,
+            10,
+            9
+          ],
+          [
+            39,
+            54,
+            11,
+            9
+          ]
+        ],
+        "dark-water": [
+          [
+            123,
+            108,
+            10,
+            9
+          ],
+          [
+            120,
+            108,
+            11,
+            9
+          ]
+        ],
+        "left-reflection": [
+          [
+            55,
+            84,
+            10,
+            9
+          ],
+          [
+            55,
+            84,
+            11,
+            9
+          ]
+        ],
+        "bright-reflection": [
+          [
+            87,
+            91,
+            10,
+            9
+          ],
+          [
+            88,
+            93,
+            11,
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "waterfall",
+      "split": "test",
+      "group": "negative-in-e6",
+      "provenance": "https://www.fotoimpex.com/shop/images/products/media/56765_5_PDF-Datasheet.pdf#page=6",
+      "inputs": [
+        {
+          "page": 6,
+          "rect": [
+            79,
+            640,
+            378,
+            818
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        },
+        {
+          "page": 6,
+          "rect": [
+            400,
+            641,
+            695,
+            818
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        }
+      ],
+      "note": "Digibase CN200 manufacturer plates. Compare C-41 to E-6 RGB crops from the PDF. Printed display results depend on exposure, scan, and conversion.",
+      "folder": "frozen/negative-in-e6/waterfall",
+      "patches": {
+        "tree-light": [
+          [
+            94,
+            38,
+            16,
+            12
+          ],
+          [
+            90,
+            36,
+            15,
+            12
+          ]
+        ],
+        "tree-dark": [
+          [
+            157,
+            33,
+            16,
+            12
+          ],
+          [
+            155,
+            33,
+            15,
+            12
+          ]
+        ],
+        "waterfall": [
+          [
+            225,
+            47,
+            16,
+            12
+          ],
+          [
+            222,
+            47,
+            15,
+            12
+          ]
+        ],
+        "lawn": [
+          [
+            94,
+            86,
+            16,
+            12
+          ],
+          [
+            93,
+            86,
+            15,
+            12
+          ]
+        ],
+        "water-dark": [
+          [
+            163,
+            140,
+            16,
+            12
+          ],
+          [
+            160,
+            139,
+            15,
+            12
+          ]
+        ],
+        "water-fall-reflection": [
+          [
+            222,
+            133,
+            16,
+            12
+          ],
+          [
+            219,
+            132,
+            15,
+            12
+          ]
+        ],
+        "lawn-by-bench": [
+          [
+            264,
+            86,
+            16,
+            12
+          ],
+          [
+            258,
+            88,
+            15,
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "scene": "stone",
+      "split": "test",
+      "group": "negative-in-e6",
+      "provenance": "https://www.fotoimpex.com/shop/images/products/media/56765_5_PDF-Datasheet.pdf#page=6",
+      "inputs": [
+        {
+          "page": 6,
+          "rect": [
+            79,
+            851,
+            378,
+            1032
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        },
+        {
+          "page": 6,
+          "rect": [
+            395,
+            851,
+            695,
+            1032
+          ],
+          "pdfSha256": "12313d7256844e7fb550ae2a9ddd4847c70db19aca4ba470efb0c14eaef2bc03",
+          "conversion": "PDFium RGB at scale 1.4"
+        }
+      ],
+      "note": "Digibase CN200 manufacturer plates. Compare C-41 to E-6 RGB crops from the PDF. Printed display results depend on exposure, scan, and conversion.",
+      "folder": "frozen/negative-in-e6/stone",
+      "patches": {
+        "stone-left": [
+          [
+            37,
+            24,
+            16,
+            13
+          ],
+          [
+            37,
+            24,
+            16,
+            13
+          ]
+        ],
+        "stone-center": [
+          [
+            151,
+            37,
+            16,
+            13
+          ],
+          [
+            148,
+            37,
+            16,
+            13
+          ]
+        ],
+        "stone-low": [
+          [
+            73,
+            140,
+            16,
+            13
+          ],
+          [
+            73,
+            140,
+            16,
+            13
+          ]
+        ],
+        "stone-bright": [
+          [
+            88,
+            106,
+            16,
+            13
+          ],
+          [
+            91,
+            104,
+            16,
+            13
+          ]
+        ],
+        "shadow-stone": [
+          [
+            222,
+            146,
+            16,
+            13
+          ],
+          [
+            220,
+            144,
+            16,
+            13
+          ]
+        ],
+        "arch-inner": [
+          [
+            58,
+            64,
+            16,
+            13
+          ],
+          [
+            58,
+            66,
+            16,
+            13
+          ]
+        ]
+      }
+    }
+  ]
+}

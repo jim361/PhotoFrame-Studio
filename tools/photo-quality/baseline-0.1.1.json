@@ -1,0 +1,706 @@
+{
+  "ramp16-ev0": {
+    "inputSha256": "b28aacdea705eaef4bc02b689e720afeb9950958e9bbd86e1208586567b343d4",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {}
+    },
+    "rgbaSha256": "b06fcba2424b14d626158e84070401d910d4417d8c63d9ca822f0953f9d74226",
+    "png16Sha256": "c049192c49e6c22312e33b2b265d019b153a0a6067ad551a4769dcba75cf1732",
+    "u8SavedSha256": "62956b03c8aeaae52ad1e1c91b62b4428710219c79734ef4fe6e2bdfd9723e78",
+    "reference8": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    },
+    "reference16": {
+      "max": 14,
+      "mae": 0.0185546875,
+      "p99": 0.0,
+      "rmse": 0.4645646483537033,
+      "psnrDb": 102.98854290485201,
+      "signedMeanRGB": [
+        -0.0185546875,
+        -0.0185546875,
+        -0.0185546875
+      ],
+      "fractionOverOneCode": 0.001953125,
+      "deltaE76Mean": 2.4906020928555948e-05,
+      "deltaE76P99": 0.0
+    }
+  },
+  "ramp16-ev1": {
+    "inputSha256": "b28aacdea705eaef4bc02b689e720afeb9950958e9bbd86e1208586567b343d4",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {
+        "light.exposure": 1
+      }
+    },
+    "rgbaSha256": "508046afe44b7285a2ca8209a0281a6c633334c88d34094f1e65a3cebb62e475",
+    "png16Sha256": "bd336248df88abca592599ad78f6265589be93616a974604c103c6cf48b31e9b",
+    "u8SavedSha256": "263104ef3fd47b8365cb275c067625accd4c386e1cf8d787d49c5696537d2c01",
+    "reference8": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    },
+    "reference16": {
+      "max": 10,
+      "mae": 0.027994791666666668,
+      "p99": 1.0,
+      "rmse": 0.34041947163267067,
+      "psnrDb": 105.68917820917099,
+      "signedMeanRGB": [
+        0.0068359375,
+        0.0078125,
+        0.0068359375
+      ],
+      "fractionOverOneCode": 0.0009765625,
+      "deltaE76Mean": 4.1483655230520167e-05,
+      "deltaE76P99": 0.001479260962909752
+    }
+  },
+  "color-grid-ev0": {
+    "inputSha256": "dd03e6d233f06c36e0dff5529762206f23ebaec127f59b27de994558089ed7cd",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {}
+    },
+    "rgbaSha256": "fa0cdf68391229a534f5b48c8249f637ec21f35d5076aff67e03c1903775747d",
+    "png16Sha256": "88008ca17df27aa356bb4f5b680800f00598376c012be23ccfbe0f1665d40151",
+    "u8SavedSha256": "dd03e6d233f06c36e0dff5529762206f23ebaec127f59b27de994558089ed7cd",
+    "reference8": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    },
+    "reference16": {
+      "max": 26,
+      "mae": 0.046712239583333336,
+      "p99": 1.0,
+      "rmse": 0.5396094749137256,
+      "psnrDb": 101.68787473986582,
+      "signedMeanRGB": [
+        0.041748046875,
+        -0.001708984375,
+        0.07958984375
+      ],
+      "fractionOverOneCode": 0.007649739583333333,
+      "deltaE76Mean": 6.814751813499793e-05,
+      "deltaE76P99": 0.001834500427226642
+    }
+  },
+  "color-grid-ev1": {
+    "inputSha256": "dd03e6d233f06c36e0dff5529762206f23ebaec127f59b27de994558089ed7cd",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {
+        "light.exposure": 1
+      }
+    },
+    "rgbaSha256": "0bf1d2c825d7cb08acf83690dce10ae1dcdd54dda0133a64e7471fb815dab145",
+    "png16Sha256": "76c8e89acc3cdeb1dbe9546c350a973db35cd4d87494cb424223ee477abe4468",
+    "u8SavedSha256": "b5e3bde3c4df2549deaefff9d5ef7988f275329149f90c09c284238c4f9c99e9",
+    "reference8": {
+      "max": 255,
+      "mae": 24.365152994791668,
+      "p99": 228.0,
+      "rmse": 58.21319543751979,
+      "psnrDb": 12.830374824220815,
+      "signedMeanRGB": [
+        26.53271484375,
+        12.073486328125,
+        30.341796875
+      ],
+      "fractionOverOneCode": 0.3167317708333333,
+      "deltaE76Mean": 23.194460767016313,
+      "deltaE76P99": 111.23786677673586
+    },
+    "reference16": {
+      "max": 65535,
+      "mae": 6259.107014973958,
+      "p99": 58496.0,
+      "rmse": 14953.015079383626,
+      "psnrDb": 12.834890649768258,
+      "signedMeanRGB": [
+        6815.59814453125,
+        3101.025390625,
+        7795.093505859375
+      ],
+      "fractionOverOneCode": 0.3387858072916667,
+      "deltaE76Mean": 23.190592997402245,
+      "deltaE76P99": 111.21629923572075
+    }
+  },
+  "noise-edge-ev0": {
+    "inputSha256": "0278b143bc806900392a918e499b52c91ee06503ede7478ae299253ddbef7954",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {}
+    },
+    "rgbaSha256": "c8337e81a65248792ea4d60fa7b79b972e02ad3cac1a8febe09fd507f561dd0b",
+    "png16Sha256": "240db653b27abec42129231b218359371e1b665016cfda6a5c2f415e71c7fe90",
+    "u8SavedSha256": "0278b143bc806900392a918e499b52c91ee06503ede7478ae299253ddbef7954",
+    "reference8": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    },
+    "reference16": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    }
+  },
+  "noise-edge-ev1": {
+    "inputSha256": "0278b143bc806900392a918e499b52c91ee06503ede7478ae299253ddbef7954",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {
+        "light.exposure": 1
+      }
+    },
+    "rgbaSha256": "1409274a1353277452c02d57e5ac6dcf78a55607dca45599d4f1fdd419d043b9",
+    "png16Sha256": "f85b90ee5cdc2d12744db5ec6b44a152ee1c31a70e2086c2a52f941885f63308",
+    "u8SavedSha256": "6bdc8280504566d1bf238b357b7a4bdbb6651abe5b26e36d6cf14dc35a12af04",
+    "reference8": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    },
+    "reference16": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    }
+  },
+  "fronalp-srgb-ev0": {
+    "inputSha256": "554ff2e335085914c6bb87da5f2c64b4b68b9132805656d5e385b99fbde847eb",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {}
+    },
+    "rgbaSha256": "eaf4957f28b31b38f9a13034cd41009d4ace0315c49050a63e4b01ddd6cf6fea",
+    "png16Sha256": "f586ea1f69781da014011886639a1ddc2345122d9edb75280d9fe1fc9b0550f2",
+    "u8SavedSha256": "554ff2e335085914c6bb87da5f2c64b4b68b9132805656d5e385b99fbde847eb",
+    "reference8": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    },
+    "reference16": {
+      "max": 14,
+      "mae": 0.0007513586956521739,
+      "p99": 0.0,
+      "rmse": 0.08534616213576536,
+      "psnrDb": 117.7057861464269,
+      "signedMeanRGB": [
+        -0.0007432065217391305,
+        -0.0007432065217391305,
+        -0.00071875
+      ],
+      "fractionOverOneCode": 8.695652173913044e-05,
+      "deltaE76Mean": 1.0459709680054872e-06,
+      "deltaE76P99": 0.0
+    }
+  },
+  "fronalp-srgb-ev1": {
+    "inputSha256": "554ff2e335085914c6bb87da5f2c64b4b68b9132805656d5e385b99fbde847eb",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {
+        "light.exposure": 1
+      }
+    },
+    "rgbaSha256": "984c83ceb437b6686180389bdf6df8d2302df11276ae343ff768a40a9c92fd7e",
+    "png16Sha256": "abad0c604191b3c5547d1bdac67f079b6e30ab4f56ff587001db0d4b0b76af9b",
+    "u8SavedSha256": "71d3d7bc4f859262f44b70a9557dfcb79f2bcd63342a9e847581839fa5eae059",
+    "reference8": {
+      "max": 59,
+      "mae": 0.9977794384057971,
+      "p99": 21.0,
+      "rmse": 4.068968095069763,
+      "psnrDb": 35.94111791773024,
+      "signedMeanRGB": [
+        2.708633152173913,
+        -0.28165896739130436,
+        0.0020407608695652175
+      ],
+      "fractionOverOneCode": 0.09409057971014492,
+      "deltaE76Mean": 0.8165341032071015,
+      "deltaE76P99": 7.9766675240492315
+    },
+    "reference16": {
+      "max": 15146,
+      "mae": 255.67927626811596,
+      "p99": 5401.0,
+      "rmse": 1044.8605467110765,
+      "psnrDb": 35.948299459383335,
+      "signedMeanRGB": [
+        696.5529035326088,
+        -69.64375135869565,
+        0.5407663043478261
+      ],
+      "fractionOverOneCode": 0.13574909420289855,
+      "deltaE76Mean": 0.8107242516350986,
+      "deltaE76P99": 7.911127461577293
+    }
+  },
+  "fronalp-jpg-ev0": {
+    "inputSha256": "5aa4bb3f5c51bc2f13ad3e7bb7f951884f355d2edc3f647295fd538476512156",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {}
+    },
+    "rgbaSha256": "df5621f3953c522f6f8ac5e29547074ad5e29800f7483f4b525bf767b150d679",
+    "png16Sha256": "c1870dbab76f5d700e814d876b7f4cfb9c943032fc5e26638c123aa966499fef",
+    "u8SavedSha256": "a512904958a7b77f5f465c427789b39f8e6b9cfe9c6df20ea6b4466604c7baa2",
+    "reference8": {
+      "max": 4,
+      "mae": 0.24735235507246378,
+      "p99": 2.0,
+      "rmse": 0.6250855013979856,
+      "psnrDb": 52.21201509393687,
+      "signedMeanRGB": [
+        0.193125,
+        -0.15363043478260868,
+        0.31701358695652176
+      ],
+      "fractionOverOneCode": 0.07075724637681159,
+      "deltaE76Mean": 0.38756450619465044,
+      "deltaE76P99": 2.2636143240804105
+    },
+    "reference16": {
+      "max": 1051,
+      "mae": 73.49673505434782,
+      "p99": 526.0,
+      "rmse": 161.68841004656974,
+      "psnrDb": 52.155888266319444,
+      "signedMeanRGB": [
+        50.68516032608696,
+        -39.38766168478261,
+        81.3926875
+      ],
+      "fractionOverOneCode": 0.9235317028985507,
+      "deltaE76Mean": 0.41724201589652743,
+      "deltaE76P99": 2.272808770670362
+    }
+  },
+  "fronalp-jpg-ev1": {
+    "inputSha256": "5aa4bb3f5c51bc2f13ad3e7bb7f951884f355d2edc3f647295fd538476512156",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {
+        "light.exposure": 1
+      }
+    },
+    "rgbaSha256": "e40ad5ffe37b25d834cdf97a38fdce1a94d4172b42506ddf8d33a064191b7170",
+    "png16Sha256": "44837429a2b42efb41a41bb7bd4b1b3b4f7adf2dc4dca342b1b1b65c1eaacbe2",
+    "u8SavedSha256": "91d68b0266f6acdb1871e722e0864affc56c4095becda8f1430dd72c499a08dd",
+    "reference8": {
+      "max": 59,
+      "mae": 1.3799642210144927,
+      "p99": 21.0,
+      "rmse": 4.199566650780509,
+      "psnrDb": 35.6667140430286,
+      "signedMeanRGB": [
+        3.047438858695652,
+        -0.45620516304347825,
+        0.34939538043478263
+      ],
+      "fractionOverOneCode": 0.19200951086956522,
+      "deltaE76Mean": 1.3528663889404144,
+      "deltaE76P99": 8.1188020092267
+    },
+    "reference16": {
+      "max": 15161,
+      "mae": 347.7221231884058,
+      "p99": 5490.0,
+      "rmse": 1075.685934396857,
+      "psnrDb": 35.6957562782184,
+      "signedMeanRGB": [
+        768.0303858695652,
+        -121.11443070652174,
+        98.1280339673913
+      ],
+      "fractionOverOneCode": 0.8603170289855072,
+      "deltaE76Mean": 1.3023745305791838,
+      "deltaE76P99": 8.026043330306278
+    }
+  },
+  "astronaut-srgb-ev0": {
+    "inputSha256": "a09bd3f6dedcdd7c81202e69f9e8fc0e90f3d2ee2837ada229631f2bf09ec500",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {}
+    },
+    "rgbaSha256": "0df3c62c654dd5432e753a8d273e73ad3fb7d5826848b395afaead620b89bdd0",
+    "png16Sha256": "27ecb9d1f1add13093b48fa35237e5d85dc1e3e3cab87de80b818f2f546e5f8f",
+    "u8SavedSha256": "a09bd3f6dedcdd7c81202e69f9e8fc0e90f3d2ee2837ada229631f2bf09ec500",
+    "reference8": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    },
+    "reference16": {
+      "max": 14,
+      "mae": 0.013004302978515625,
+      "p99": 0.0,
+      "rmse": 0.4144906763148637,
+      "psnrDb": 103.97917075854647,
+      "signedMeanRGB": [
+        -0.013004302978515625,
+        -0.013004302978515625,
+        -0.013004302978515625
+      ],
+      "fractionOverOneCode": 0.001056671142578125,
+      "deltaE76Mean": 1.7455185931332852e-05,
+      "deltaE76P99": 0.0
+    }
+  },
+  "astronaut-srgb-ev1": {
+    "inputSha256": "a09bd3f6dedcdd7c81202e69f9e8fc0e90f3d2ee2837ada229631f2bf09ec500",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {
+        "light.exposure": 1
+      }
+    },
+    "rgbaSha256": "1b6044d792f6d814abd3fc70f8b9a470b592edf7e3a398c3495c94cb8b0f92c9",
+    "png16Sha256": "c2f7e62940ba310080596808bc76321450786197ef9765296046e5a92ce15a6d",
+    "u8SavedSha256": "d83840f9abeb9c3bb77874b40ccabd3071768faa227b4dc1fb938e0e5c818239",
+    "reference8": {
+      "max": 119,
+      "mae": 4.296772003173828,
+      "p99": 63.0,
+      "rmse": 13.71605413157692,
+      "psnrDb": 25.386219800149405,
+      "signedMeanRGB": [
+        -0.009124755859375,
+        3.6687660217285156,
+        9.197654724121094
+      ],
+      "fractionOverOneCode": 0.14440536499023438,
+      "deltaE76Mean": 3.970980201559108,
+      "deltaE76P99": 27.918981601475874
+    },
+    "reference16": {
+      "max": 30494,
+      "mae": 1104.0490798950195,
+      "p99": 16273.0,
+      "rmse": 3521.696414949202,
+      "psnrDb": 25.394427770646878,
+      "signedMeanRGB": [
+        -2.3274497985839844,
+        945.8221549987793,
+        2360.1088485717773
+      ],
+      "fractionOverOneCode": 0.16070938110351562,
+      "deltaE76Mean": 3.9632823201306673,
+      "deltaE76P99": 27.865141375960285
+    }
+  },
+  "astronaut-derived16-ev0": {
+    "inputSha256": "cdf44ec0a782254def8196a79b5e048b06d7173d0c519a847a6c1eb358f42a8f",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {}
+    },
+    "rgbaSha256": "0df3c62c654dd5432e753a8d273e73ad3fb7d5826848b395afaead620b89bdd0",
+    "png16Sha256": "27ecb9d1f1add13093b48fa35237e5d85dc1e3e3cab87de80b818f2f546e5f8f",
+    "u8SavedSha256": "a09bd3f6dedcdd7c81202e69f9e8fc0e90f3d2ee2837ada229631f2bf09ec500",
+    "reference8": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    },
+    "reference16": {
+      "max": 14,
+      "mae": 0.013004302978515625,
+      "p99": 0.0,
+      "rmse": 0.4144906763148637,
+      "psnrDb": 103.97917075854647,
+      "signedMeanRGB": [
+        -0.013004302978515625,
+        -0.013004302978515625,
+        -0.013004302978515625
+      ],
+      "fractionOverOneCode": 0.001056671142578125,
+      "deltaE76Mean": 1.7455185931332852e-05,
+      "deltaE76P99": 0.0
+    }
+  },
+  "astronaut-derived16-ev1": {
+    "inputSha256": "cdf44ec0a782254def8196a79b5e048b06d7173d0c519a847a6c1eb358f42a8f",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {
+        "light.exposure": 1
+      }
+    },
+    "rgbaSha256": "1b6044d792f6d814abd3fc70f8b9a470b592edf7e3a398c3495c94cb8b0f92c9",
+    "png16Sha256": "c2f7e62940ba310080596808bc76321450786197ef9765296046e5a92ce15a6d",
+    "u8SavedSha256": "d83840f9abeb9c3bb77874b40ccabd3071768faa227b4dc1fb938e0e5c818239",
+    "reference8": {
+      "max": 119,
+      "mae": 4.296772003173828,
+      "p99": 63.0,
+      "rmse": 13.71605413157692,
+      "psnrDb": 25.386219800149405,
+      "signedMeanRGB": [
+        -0.009124755859375,
+        3.6687660217285156,
+        9.197654724121094
+      ],
+      "fractionOverOneCode": 0.14440536499023438,
+      "deltaE76Mean": 3.970980201559108,
+      "deltaE76P99": 27.918981601475874
+    },
+    "reference16": {
+      "max": 30494,
+      "mae": 1104.0490798950195,
+      "p99": 16273.0,
+      "rmse": 3521.696414949202,
+      "psnrDb": 25.394427770646878,
+      "signedMeanRGB": [
+        -2.3274497985839844,
+        945.8221549987793,
+        2360.1088485717773
+      ],
+      "fractionOverOneCode": 0.16070938110351562,
+      "deltaE76Mean": 3.9632823201306673,
+      "deltaE76P99": 27.865141375960285
+    }
+  },
+  "coffee-srgb-ev0": {
+    "inputSha256": "bc7c679e93a04b35aef5c5d644f0293d6aac8df7ccbba06f1d5bdddc0285050b",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {}
+    },
+    "rgbaSha256": "2c9022e5a85bd6baa1679a11f91fa94fd1d69ba879414f5da7c55066ea3b28fc",
+    "png16Sha256": "a84792cb7ddd1194158246ad936c16f3a90220e39e9a1ca554215d441b304cf2",
+    "u8SavedSha256": "bc7c679e93a04b35aef5c5d644f0293d6aac8df7ccbba06f1d5bdddc0285050b",
+    "reference8": {
+      "max": 0,
+      "mae": 0.0,
+      "p99": 0.0,
+      "rmse": 0.0,
+      "psnrDb": null,
+      "signedMeanRGB": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fractionOverOneCode": 0.0,
+      "deltaE76Mean": 0.0,
+      "deltaE76P99": 0.0
+    },
+    "reference16": {
+      "max": 14,
+      "mae": 0.00032638888888888887,
+      "p99": 0.0,
+      "rmse": 0.06252777160768024,
+      "psnrDb": 120.40800704774404,
+      "signedMeanRGB": [
+        -0.00032083333333333334,
+        -0.00032083333333333334,
+        -0.00030416666666666667
+      ],
+      "fractionOverOneCode": 2.9166666666666666e-05,
+      "deltaE76Mean": 4.635564815270916e-07,
+      "deltaE76P99": 0.0
+    }
+  },
+  "coffee-srgb-ev1": {
+    "inputSha256": "bc7c679e93a04b35aef5c5d644f0293d6aac8df7ccbba06f1d5bdddc0285050b",
+    "settings": {
+      "format": "photoframe-lightcraft",
+      "version": 1,
+      "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+      "process": 2,
+      "controls": {
+        "light.exposure": 1
+      }
+    },
+    "rgbaSha256": "b0e9597251102b3ab8f194a3ec5d8928d2318e11a765c2f8d01a6844548bd7c5",
+    "png16Sha256": "58f2c6beccb9ae42828db62f40a5c8e0bbaddd254bb4d3df0bc9d2f60bcff852",
+    "u8SavedSha256": "aa2d96499e92137ea09c34934b3b5374bf55d6e3d560e016e876ddc95f48a94e",
+    "reference8": {
+      "max": 140,
+      "mae": 5.84665,
+      "p99": 91.0,
+      "rmse": 18.1660733848078,
+      "psnrDb": 22.94558232349718,
+      "signedMeanRGB": [
+        0.0003375,
+        2.5779791666666667,
+        14.961333333333334
+      ],
+      "fractionOverOneCode": 0.2104611111111111,
+      "deltaE76Mean": 6.585216651473272,
+      "deltaE76P99": 53.57128845184684
+    },
+    "reference16": {
+      "max": 35938,
+      "mae": 1503.726825,
+      "p99": 23338.050000000047,
+      "rmse": 4667.589972118314,
+      "psnrDb": 22.94761211270417,
+      "signedMeanRGB": [
+        0.10659583333333333,
+        668.8830375,
+        3842.1186916666666
+      ],
+      "fractionOverOneCode": 0.2190125,
+      "deltaE76Mean": 6.574099784511296,
+      "deltaE76P99": 53.49826765010904
+    }
+  }
+}

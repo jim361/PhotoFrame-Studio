@@ -1,0 +1,89 @@
+<!-- ANATOMY upstream attribution is inserted by build.mjs. -->
+<div id="photo-lab-anatomy" data-platform="pc" data-input="raw" data-stage="overview">
+  <div class="lab-heading">
+    <h2>PhotoFrameStudio · 하나의 작업대, 두 개의 화면</h2>
+    <span class="text-small text-muted">MVP 설계안</span>
+  </div>
+  <div class="lab-control-row">
+    <div class="viz-row" role="group" aria-label="사용 플랫폼">
+      <button type="button" class="btn" data-platform-choice="pc" aria-pressed="true">PC 먼저</button>
+      <button type="button" class="btn" data-platform-choice="android" aria-pressed="false">Android 이식</button>
+    </div>
+    <div class="viz-row" role="group" aria-label="사진 입력 형식">
+      <button type="button" class="btn" data-input-choice="raw" aria-pressed="true">RAW</button>
+      <button type="button" class="btn" data-input-choice="jpeg" aria-pressed="false">JPEG / PNG</button>
+    </div>
+  </div>
+  <div class="lab-legend text-small" aria-label="역할 구분">
+    <span><span class="role-dot role-flutter"></span>Flutter · 화면과 프레임</span>
+    <span><span class="role-dot role-core"></span>C++ · 공통 이미지 엔진</span>
+    <span><span class="role-dot role-files"></span>기기 안의 파일</span>
+  </div>
+  <div class="lab-art" data-art><!--__ART__--></div>
+  <div class="lab-boundary text-small"><span>Flutter</span><span aria-hidden="true">↔</span><span>FFI</span><span aria-hidden="true">↔</span><span>C++ 공통 코어</span><span class="lab-local">전체 로컬 처리</span></div>
+  <div class="lab-stages" role="group" aria-label="구조와 사진 처리 단계">
+    <button type="button" class="btn" data-stage-choice="overview" aria-pressed="true">전체 구조</button>
+    <button type="button" class="btn" data-stage-choice="input" aria-pressed="false">사진 추가</button>
+    <button type="button" class="btn" data-stage-choice="decode" aria-pressed="false">LibRaw</button>
+    <button type="button" class="btn" data-stage-choice="dcp" aria-pressed="false">DCP</button>
+    <button type="button" class="btn" data-stage-choice="grade" aria-pressed="false">보정 · 색공간</button>
+    <button type="button" class="btn" data-stage-choice="frame" aria-pressed="false">프레임</button>
+    <button type="button" class="btn" data-stage-choice="save" aria-pressed="false">저장</button>
+  </div>
+  <div class="lab-detail" aria-live="polite">
+    <p><strong data-detail-title>Flutter 화면 + C++ 엔진</strong> <span data-detail>PC와 Android는 같은 보정 엔진·프레임 정의를 공유합니다.</span></p>
+    <p class="text-small text-muted"><code data-location>lib/ ↔ packages/photo_engine/</code></p>
+  </div>
+  <div class="lab-foot text-small"><span data-platform-note>PC: 마우스·키보드와 폴더 저장</span><span data-route-note>RAW: LibRaw → DCP → 보정 → 프레임 → 저장</span></div>
+</div>
+<style>
+#photo-lab-anatomy{--lab-flutter:var(--viz-series-1);--lab-core:var(--viz-series-2);--lab-paper:var(--background);--lab-ink:var(--foreground);display:grid;gap:calc(var(--font-size-base)*.8);color:var(--foreground)}
+#photo-lab-anatomy .lab-heading,#photo-lab-anatomy .lab-control-row,#photo-lab-anatomy .lab-legend,#photo-lab-anatomy .lab-boundary,#photo-lab-anatomy .lab-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:calc(var(--font-size-base)*.6)}
+#photo-lab-anatomy .lab-legend{justify-content:flex-start;gap:calc(var(--font-size-base)*1.15)}
+#photo-lab-anatomy .lab-legend>span{display:inline-flex;align-items:center;gap:calc(var(--font-size-base)*.35)}
+#photo-lab-anatomy .role-dot{width:9px;height:9px;display:inline-block;background:var(--muted-foreground)}
+#photo-lab-anatomy .role-flutter{background:var(--lab-flutter)}
+#photo-lab-anatomy .role-core{background:var(--lab-core)}
+#photo-lab-anatomy .role-files{background:var(--muted-foreground);border-radius:50%}
+#photo-lab-anatomy .lab-art{min-width:0;width:100%;isolation:isolate}
+#photo-lab-anatomy .lab-svg{display:block;width:100%;overflow:visible}
+#photo-lab-anatomy .lab-svg path,#photo-lab-anatomy .lab-svg circle{vector-effect:non-scaling-stroke}
+#photo-lab-anatomy .part{--part-tint:var(--foreground);--part-bg:var(--background);opacity:1;transition:opacity .25s}
+#photo-lab-anatomy [data-zone="core"],#photo-lab-anatomy [data-zone="decode"],#photo-lab-anatomy [data-zone="dcp"],#photo-lab-anatomy [data-zone="grade"],#photo-lab-anatomy [data-zone="save"]{--part-tint:var(--lab-core)}
+#photo-lab-anatomy [data-zone="pc"],#photo-lab-anatomy [data-zone="android"],#photo-lab-anatomy [data-zone="frame"]{--part-tint:var(--lab-flutter)}
+#photo-lab-anatomy .iso-fill{fill:color-mix(in srgb,var(--part-bg) 88%,var(--part-tint));stroke:none}
+#photo-lab-anatomy .iso-shade{stroke:none}
+#photo-lab-anatomy .iso-shade[data-shade="0"]{fill:color-mix(in srgb,var(--part-bg) 70%,var(--part-tint))}
+#photo-lab-anatomy .iso-shade[data-shade="1"]{fill:color-mix(in srgb,var(--part-bg) 77%,var(--part-tint))}
+#photo-lab-anatomy .iso-shade[data-shade="2"]{fill:color-mix(in srgb,var(--part-bg) 84%,var(--part-tint))}
+#photo-lab-anatomy .iso-shade[data-shade="3"]{fill:color-mix(in srgb,var(--part-bg) 91%,var(--part-tint))}
+#photo-lab-anatomy .iso-top{fill:color-mix(in srgb,var(--part-bg) 86%,var(--part-tint));stroke:none}
+#photo-lab-anatomy .iso-line{fill:none;stroke:color-mix(in srgb,var(--foreground) 43%,var(--background));stroke-width:.65;stroke-linecap:round;stroke-linejoin:round}
+#photo-lab-anatomy .iso-line[data-tone="faint"]{stroke:color-mix(in srgb,var(--foreground) 25%,var(--background));stroke-width:.5}
+#photo-lab-anatomy .iso-dots circle{fill:var(--muted-foreground);stroke:none}
+#photo-lab-anatomy .insert .iso-top,#photo-lab-anatomy .cartridge .iso-top{fill:color-mix(in srgb,var(--part-tint) 25%,var(--background))}
+#photo-lab-anatomy .screen-glass{fill:color-mix(in srgb,var(--part-tint) 16%,var(--background));stroke:var(--border);stroke-width:.5}
+#photo-lab-anatomy .screen-control{fill:none;stroke:var(--part-tint);stroke-width:1.2}
+#photo-lab-anatomy .picture-sky{fill:color-mix(in srgb,var(--viz-series-1) 35%,var(--background));stroke:none}
+#photo-lab-anatomy .picture-land{fill:color-mix(in srgb,var(--viz-series-3) 55%,var(--background));stroke:none}
+#photo-lab-anatomy .photo-paper{--part-bg:var(--background);--part-tint:var(--foreground)}
+#photo-lab-anatomy .photo-paper .iso-top{fill:var(--background)}
+#photo-lab-anatomy[data-platform="pc"] [data-zone="android"],#photo-lab-anatomy[data-platform="android"] [data-zone="pc"]{opacity:.28}
+#photo-lab-anatomy[data-input="jpeg"] [data-zone="decode"],#photo-lab-anatomy[data-input="jpeg"] [data-zone="dcp"]{opacity:.18}
+#photo-lab-anatomy[data-stage]:not([data-stage="overview"]) .part:not(.is-active):not([data-zone="base"]):not([data-zone="files"]):not([data-zone="core"]){opacity:.27}
+#photo-lab-anatomy .part.is-active .iso-top{fill:color-mix(in srgb,var(--part-tint) 35%,var(--background))}
+#photo-lab-anatomy .lab-boundary{justify-content:flex-start;gap:calc(var(--font-size-base)*.55)}
+#photo-lab-anatomy .lab-local{margin-inline-start:auto}
+#photo-lab-anatomy .lab-stages{display:flex;flex-wrap:wrap;gap:calc(var(--font-size-base)*.4)}
+#photo-lab-anatomy .lab-detail{display:grid;gap:calc(var(--font-size-base)*.25);min-height:calc(var(--font-size-base)*5.4)}
+#photo-lab-anatomy .lab-detail strong{font-weight:500}
+#photo-lab-anatomy code{overflow-wrap:anywhere}
+#photo-lab-anatomy .lab-foot{align-items:flex-start;color:var(--muted-foreground)}
+#photo-lab-anatomy .lab-foot>span{flex:1 1 220px}
+@media(prefers-reduced-motion:reduce){#photo-lab-anatomy .part{transition:none}}
+</style>
+<script type="module">
+/*__ANATOMY_KIT__*/
+/*__SCENE_SOURCE__*/
+/*__INTERACTION__*/
+</script>

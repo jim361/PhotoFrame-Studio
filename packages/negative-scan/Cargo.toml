@@ -1,0 +1,13 @@
+[package]
+name = "photoframe-negative-scan"
+version = "0.1.25"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[dependencies]
+png = "=0.18.1"
+tempfile = "=3.27.0"
+tiff = { version = "=0.11.3", default-features = false, features = ["deflate"] }
+
+[workspace]

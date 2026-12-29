@@ -1,0 +1,48 @@
+[package]
+name = "photoframe-lightcraft-bridge"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace]
+resolver = "3"
+exclude = ["vendor/lightcraft-pipeline"]
+
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+experimental-dng = ["dep:lightcraft-raw"]
+
+[dependencies]
+bytemuck = "=1.25.2"
+png = "=0.18.1"
+zune-core = "=0.5.3"
+zune-jpeg = "=0.5.15"
+wasm-bindgen = "=0.2.129"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+photoframe-lut = { path = "../lut-core" }
+lightcraft-codecs = { git = "https://github.com/storytold/lightcraft", rev = "3fce8cc399e982319f362c7d819221fd1b379562", default-features = false }
+lightcraft-develop = { git = "https://github.com/storytold/lightcraft", rev = "3fce8cc399e982319f362c7d819221fd1b379562", default-features = false }
+lightcraft-geom = { git = "https://github.com/storytold/lightcraft", rev = "3fce8cc399e982319f362c7d819221fd1b379562", default-features = false }
+lightcraft-pipeline = { path = "vendor/lightcraft-pipeline", default-features = false }
+lightcraft-raster = { git = "https://github.com/storytold/lightcraft", rev = "3fce8cc399e982319f362c7d819221fd1b379562", default-features = false }
+
+lightcraft-raw = { git = "https://github.com/storytold/lightcraft", rev = "3fce8cc399e982319f362c7d819221fd1b379562", default-features = false, optional = true }
+lightcraft-color = { git = "https://github.com/storytold/lightcraft", rev = "3fce8cc399e982319f362c7d819221fd1b379562", default-features = false }
+
+[dev-dependencies]
+crc32fast = "1"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+moxcms = { version = "=0.9.1", default-features = false, features = ["lut"] }
+jpeg-encoder = "=0.7.1"
+tiff = "=0.11.3"
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+panic = "abort"

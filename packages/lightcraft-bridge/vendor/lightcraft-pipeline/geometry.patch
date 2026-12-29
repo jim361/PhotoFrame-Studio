@@ -1,0 +1,87 @@
+--- a/src/geometry.rs
++++ b/src/geometry.rs
+@@ -7,7 +7,7 @@
+ 
+ use lightcraft_develop::{DevelopSettings, EmbeddedLens};
+ use lightcraft_geom::{Affine, CropGeometry, Homography, Orientation, Point, Rect};
+-use lightcraft_raster::resample::{Filter, resize};
++use lightcraft_raster::resample::{Filter, resize, weights, Pixel};
+ use lightcraft_raster::{Rgb32f, par_rows};
+ 
+ use crate::optics::{Warp, reorient_lens};
+@@ -69,8 +69,6 @@
+     pub fn with_lens(src_w: usize, src_h: usize, s: &DevelopSettings, apply_crop: bool, lens: Option<&EmbeddedLens>) -> Frame {
+         let orient = s.orientation;
+         let (ow, oh) = if orient.swaps_axes() { (src_h as f64, src_w as f64) } else { (src_w as f64, src_h as f64) };
+-        // bounded: a crop from a sidecar or an agent can reach far past the photo (issue #2555)
+-        let crop = if apply_crop { s.crop.geometry.bounded(ow, oh) } else { CropGeometry::default() };
+         let lens = lens.map(|l| reorient_lens(l, orient, src_w as f64, src_h as f64));
+         let mut warp = Warp::from_settings(ow, oh, s, lens.as_ref());
+         let persp = perspective(s, ow, oh);
+@@ -80,6 +78,21 @@
+             warp.persp = persp;
+             warp.persp_inv = inv;
+         }
++        let crop = s.crop.geometry;
++        let r = crop.rect;
++        let crop = if !apply_crop {
++            CropGeometry::default()
++        } else if warp.persp != Homography::IDENTITY
++            && (-45.0..=45.0).contains(&crop.angle)
++            && r.x0 >= 0.0 && r.x0 < r.x1 && r.x1 <= 1.0
++            && r.y0 >= 0.0 && r.y0 < r.y1 && r.y1 <= 1.0
++        {
++            // The unwarped rotated bounding box can clip a valid perspective crop.
++            crop
++        } else {
++            // Bound sidecar crops that can reach far past the photo (issue #2555).
++            crop.bounded(ow, oh)
++        };
+         let mut f = Frame {
+             src_w,
+             src_h,
+@@ -362,6 +375,9 @@
+         let o = oriented.as_ref().unwrap_or(src);
+         let plan = self.sample_plan(src.width, src.height, w, h);
+         let base = match plan.prefilter {
++            Some((nw, nh)) if self.downscale == Filter::Mitchell && src.data.len() > 12_000_000
++                && nw < o.width && nh < o.height && nw.saturating_mul(o.height) <= o.width.saturating_mul(nh).saturating_mul(4) =>
++                std::borrow::Cow::Owned(prefilter_rows(o, nw, nh)),
+             Some((nw, nh)) => std::borrow::Cow::Owned(resize(o, nw, nh, self.downscale)),
+             None => std::borrow::Cow::Borrowed(o),
+         };
+@@ -446,6 +462,34 @@
+     }
+ }
+ 
++/// The horizontal-first Mitchell pass needs only the rows covered by the active vertical taps.
++fn prefilter_rows(src: &Rgb32f, width: usize, height: usize) -> Rgb32f {
++    let columns = weights(src.width, width, Filter::Mitchell);
++    let rows = weights(src.height, height, Filter::Mitchell);
++    let capacity = rows.iter().map(|(_, taps)| taps.len()).max().unwrap_or(1).max(1);
++    let mut horizontal = vec![[0.0; 3]; width * capacity];
++    let mut source_rows = vec![usize::MAX; capacity];
++    let mut image = Rgb32f::new(width, height);
++    for (dest, (first, taps)) in image.data.chunks_exact_mut(width).zip(rows) {
++        for (y, weight) in (first..).zip(taps) {
++            let slot = y % capacity;
++            let row = &mut horizontal[slot * width..(slot + 1) * width];
++            if source_rows[slot] != y {
++                let input = src.row(y);
++                for (pixel, (start, weights)) in row.iter_mut().zip(&columns) {
++                    *pixel = input[*start..][..weights.len()].iter().zip(weights)
++                        .fold([0.0; 3], |sum, (&sample, &weight)| sum.madd(sample, weight));
++                }
++                source_rows[slot] = y;
++            }
++            for (pixel, &sample) in dest.iter_mut().zip(row.iter()) {
++                *pixel = pixel.madd(sample, weight);
++            }
++        }
++    }
++    image
++}
++
+ /// Mask coordinates `n` (on the photo before `warp`, normalized to `ow × oh`) → normalized
+ /// transformed coordinates. A point the warp can't invert (far outside a strong one) stays put.
+ fn mask_to_norm(warp: Option<&Warp>, ow: f64, oh: f64, n: Point) -> Point {

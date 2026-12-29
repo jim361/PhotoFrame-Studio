@@ -1,0 +1,27 @@
+{
+  "name": "photoframe-studio",
+  "private": true,
+  "version": "0.1.89",
+  "workspaces": [
+    "apps/editor"
+  ],
+  "scripts": {
+    "check:version": "node tools/check-version.mjs",
+    "prebuild": "npm run check:version",
+    "predesktop:build": "npm run check:version",
+    "desktop:build": "pwsh -NoProfile -File tools/desktop/Build.ps1",
+    "desktop:dev": "pwsh -NoProfile -File tools/desktop/Build.ps1 -Mode dev",
+    "desktop:test": "pwsh -NoProfile -File tools/desktop/Build.ps1 -Mode test",
+    "dev": "npm run dev --workspace @photoframe/editor",
+    "build": "npm run build --workspace @photoframe/editor",
+    "prototype": "npm run dev",
+    "build:prototype": "npm run build",
+    "check:docs": "node tools/check-docs.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.4"
+  }
+}

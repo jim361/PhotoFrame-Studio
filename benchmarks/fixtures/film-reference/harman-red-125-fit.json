@@ -1,0 +1,269 @@
+{
+  "provenance": "https://jaredpoole.photography/blog/harman-red-125",
+  "referenceDescription": "Jared Poole street compare, EI 50 target; sRGB conversions of public iPhone and Noritsu JPEGs.",
+  "sources": [
+    {
+      "file": "exposure-digital.jpg",
+      "sha256": "500422e47cae93e5e755fc41aa8b0c6b23450d69cfb3b61315168b888f031cd1",
+      "size": [
+        383,
+        288
+      ],
+      "encoding": "sRGB ICC → sRGB"
+    },
+    {
+      "file": "exposure-iso50.jpg",
+      "sha256": "2ec099de0209e14913fe2f1dbe396020c15e83f82d5e31cfa8df72532b5034ce",
+      "size": [
+        512,
+        339
+      ],
+      "encoding": "IEC 61966-2.1 Default RGB colour space - sRGB ICC → sRGB"
+    }
+  ],
+  "previousLookSha256": "0430b087c6fd9f3788ab13521326e5fc3a7827f232452007653fb35324f66cb2",
+  "candidateStudySha256": "8a9cd2010368adf89d7b37f78cf336a58b89448878bbba3b2fc7b484695fe936",
+  "trainingPatches": [
+    {
+      "id": "upper-sky",
+      "inputRgb8": [
+        196,
+        205,
+        212
+      ],
+      "inputRect": [
+        205,
+        16,
+        10,
+        10
+      ],
+      "referenceRgb8": [
+        255,
+        251,
+        241
+      ],
+      "referenceRect": [
+        242,
+        23,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "mountain",
+      "inputRgb8": [
+        108,
+        124,
+        139
+      ],
+      "inputRect": [
+        91,
+        44,
+        10,
+        10
+      ],
+      "referenceRgb8": [
+        251,
+        137,
+        59
+      ],
+      "referenceRect": [
+        122,
+        83,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "building-cap",
+      "inputRgb8": [
+        123,
+        131,
+        136
+      ],
+      "inputRect": [
+        51,
+        60,
+        10,
+        10
+      ],
+      "referenceRgb8": [
+        218,
+        123,
+        68
+      ],
+      "referenceRect": [
+        89,
+        98,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "left-wall",
+      "inputRgb8": [
+        156,
+        160,
+        159
+      ],
+      "inputRect": [
+        101,
+        101,
+        10,
+        10
+      ],
+      "referenceRgb8": [
+        251,
+        153,
+        68
+      ],
+      "referenceRect": [
+        126,
+        157,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "far-cream-wall",
+      "inputRgb8": [
+        206,
+        198,
+        168
+      ],
+      "inputRect": [
+        232,
+        130,
+        10,
+        10
+      ],
+      "referenceRgb8": [
+        253,
+        207,
+        118
+      ],
+      "referenceRect": [
+        305,
+        162,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "upper-foliage",
+      "inputRgb8": [
+        26,
+        36,
+        22
+      ],
+      "inputRect": [
+        316,
+        78,
+        10,
+        10
+      ],
+      "referenceRgb8": [
+        164,
+        67,
+        43
+      ],
+      "referenceRect": [
+        435,
+        102,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "left-foliage",
+      "inputRgb8": [
+        80,
+        89,
+        46
+      ],
+      "inputRect": [
+        42,
+        129,
+        10,
+        10
+      ],
+      "referenceRgb8": [
+        122,
+        38,
+        33
+      ],
+      "referenceRect": [
+        60,
+        176,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "right-pavement",
+      "inputRgb8": [
+        125,
+        119,
+        113
+      ],
+      "inputRect": [
+        261,
+        226,
+        10,
+        10
+      ],
+      "referenceRgb8": [
+        250,
+        90,
+        41
+      ],
+      "referenceRect": [
+        345,
+        259,
+        10,
+        10
+      ]
+    }
+  ],
+  "featureOrder": [
+    "midtone",
+    "midtone times contrast",
+    "midtone times square contrast",
+    "red chroma",
+    "blue chroma",
+    "green excess"
+  ],
+  "weights": [
+    [
+      0.26022520401313276,
+      0.12549635678592092,
+      0.08488442324084908
+    ],
+    [
+      -0.09990477480944224,
+      0.03555112994916892,
+      0.042314813080906795
+    ],
+    [
+      -0.010000850929936033,
+      0.011962202600902107,
+      0.028974277931376937
+    ],
+    [
+      -0.005774017899134819,
+      -0.005982483058111533,
+      -0.006600734023893159
+    ],
+    [
+      0.006346172821124297,
+      0.010263885399144518,
+      0.005365353914964465
+    ],
+    [
+      0.004589406300670004,
+      0.0008116851234985689,
+      0.001958084000076485
+    ]
+  ],
+  "retainedCorrection": 0.42838302430879627
+}

@@ -1,0 +1,55 @@
+# Flutter / Dart and native build products
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+build/
+**/build/
+**/.cxx/
+**/CMakeFiles/
+**/CMakeCache.txt
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.exe
+*.apk
+*.aab
+
+# Machine-local settings and photo/profile working data
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+/local-data/
+/local-photos/
+/local-profiles/
+/tools/architecture/.shots/
+
+# React prototype and local verification artifacts
+node_modules/
+dist/
+dist-engine-lab/
+*.tsbuildinfo
+__pycache__/
+/work/
+/outputs/
+
+# Windows host generated artifacts
+/apps/editor/src-tauri/target/
+/apps/editor/src-tauri/gen/
+/apps/editor/src-tauri/resources/native/native-manifest.json
+/apps/editor/src-tauri/resources/native/NOTICE.txt
+/apps/editor/src-tauri/resources/native/.build/
+
+# Private development notes, local artwork and generated distribution files
+/.scratch/
+/.agents/
+/AGENTS.md
+/logos/
+/apps/editor/src/frame-ui/brands/
+/apps/editor/public/logos/
+*.photoframe

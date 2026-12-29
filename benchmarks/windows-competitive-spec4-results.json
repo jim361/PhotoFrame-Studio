@@ -1,0 +1,557 @@
+{
+  "schema": 1,
+  "reports": [
+    {
+      "name": "24MP JPEG",
+      "environment": {
+        "machine": {
+          "windows": "10.0.26200",
+          "architecture": "x64",
+          "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+          "logicalCpus": 20,
+          "memoryBytes": 34180526080,
+          "node": "v22.23.2"
+        },
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        }
+      },
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-jpeg",
+        "jpegQuality": 95,
+        "look": "kodak-gold-200-e7022-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 3,
+        "runs": 20,
+        "idleMs": 1500,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": true,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "sha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+      "previous": {
+        "executable": "153867dcff7dc3bcb35e67bd60cb172084957a9aaa54afc1567356fb51d33515",
+        "memoryBytes": 34180526080,
+        "mainThreadLongTaskCount": 0,
+        "productExportMs": {
+          "n": 20,
+          "p50": 2544.0999999046326,
+          "p95": 2604.4000000953674
+        },
+        "addedPrivateBytesAtPeak": 435785728
+      },
+      "current": {
+        "executable": "9aa412915fee5a28325012e2281278d25a20376edd7b9edcc5fedabbef441c8f",
+        "memoryBytes": 34180526080,
+        "mainThreadLongTaskCount": 0,
+        "productExportMs": {
+          "n": 20,
+          "p50": 2351.2999999523163,
+          "p95": 2379.600000143051
+        },
+        "addedPrivateBytesAtPeak": 525787136
+      },
+      "rawReport": "work\\spec3-pipeline\\noon-spec4-24-jpeg-K2vtSN\\result.json",
+      "accepted": true,
+      "samples": [
+        {
+          "previewMs": 73.79999995231628,
+          "exportMs": 2347,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 71.29999995231628,
+          "exportMs": 2350.7999999523163,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 71.29999995231628,
+          "exportMs": 2336.7000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 71.40000009536743,
+          "exportMs": 2354.0999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 73.10000014305115,
+          "exportMs": 2340.5999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 73.79999995231628,
+          "exportMs": 2348.100000143051,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 74.79999995231628,
+          "exportMs": 2350.0999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 73,
+          "exportMs": 2364.2000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 70.29999995231628,
+          "exportMs": 2351.2999999523163,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 70.20000004768372,
+          "exportMs": 2372.7000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 73.89999985694885,
+          "exportMs": 2355.9000000953674,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 71.39999985694885,
+          "exportMs": 2365.0999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 76,
+          "exportMs": 2346.4000000953674,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 73.40000009536743,
+          "exportMs": 2357.2000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 72.70000004768372,
+          "exportMs": 2347,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 73.79999995231628,
+          "exportMs": 2358.7000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 75,
+          "exportMs": 2366.5,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 72.79999995231628,
+          "exportMs": 2379.600000143051,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 73.09999990463257,
+          "exportMs": 2384.7999999523163,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        },
+        {
+          "previewMs": 71.29999995231628,
+          "exportMs": 2346.100000143051,
+          "longTaskCount": 0,
+          "outputSha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+        }
+      ]
+    },
+    {
+      "name": "24MP PNG",
+      "environment": {
+        "machine": {
+          "windows": "10.0.26200",
+          "architecture": "x64",
+          "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+          "logicalCpus": 20,
+          "memoryBytes": 34180526080,
+          "node": "v22.23.2"
+        },
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        }
+      },
+      "settings": {
+        "mp": 24,
+        "size": "4096",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-gold-200-e7022-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 3,
+        "runs": 20,
+        "idleMs": 1500,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": true,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "sha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+      "previous": {
+        "executable": "153867dcff7dc3bcb35e67bd60cb172084957a9aaa54afc1567356fb51d33515",
+        "memoryBytes": 34180526080,
+        "mainThreadLongTaskCount": 0,
+        "productExportMs": {
+          "n": 20,
+          "p50": 2718.7000000476837,
+          "p95": 2755.699999809265
+        },
+        "addedPrivateBytesAtPeak": 418607104
+      },
+      "current": {
+        "executable": "9aa412915fee5a28325012e2281278d25a20376edd7b9edcc5fedabbef441c8f",
+        "memoryBytes": 34180526080,
+        "mainThreadLongTaskCount": 0,
+        "productExportMs": {
+          "n": 20,
+          "p50": 2473,
+          "p95": 2522.5
+        },
+        "addedPrivateBytesAtPeak": 418107392
+      },
+      "rawReport": "work\\spec3-pipeline\\noon-spec4-24-png-yfqF6s\\result.json",
+      "accepted": true,
+      "samples": [
+        {
+          "previewMs": 72.39999985694885,
+          "exportMs": 2483,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 71.09999990463257,
+          "exportMs": 2462.699999809265,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 76.29999995231628,
+          "exportMs": 2476.7000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 71.60000014305115,
+          "exportMs": 2485.5999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 74.29999995231628,
+          "exportMs": 2480.4000000953674,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 76.29999995231628,
+          "exportMs": 2522.5,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 76.20000004768372,
+          "exportMs": 2462.9000000953674,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 75.20000004768372,
+          "exportMs": 2460.0999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 70.30000019073486,
+          "exportMs": 2463,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 72.70000004768372,
+          "exportMs": 2498.5999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 73.70000004768372,
+          "exportMs": 2473.2000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 73.20000004768372,
+          "exportMs": 2522.0999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 72.20000004768372,
+          "exportMs": 2472.0999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 77.10000014305115,
+          "exportMs": 2457,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 70.69999980926514,
+          "exportMs": 2546.4000000953674,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 75.20000004768372,
+          "exportMs": 2461.5999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 76.70000004768372,
+          "exportMs": 2478.5999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 71.20000004768372,
+          "exportMs": 2455.100000143051,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 73.40000009536743,
+          "exportMs": 2473,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        },
+        {
+          "previewMs": 72,
+          "exportMs": 2472.4000000953674,
+          "longTaskCount": 0,
+          "outputSha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+        }
+      ]
+    },
+    {
+      "name": "12MP PNG",
+      "environment": {
+        "machine": {
+          "windows": "10.0.26200",
+          "architecture": "x64",
+          "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+          "logicalCpus": 20,
+          "memoryBytes": 34180526080,
+          "node": "v22.23.2"
+        },
+        "browser": {
+          "protocolVersion": "1.3",
+          "product": "Edg/158.0.4370.45",
+          "revision": "@b68f961247905cbca598f78f879145c09aacc1cf",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+          "jsVersion": "15.8.13.4"
+        }
+      },
+      "settings": {
+        "mp": 12,
+        "size": "original",
+        "format": "frame-png",
+        "jpegQuality": 95,
+        "look": "kodak-gold-200-e7022-v1",
+        "strength": 100,
+        "frame": "exif-bar",
+        "film": "Spec3 Original Film",
+        "warmup": 3,
+        "runs": 20,
+        "idleMs": 1500,
+        "requestedMemoryIntervalMs": 100,
+        "workerEvidence": false,
+        "captureMetadata": false,
+        "playbook": "single-import-repeated-preview-and-save"
+      },
+      "sha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+      "previous": {
+        "executable": "153867dcff7dc3bcb35e67bd60cb172084957a9aaa54afc1567356fb51d33515",
+        "memoryBytes": 34180526080,
+        "mainThreadLongTaskCount": 0,
+        "productExportMs": {
+          "n": 20,
+          "p50": 2387.2999999523163,
+          "p95": 2422.899999856949
+        },
+        "addedPrivateBytesAtPeak": 907505664
+      },
+      "current": {
+        "executable": "9aa412915fee5a28325012e2281278d25a20376edd7b9edcc5fedabbef441c8f",
+        "memoryBytes": 34180526080,
+        "mainThreadLongTaskCount": 0,
+        "productExportMs": {
+          "n": 20,
+          "p50": 2184.600000143051,
+          "p95": 2205.899999856949
+        },
+        "addedPrivateBytesAtPeak": 922800128
+      },
+      "rawReport": "work\\spec3-pipeline\\noon-spec4-12-png-9nLRRY\\result.json",
+      "accepted": true,
+      "samples": [
+        {
+          "previewMs": 170.40000009536743,
+          "exportMs": 2172.5999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 174.29999995231628,
+          "exportMs": 2181.7000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 168.70000004768372,
+          "exportMs": 2179.5999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 171.60000014305115,
+          "exportMs": 2213.2999999523163,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 176,
+          "exportMs": 2195.7000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 173.10000014305115,
+          "exportMs": 2175.600000143051,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 172.39999985694885,
+          "exportMs": 2184.600000143051,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 169.79999995231628,
+          "exportMs": 2179.5999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 176,
+          "exportMs": 2187.0999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 170.5,
+          "exportMs": 2189.199999809265,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 169.5,
+          "exportMs": 2196.5,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 174.40000009536743,
+          "exportMs": 2205.899999856949,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 177,
+          "exportMs": 2192.100000143051,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 169.5,
+          "exportMs": 2198.5,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 175.20000004768372,
+          "exportMs": 2182.5999999046326,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 174.09999990463257,
+          "exportMs": 2185,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 170.5,
+          "exportMs": 2194.7999999523163,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 170.10000014305115,
+          "exportMs": 2181.9000000953674,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 168.79999995231628,
+          "exportMs": 2175.2999999523163,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        },
+        {
+          "previewMs": 170.90000009536743,
+          "exportMs": 2179.7000000476837,
+          "longTaskCount": 0,
+          "outputSha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+        }
+      ]
+    }
+  ]
+}

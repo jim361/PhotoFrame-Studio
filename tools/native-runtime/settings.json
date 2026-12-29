@@ -1,0 +1,14 @@
+{
+  "format": "photoframe-lightcraft",
+  "version": 1,
+  "revision": "ae7ac42a109e3a18481c916d55516ed60535e49f",
+  "process": 2,
+  "controls": {
+    "light.exposure": 0.65,
+    "light.highlights": -35,
+    "light.shadows": 20,
+    "color.vibrance": 14,
+    "effects.clarity": 18,
+    "detail.nrLuminance": 25
+  }
+}

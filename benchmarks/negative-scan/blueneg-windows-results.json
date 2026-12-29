@@ -1,0 +1,41 @@
+{
+  "sample": "19960812D-14-las-vegas",
+  "film": "Fuji NPH400",
+  "attribution": "Copyrighted by Tien-Tsin Wong",
+  "numpy": "2.2.6",
+  "tifffile": "2025.5.10",
+  "opencv": "4.12.0",
+  "input_wh": [
+    2020,
+    1363
+  ],
+  "base_proxy_rgb16": [
+    12119,
+    10153,
+    8829
+  ],
+  "dense_proxy_rgb16": [
+    1701,
+    792,
+    3819
+  ],
+  "rust_file_to_file_ms": 468.094,
+  "max_reference_error_srgb16_codes": 0,
+  "clipped_black_channel_fraction": 0.03170483959621201,
+  "clipped_white_channel_fraction": 0.009908254215003305,
+  "print_alignment_inliers": 179,
+  "print_alignment_median_residual_px": 0.7462270855903625,
+  "print_compared_pixels": 2081074,
+  "print_srgb_rgb_mae_8bit_scale": 99.1605224609375,
+  "print_srgb_rgb_psnr_db": 7.599958419799805,
+  "print_delta_e76_median": 45.290863037109375,
+  "print_delta_e76_p95": 59.64803695678711,
+  "source_sha256_unchanged": true,
+  "dng_sha256": "0f148e1be107bbee546eefd1b6710405a9066e298be5cab70bc7529cf3c5b7e5",
+  "print_tiff_sha256": "632217010e5087f95fe4b0884ac6af5a9d60f7a0dd4ac706424cb5230bfb3deb",
+  "linear_tiff_sha256": "6c20339dc22934ec273ac28a6bcdc776503ebbac6c838d38b3ef9b053c6995ed",
+  "positive_png_sha256": "75bac988fdfbe1fc6e1a4b2ecfb219e348e03cec229f94a3c4ac2063e7c2c997",
+  "positive_png_bytes": 14146417,
+  "platform": "Windows x64, build 26300.9974, Intel Core i5-13600KF, Rust 1.95.0, Python 3.12.10",
+  "big_endian_deflate_matches_positive_sha256": true
+}

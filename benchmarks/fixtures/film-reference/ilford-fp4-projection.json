@@ -1,0 +1,284 @@
+{
+  "datasheet": "https://www.ilfordphoto.com/amfile/file/download/file/1919/product/690/product_datasheet_fp4plus.pdf",
+  "sourceSha256": "466e5b20460b8eb9bc0b989f3244a4526b739ab91bad1368ad0114917b52171f",
+  "imageSha256": "9fcef589977f27e3f20f2c14ed9b4499a3f4020146a87123ea7a0507edeb4702",
+  "curveSamples": [
+    {
+      "nm": 590,
+      "pixel": [
+        273,
+        60.0
+      ],
+      "sensitivity": 0.9454545454545454,
+      "relativeSensitivity": 0.7759898869594091
+    },
+    {
+      "nm": 595,
+      "pixel": [
+        278,
+        58.0
+      ],
+      "sensitivity": 0.9636363636363636,
+      "relativeSensitivity": 0.767750074434804
+    },
+    {
+      "nm": 600,
+      "pixel": [
+        284,
+        57.0
+      ],
+      "sensitivity": 0.9727272727272727,
+      "relativeSensitivity": 0.7529321086230647
+    },
+    {
+      "nm": 605,
+      "pixel": [
+        289,
+        57.0
+      ],
+      "sensitivity": 0.9727272727272727,
+      "relativeSensitivity": 0.7320997249958924
+    },
+    {
+      "nm": 610,
+      "pixel": [
+        294,
+        58.0
+      ],
+      "sensitivity": 0.9636363636363636,
+      "relativeSensitivity": 0.705753651478525
+    },
+    {
+      "nm": 615,
+      "pixel": [
+        300,
+        59.0
+      ],
+      "sensitivity": 0.9545454545454546,
+      "relativeSensitivity": 0.6808227838633575
+    },
+    {
+      "nm": 620,
+      "pixel": [
+        305,
+        61.0
+      ],
+      "sensitivity": 0.9363636363636363,
+      "relativeSensitivity": 0.6508889458590041
+    },
+    {
+      "nm": 625,
+      "pixel": [
+        311,
+        61.0
+      ],
+      "sensitivity": 0.9363636363636363,
+      "relativeSensitivity": 0.6348193303902404
+    },
+    {
+      "nm": 520,
+      "pixel": [
+        197,
+        87.5
+      ],
+      "sensitivity": 0.6954545454545454,
+      "relativeSensitivity": 0.9605825235307562
+    },
+    {
+      "nm": 525,
+      "pixel": [
+        202,
+        85.0
+      ],
+      "sensitivity": 0.7181818181818181,
+      "relativeSensitivity": 0.9486860641384549
+    },
+    {
+      "nm": 530,
+      "pixel": [
+        207,
+        83.0
+      ],
+      "sensitivity": 0.7363636363636363,
+      "relativeSensitivity": 0.9314576520128897
+    },
+    {
+      "nm": 535,
+      "pixel": [
+        213,
+        82.0
+      ],
+      "sensitivity": 0.7454545454545455,
+      "relativeSensitivity": 0.9041022367959238
+    },
+    {
+      "nm": 540,
+      "pixel": [
+        218,
+        82.0
+      ],
+      "sensitivity": 0.7454545454545455,
+      "relativeSensitivity": 0.8678990206406757
+    },
+    {
+      "nm": 545,
+      "pixel": [
+        224,
+        82.5
+      ],
+      "sensitivity": 0.740909090909091,
+      "relativeSensitivity": 0.8290380230818386
+    },
+    {
+      "nm": 550,
+      "pixel": [
+        229,
+        82.0
+      ],
+      "sensitivity": 0.7454545454545455,
+      "relativeSensitivity": 0.8025764830465502
+    },
+    {
+      "nm": 555,
+      "pixel": [
+        235,
+        79.0
+      ],
+      "sensitivity": 0.7727272727272727,
+      "relativeSensitivity": 0.8013578126832241
+    },
+    {
+      "nm": 560,
+      "pixel": [
+        240,
+        77.0
+      ],
+      "sensitivity": 0.7909090909090909,
+      "relativeSensitivity": 0.7909090909090909
+    },
+    {
+      "nm": 565,
+      "pixel": [
+        246,
+        74.0
+      ],
+      "sensitivity": 0.8181818181818181,
+      "relativeSensitivity": 0.7897697209244919
+    },
+    {
+      "nm": 570,
+      "pixel": [
+        251,
+        71.0
+      ],
+      "sensitivity": 0.8454545454545455,
+      "relativeSensitivity": 0.7885497059491454
+    },
+    {
+      "nm": 440,
+      "pixel": [
+        110,
+        100.5
+      ],
+      "sensitivity": 0.5772727272727273,
+      "relativeSensitivity": 2.020747616862414
+    },
+    {
+      "nm": 445,
+      "pixel": [
+        115,
+        97.0
+      ],
+      "sensitivity": 0.6090909090909091,
+      "relativeSensitivity": 1.9831785394237538
+    },
+    {
+      "nm": 450,
+      "pixel": [
+        120,
+        94.0
+      ],
+      "sensitivity": 0.6363636363636364,
+      "relativeSensitivity": 1.9315397487193284
+    },
+    {
+      "nm": 455,
+      "pixel": [
+        126,
+        92.0
+      ],
+      "sensitivity": 0.6545454545454545,
+      "relativeSensitivity": 1.8560585769806013
+    },
+    {
+      "nm": 460,
+      "pixel": [
+        131,
+        91.0
+      ],
+      "sensitivity": 0.6636363636363636,
+      "relativeSensitivity": 1.761721316541399
+    },
+    {
+      "nm": 465,
+      "pixel": [
+        137,
+        90.0
+      ],
+      "sensitivity": 0.6727272727272727,
+      "relativeSensitivity": 1.6752165291185803
+    },
+    {
+      "nm": 470,
+      "pixel": [
+        142,
+        89.5
+      ],
+      "sensitivity": 0.6772727272727272,
+      "relativeSensitivity": 1.5851108194252204
+    },
+    {
+      "nm": 475,
+      "pixel": [
+        148,
+        89.5
+      ],
+      "sensitivity": 0.6772727272727272,
+      "relativeSensitivity": 1.4925671476571667
+    },
+    {
+      "nm": 480,
+      "pixel": [
+        153,
+        89.5
+      ],
+      "sensitivity": 0.6772727272727272,
+      "relativeSensitivity": 1.4079602273219116
+    }
+  ],
+  "tungstenCorrectedBandProxy": [
+    0.21500142238346573,
+    0.25822620211365677,
+    0.5267723755028775
+  ],
+  "note": "Broad-band RGB approximation, not a spectral transform.",
+  "bandsRgbNm": [
+    [
+      590,
+      625
+    ],
+    [
+      520,
+      570
+    ],
+    [
+      440,
+      480
+    ]
+  ],
+  "linearMix": [
+    0.21346451205804767,
+    0.5506894327609164,
+    0.23584605518103588
+  ]
+}

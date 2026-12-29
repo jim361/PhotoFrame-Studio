@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "reference": "https://www.brucevarner.com/SX-70CameraComparisons3.html",
+  "inputFormat": "JPEG",
+  "referenceNotes": "Independent shots and Epson ET-3750 default scans. ICC converted when tagged, untagged treated as display sRGB. Development temperature is unspecified. Selected corresponding stable areas before opening look outputs.",
+  "scenes": [
+    {
+      "scene": "glass still life",
+      "sources": {
+        "digital": {
+          "sha256": "35bf655e7aea11c40cfbb91e096e3def3161253877cb3322cbb4b4e6658e86af",
+          "size": [
+            1440,
+            2160
+          ],
+          "encoding": "Adobe RGB (1998) ICC → sRGB",
+          "sourceUrl": "https://www.brucevarner.com/picts/Camera6-Test1.jpg",
+          "file": "digital-srgb.png",
+          "srgbSha256": "69c3757a082465708d43689547c081610a27aa618ee79888b8c79b5aedec4ab3"
+        },
+        "instax": {
+          "sha256": "a07ce42eb59782e3c1cc58fe5510c8e81119c9a9d71c32394b0c6ab507ce17e2",
+          "size": [
+            1711,
+            2160
+          ],
+          "encoding": "IEC 61966-2.1 Default RGB colour space - sRGB ICC → sRGB",
+          "sourceUrl": "https://www.brucevarner.com/picts/Camera5-Test1.jpg",
+          "file": "instax-srgb.png",
+          "srgbSha256": "4a821aadf3c65703a8a071f28375b5ded983229d323f153e675e0b21c78ac2a2"
+        },
+        "sx70": {
+          "sha256": "58f1fa996468584fb5a54d3dcf1ce420fbd2f0a116ff846c55746b5986c4a79a",
+          "size": [
+            1800,
+            2160
+          ],
+          "encoding": "IEC 61966-2.1 Default RGB colour space - sRGB ICC → sRGB",
+          "sourceUrl": "https://www.brucevarner.com/picts/Camera2-Test1.jpg",
+          "file": "sx70-srgb.png",
+          "srgbSha256": "9c6f9d33b5fe86396c551590d9380b12a892261fd78762933f2d42cf511f2b98"
+        }
+      },
+      "patches": {
+        "backdrop": {
+          "digital": [
+            217,
+            705,
+            20,
+            20
+          ],
+          "instax": [
+            414,
+            661,
+            20,
+            20
+          ],
+          "sx70": [
+            376,
+            669,
+            20,
+            20
+          ]
+        },
+        "floor": {
+          "digital": [
+            1043,
+            1719,
+            20,
+            20
+          ],
+          "instax": [
+            1072,
+            1625,
+            20,
+            20
+          ],
+          "sx70": [
+            1302,
+            1457,
+            20,
+            20
+          ]
+        },
+        "blue-bottle": {
+          "digital": [
+            531,
+            1128,
+            20,
+            20
+          ],
+          "instax": [
+            692,
+            931,
+            20,
+            20
+          ],
+          "sx70": [
+            733,
+            939,
+            20,
+            20
+          ]
+        },
+        "yellow-bottle": {
+          "digital": [
+            904,
+            1143,
+            20,
+            20
+          ],
+          "instax": [
+            1058,
+            982,
+            20,
+            20
+          ],
+          "sx70": [
+            1025,
+            1019,
+            20,
+            20
+          ]
+        },
+        "red-pitcher": {
+          "digital": [
+            670,
+            1376,
+            20,
+            20
+          ],
+          "instax": [
+            904,
+            1187,
+            20,
+            20
+          ],
+          "sx70": [
+            879,
+            1216,
+            20,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "scene": "graffiti wall",
+      "sources": {
+        "digital": {
+          "sha256": "6afb23c34681cc0628f5d890e1e8f47d07f1146b183da0ba0835f9476e99dc7c",
+          "size": [
+            1784,
+            2160
+          ],
+          "encoding": "Adobe RGB (1998) ICC → sRGB",
+          "sourceUrl": "https://www.brucevarner.com/picts/Camera6-Test2.jpg",
+          "file": "digital-srgb.png",
+          "srgbSha256": "0cd95b3eda24747fefa01df7191e2fdabc814d6db79186b1bb5f1a7a4476d900"
+        },
+        "instax": {
+          "sha256": "568516c1dee89c26b61f42a018f9a464dbf97ac0878c9ee813acef2e5f33110b",
+          "size": [
+            1710,
+            2160
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest",
+          "sourceUrl": "https://www.brucevarner.com/picts/Camera5-Test2.jpg",
+          "file": "instax-srgb.png",
+          "srgbSha256": "25ce2d6edf71d7fc391e4476012576b4e8c0f9c5ddf1ea876a5de3a85766d976"
+        },
+        "sx70": {
+          "sha256": "0d86873bcf9c7e1cfdfc28190fe8ca261eb4b6ec668f5f53adc170064c593ee2",
+          "size": [
+            1815,
+            2160
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest",
+          "sourceUrl": "https://www.brucevarner.com/picts/Camera2-Test2.jpg",
+          "file": "sx70-srgb.png",
+          "srgbSha256": "3148da85bb71a5957c0d726736fe949f41e60cc798c0b04739858f21492090f6"
+        }
+      },
+      "patches": {
+        "yellow-face-background": {
+          "digital": [
+            195,
+            851,
+            20,
+            20
+          ],
+          "instax": [
+            180,
+            800,
+            20,
+            20
+          ],
+          "sx70": [
+            529,
+            888,
+            20,
+            20
+          ]
+        },
+        "white-mask": {
+          "digital": [
+            794,
+            435,
+            20,
+            20
+          ],
+          "instax": [
+            713,
+            311,
+            20,
+            20
+          ],
+          "sx70": [
+            1047,
+            450,
+            20,
+            20
+          ]
+        },
+        "painted-white-arrow": {
+          "digital": [
+            1299,
+            880,
+            20,
+            20
+          ],
+          "instax": [
+            1210,
+            734,
+            20,
+            20
+          ],
+          "sx70": [
+            1411,
+            800,
+            20,
+            20
+          ]
+        },
+        "painted-white-bubble": {
+          "digital": [
+            984,
+            1800,
+            20,
+            20
+          ],
+          "instax": [
+            706,
+            1683,
+            20,
+            20
+          ],
+          "sx70": [
+            996,
+            1617,
+            20,
+            20
+          ]
+        }
+      }
+    },
+    {
+      "scene": "grain elevator",
+      "sources": {
+        "digital": {
+          "sha256": "a3ede62b857fb4772f5ca4dd9550b6bbb31b8a39876e8256a3c3ce16ebc12e93",
+          "size": [
+            1320,
+            1980
+          ],
+          "encoding": "Adobe RGB (1998) ICC → sRGB",
+          "sourceUrl": "https://www.brucevarner.com/picts/Camera6-Test3.jpg",
+          "file": "digital-srgb.png",
+          "srgbSha256": "7c4ffb0427973aa8cd9d502ca60f5de02fa39af1757baef90e1d38df18b8d472"
+        },
+        "instax": {
+          "sha256": "b773d62826af44482a9a3daebed8fbd1d29abbce85c46113aabe6ad9268e5779",
+          "size": [
+            1732,
+            2160
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest",
+          "sourceUrl": "https://www.brucevarner.com/picts/Camera5-Test3.jpg",
+          "file": "instax-srgb.png",
+          "srgbSha256": "c38e33d2ce86355a4e2b154cca3ae9d5d56bc48977a809e0abb0fe280728e71c"
+        },
+        "sx70": {
+          "sha256": "2047bc796989cafed4219c4afbb76c6030234bdc4a19d6ae0e5d71cdd1e67398",
+          "size": [
+            1784,
+            2160
+          ],
+          "encoding": "untagged, treated as display sRGB per manifest",
+          "sourceUrl": "https://www.brucevarner.com/picts/Camera2-Test3.jpg",
+          "file": "sx70-srgb.png",
+          "srgbSha256": "9c073b84e6e71252a91ecc3f0baf2d371da6470edc86f9ad43d1d1ced8a07ded"
+        }
+      },
+      "patches": {
+        "open-sky": {
+          "digital": [
+            158,
+            559,
+            20,
+            20
+          ],
+          "instax": [
+            238,
+            421,
+            20,
+            20
+          ],
+          "sx70": [
+            282,
+            450,
+            20,
+            20
+          ]
+        },
+        "concrete-silo": {
+          "digital": [
+            499,
+            672,
+            20,
+            20
+          ],
+          "instax": [
+            706,
+            712,
+            20,
+            20
+          ],
+          "sx70": [
+            838,
+            705,
+            20,
+            20
+          ]
+        },
+        "blue-auger-top": {
+          "digital": [
+            881,
+            679,
+            20,
+            20
+          ],
+          "instax": [
+            1079,
+            705,
+            20,
+            20
+          ],
+          "sx70": [
+            1109,
+            698,
+            20,
+            20
+          ]
+        },
+        "roll-up-door": {
+          "digital": [
+            1035,
+            1502,
+            20,
+            20
+          ],
+          "instax": [
+            1240,
+            1457,
+            20,
+            20
+          ],
+          "sx70": [
+            1262,
+            1435,
+            20,
+            20
+          ]
+        },
+        "ground": {
+          "digital": [
+            774,
+            1696,
+            20,
+            20
+          ],
+          "instax": [
+            955,
+            1727,
+            20,
+            20
+          ],
+          "sx70": [
+            1043,
+            1632,
+            20,
+            20
+          ]
+        }
+      }
+    }
+  ]
+}

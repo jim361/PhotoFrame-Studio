@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "Local main editor only: output, local logos, installed font family names and a pinned native image helper.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten", "core:window:allow-destroy", "allow-desktop-begin-save", "allow-desktop-write-chunk", "allow-desktop-commit-save", "allow-desktop-abort-save", "allow-desktop-confirm-discard", "allow-desktop-font-families", "allow-desktop-read-logos", "allow-desktop-open-logo-folder", "allow-desktop-validate-cube", "allow-desktop-begin-batch", "allow-desktop-begin-batch-item", "allow-desktop-batch-commit-save", "allow-desktop-end-batch", "allow-desktop-open-output-folder", "allow-desktop-native-info", "allow-desktop-native-render", "allow-desktop-native-read-reply", "allow-desktop-native-cancel", "allow-desktop-native-drain", "allow-desktop-native-resume"]
+}

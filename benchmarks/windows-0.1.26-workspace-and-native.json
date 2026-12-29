@@ -1,0 +1,1221 @@
+{
+  "version": "0.1.26",
+  "scope": "Windows x64 Tauri benchmark-folder build",
+  "workspaceRoundTrip": {
+    "exe": {
+      "bytes": 32948736,
+      "sha256": "4142326683a6e54c3ff7168319901c68c75a7deac722bbddde5661944237ce64"
+    },
+    "project": {
+      "bytes": 1344557,
+      "sha256": "c33b7c5fe3a94d0135796f0cb7c2f21e3233bb6aee2f8d85e2b31c09975faa49"
+    },
+    "original": {
+      "bytes": 11579,
+      "sha256": "8c92926bd1fcecbf77f35357a10836210915f89e3d74f43825f8f7a8b701d9c5"
+    },
+    "reopened": {
+      "bytes": 11579,
+      "sha256": "8c92926bd1fcecbf77f35357a10836210915f89e3d74f43825f8f7a8b701d9c5"
+    },
+    "visibleDimensions": [
+      698,
+      550
+    ],
+    "nativePhotoRenders": {
+      "create": 7,
+      "restore": 4
+    },
+    "photos": 2,
+    "externalLuts": 1
+  },
+  "legacyCompatibility": {
+    "exe": {
+      "bytes": 32948736,
+      "sha256": "4142326683a6e54c3ff7168319901c68c75a7deac722bbddde5661944237ce64"
+    },
+    "browser": "Edg/158.0.4370.61",
+    "outputs": [
+      {
+        "slot": "after",
+        "index": 0,
+        "bytes": 26931205,
+        "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288"
+      },
+      {
+        "slot": "pngSingle",
+        "index": 0,
+        "bytes": 27264086,
+        "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+      },
+      {
+        "slot": "batchPng",
+        "index": 0,
+        "bytes": 26931205,
+        "sha256": "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288"
+      },
+      {
+        "slot": "batchPng",
+        "index": 1,
+        "bytes": 27264086,
+        "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+      },
+      {
+        "slot": "batchJpeg",
+        "index": 0,
+        "bytes": 4785358,
+        "sha256": "120f6e9d0c8e28fe137b5ea109a7c801e5b2cca3458dea1a936318cf83ad9017"
+      },
+      {
+        "slot": "batchJpeg",
+        "index": 1,
+        "bytes": 4776843,
+        "sha256": "9146af2a021dd9f23afa9b69c0d861a684f4a01bfe6a138246d9e8f041768697"
+      },
+      {
+        "slot": "relinkedV11",
+        "index": 0,
+        "bytes": 27264086,
+        "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+      },
+      {
+        "slot": "legacyResult",
+        "index": 0,
+        "bytes": 2921991,
+        "sha256": "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+      }
+    ],
+    "existingV11": {
+      "version": 11,
+      "browser": "Edg/158.0.4370.61",
+      "exe": {
+        "bytes": 32948736,
+        "sha256": "4142326683a6e54c3ff7168319901c68c75a7deac722bbddde5661944237ce64"
+      },
+      "workspace": {
+        "bytes": 37043220,
+        "sha256": "aa9f682d56071c9d5091f3e303097f162bddba54d507b0c75654b1eab2a399f0"
+      },
+      "wrongCubeRejected": true,
+      "lut": {
+        "name": "look-33.cube",
+        "sha256": "b3677ef681b2ec5841f2d2ae872088337e785af8f76a3b29631e4669ec1caf75",
+        "strength": 100
+      },
+      "output": {
+        "bytes": 27264086,
+        "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+      },
+      "baseline": {
+        "bytes": 27264086,
+        "sha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77"
+      }
+    }
+  },
+  "nativeWasmParity": {
+    "node": "v22.23.2",
+    "newArtifact": {
+      "rendererFingerprint": "381fb773d01aef2fda0721f93728d8cb394e0ce4b6cfd1378febed6d48b385f1",
+      "exeSha256": "3febfc4af3469110ea6f9a636a666ed73d77797a41dc455d5c7b55a49ada3a47"
+    },
+    "wasmSha256": "961c9f21bc9e349ac843b250e05941d4bd8b80c43f6f071c854bda3ab8be5f82",
+    "preservedProjectSha256": "aa9f682d56071c9d5091f3e303097f162bddba54d507b0c75654b1eab2a399f0",
+    "preservedOutputSha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77",
+    "old24MPPNG": {
+      "error": "limits"
+    },
+    "comparisons": [
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 1280,
+          "maxHeight": 1280
+        },
+        "size": [
+          1280,
+          853
+        ],
+        "compactWasm": true,
+        "cube": "external",
+        "strength": 0,
+        "bytes": 4367360,
+        "native": "cb8062c24bbbe6e338fa5d22fedc58aa8950a998cc0e5c0172459961bf41ed79",
+        "wasm": "cb8062c24bbbe6e338fa5d22fedc58aa8950a998cc0e5c0172459961bf41ed79",
+        "equal": true,
+        "sample": {
+          "native": "1efeb5d42b47d150874bc65777115d2e0a73884e343bd0e4a211364abf971006",
+          "wasm": "1efeb5d42b47d150874bc65777115d2e0a73884e343bd0e4a211364abf971006",
+          "equal": true
+        }
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 4096,
+          "maxHeight": 4096
+        },
+        "size": [
+          4096,
+          2731
+        ],
+        "compactWasm": true,
+        "cube": "catalog",
+        "strength": 37,
+        "bytes": 44744704,
+        "native": "0a6b83a6ea31a8ac81722187e200f0bc60fe01438c508edf9f5d0f2d7ad19f1e",
+        "wasm": "0a6b83a6ea31a8ac81722187e200f0bc60fe01438c508edf9f5d0f2d7ad19f1e",
+        "equal": true,
+        "sample": {
+          "native": "4f495b5cbd47bf7d0553704509e3338ec54bdf942f8acc8a1ad099f45fd5c4fa",
+          "wasm": "4f495b5cbd47bf7d0553704509e3338ec54bdf942f8acc8a1ad099f45fd5c4fa",
+          "equal": true
+        }
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "encode",
+          "format": "jpeg",
+          "maxEdge": 6000,
+          "quality": 95
+        },
+        "size": [
+          6000,
+          4000
+        ],
+        "cube": "external",
+        "strength": 100,
+        "bytes": 11895727,
+        "native": "9d5dcc59b56811b6ff11b7750ce7d5ff1818e9e00c2ea6c84b1dbdc507414a01",
+        "wasm": "9d5dcc59b56811b6ff11b7750ce7d5ff1818e9e00c2ea6c84b1dbdc507414a01",
+        "equal": true
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "encode",
+          "format": "png16",
+          "maxEdge": 3000
+        },
+        "size": [
+          3000,
+          2000
+        ],
+        "cube": "catalog",
+        "strength": 100,
+        "bytes": 36005139,
+        "native": "f35c9d208fb9fb34b721713a9e9c81dd6b6f65d694dfb7f9ea4483284ad8e08d",
+        "wasm": "f35c9d208fb9fb34b721713a9e9c81dd6b6f65d694dfb7f9ea4483284ad8e08d",
+        "equal": true
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 1280,
+          "maxHeight": 1280
+        },
+        "size": [
+          1280,
+          853
+        ],
+        "compactWasm": false,
+        "cube": "external",
+        "strength": 0,
+        "bytes": 4367360,
+        "native": "d68c90679dd6731667f74f5000ede3c1223114ad505654a54f1aac95ee6e9736",
+        "wasm": "d68c90679dd6731667f74f5000ede3c1223114ad505654a54f1aac95ee6e9736",
+        "equal": true,
+        "sample": {
+          "native": "4d37dd87d041f2495e177b4b0fd3d7d07d12b34cebfb6ed9335c0a9a80fc07f0",
+          "wasm": "4d37dd87d041f2495e177b4b0fd3d7d07d12b34cebfb6ed9335c0a9a80fc07f0",
+          "equal": true
+        }
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 4096,
+          "maxHeight": 4096
+        },
+        "size": [
+          4096,
+          2731
+        ],
+        "compactWasm": false,
+        "cube": "catalog",
+        "strength": 37,
+        "bytes": 44744704,
+        "native": "1ed86e783b61e79ea4d58d26f7cf8897cfa2448209fac1927d025338bdb4add4",
+        "wasm": "1ed86e783b61e79ea4d58d26f7cf8897cfa2448209fac1927d025338bdb4add4",
+        "equal": true,
+        "sample": {
+          "native": "539e9b13b72d97e8590e27bf8df7553f9d4b7b2bf8fc48868895c959e0ce6df8",
+          "wasm": "539e9b13b72d97e8590e27bf8df7553f9d4b7b2bf8fc48868895c959e0ce6df8",
+          "equal": true
+        }
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "encode",
+          "format": "jpeg",
+          "maxEdge": 6000,
+          "quality": 95
+        },
+        "size": [
+          6000,
+          4000
+        ],
+        "cube": "external",
+        "strength": 100,
+        "bytes": 13151213,
+        "native": "666174aa88ff90d079af997ee0bbb1324b725587b5f332e747b1a34a72fc9b74",
+        "wasm": "666174aa88ff90d079af997ee0bbb1324b725587b5f332e747b1a34a72fc9b74",
+        "equal": true
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "encode",
+          "format": "png16",
+          "maxEdge": 3000
+        },
+        "size": [
+          3000,
+          2000
+        ],
+        "cube": "catalog",
+        "strength": 100,
+        "bytes": 36005139,
+        "native": "f778c23e7e74931dc04d2d4a78c81d6862548aed8259f29b1ce496b3eb580d9a",
+        "wasm": "f778c23e7e74931dc04d2d4a78c81d6862548aed8259f29b1ce496b3eb580d9a",
+        "equal": true
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "detail",
+          "maxWidth": 6000,
+          "maxHeight": 6000
+        },
+        "size": [
+          6000,
+          4000
+        ],
+        "compactWasm": false,
+        "cube": "external",
+        "strength": 100,
+        "bytes": 96000000,
+        "native": "b4eedf08ef8992cf5c892ea3640aaaaf634d0ffdf6941ce57dacf746b4e36bd3",
+        "wasm": "b4eedf08ef8992cf5c892ea3640aaaaf634d0ffdf6941ce57dacf746b4e36bd3",
+        "equal": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 1280,
+          "maxHeight": 1280
+        },
+        "size": [
+          16,
+          16
+        ],
+        "compactWasm": false,
+        "bytes": 1024,
+        "native": "c73a4f08bddab28f0854e28d260ff123be015570789fa69a95b31abae1f58a30",
+        "wasm": "c73a4f08bddab28f0854e28d260ff123be015570789fa69a95b31abae1f58a30",
+        "equal": true,
+        "previousNative": "c73a4f08bddab28f0854e28d260ff123be015570789fa69a95b31abae1f58a30",
+        "previousNativeEqual": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 1280,
+          "maxHeight": 1280
+        },
+        "size": [
+          16,
+          16
+        ],
+        "compactWasm": false,
+        "strength": 100,
+        "bytes": 1024,
+        "native": "055950ae9e41705227bf6d27b0683d279a1544364a4c42d8a9ee1eb1c54a96fc",
+        "wasm": "055950ae9e41705227bf6d27b0683d279a1544364a4c42d8a9ee1eb1c54a96fc",
+        "equal": true,
+        "previousNative": "055950ae9e41705227bf6d27b0683d279a1544364a4c42d8a9ee1eb1c54a96fc",
+        "previousNativeEqual": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "encode",
+          "format": "jpeg",
+          "maxEdge": 1280,
+          "quality": 95
+        },
+        "size": [
+          16,
+          16
+        ],
+        "strength": 100,
+        "bytes": 903,
+        "native": "8dfd4f105e98d2a3ad8c94d81c6b1d212137fdd9bcd55aa29ab7c2b5d28466c9",
+        "wasm": "8dfd4f105e98d2a3ad8c94d81c6b1d212137fdd9bcd55aa29ab7c2b5d28466c9",
+        "equal": true,
+        "previousNative": "8dfd4f105e98d2a3ad8c94d81c6b1d212137fdd9bcd55aa29ab7c2b5d28466c9",
+        "previousNativeEqual": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "encode",
+          "format": "png16",
+          "maxEdge": 1280
+        },
+        "size": [
+          16,
+          16
+        ],
+        "strength": 100,
+        "bytes": 501,
+        "native": "e3118e913f5eecf247820198c4a9583f150d3fac7cb3e2ff8062db5362fab2bd",
+        "wasm": "e3118e913f5eecf247820198c4a9583f150d3fac7cb3e2ff8062db5362fab2bd",
+        "equal": true,
+        "previousNative": "e3118e913f5eecf247820198c4a9583f150d3fac7cb3e2ff8062db5362fab2bd",
+        "previousNativeEqual": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "encode",
+          "format": "rgb16",
+          "maxEdge": 1280
+        },
+        "size": [
+          16,
+          16
+        ],
+        "cube": "external",
+        "strength": 37,
+        "bytes": 1536,
+        "native": "424f116e35d7135a9287a66196d8e52ada25eacdfb45de2a56c8249d1d68966f",
+        "wasm": "424f116e35d7135a9287a66196d8e52ada25eacdfb45de2a56c8249d1d68966f",
+        "equal": true
+      }
+    ],
+    "rejections": [
+      {
+        "name": "bad hash",
+        "error": "cubeHash"
+      },
+      {
+        "name": "unsupported cube",
+        "error": "cube"
+      },
+      {
+        "name": "invalid UTF-8",
+        "error": "cube"
+      },
+      {
+        "name": "bad strength",
+        "error": "protocol"
+      },
+      {
+        "name": "bad length",
+        "error": "protocol"
+      },
+      {
+        "name": "brightness on encode",
+        "error": "protocol"
+      },
+      {
+        "name": "two looks",
+        "error": "protocol"
+      }
+    ]
+  },
+  "nativeEngineComparison": {
+    "node": "v22.23.2",
+    "newArtifact": {
+      "rendererFingerprint": "a5cfcca4dba300c3f245935efcc2e82778675c4ea815566293b90ef34bb19e05",
+      "exeSha256": "f5d6ca109157b4edab2c0e4fd5d83fbf2e5e87825279843ecdb829c703045d1d"
+    },
+    "fullNativeSha256": "3febfc4af3469110ea6f9a636a666ed73d77797a41dc455d5c7b55a49ada3a47",
+    "benchmarkSourceSha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89",
+    "wasmSha256": "961c9f21bc9e349ac843b250e05941d4bd8b80c43f6f071c854bda3ab8be5f82",
+    "preservedProjectSha256": "aa9f682d56071c9d5091f3e303097f162bddba54d507b0c75654b1eab2a399f0",
+    "preservedOutputSha256": "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77",
+    "old24MPPNG": {
+      "error": "limits"
+    },
+    "comparisons": [
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 1280,
+          "maxHeight": 1280
+        },
+        "size": [
+          1280,
+          853
+        ],
+        "compactWasm": true,
+        "cube": "external",
+        "strength": 0,
+        "bytes": 4367360,
+        "native": "cb8062c24bbbe6e338fa5d22fedc58aa8950a998cc0e5c0172459961bf41ed79",
+        "wasm": "cb8062c24bbbe6e338fa5d22fedc58aa8950a998cc0e5c0172459961bf41ed79",
+        "equal": true,
+        "sample": {
+          "native": "1efeb5d42b47d150874bc65777115d2e0a73884e343bd0e4a211364abf971006",
+          "wasm": "1efeb5d42b47d150874bc65777115d2e0a73884e343bd0e4a211364abf971006",
+          "equal": true
+        },
+        "fullNative": "cb8062c24bbbe6e338fa5d22fedc58aa8950a998cc0e5c0172459961bf41ed79",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 4096,
+          "maxHeight": 4096
+        },
+        "size": [
+          4096,
+          2731
+        ],
+        "compactWasm": true,
+        "cube": "catalog",
+        "strength": 37,
+        "bytes": 44744704,
+        "native": "0a6b83a6ea31a8ac81722187e200f0bc60fe01438c508edf9f5d0f2d7ad19f1e",
+        "wasm": "0a6b83a6ea31a8ac81722187e200f0bc60fe01438c508edf9f5d0f2d7ad19f1e",
+        "equal": true,
+        "sample": {
+          "native": "4f495b5cbd47bf7d0553704509e3338ec54bdf942f8acc8a1ad099f45fd5c4fa",
+          "wasm": "4f495b5cbd47bf7d0553704509e3338ec54bdf942f8acc8a1ad099f45fd5c4fa",
+          "equal": true
+        },
+        "fullNative": "0a6b83a6ea31a8ac81722187e200f0bc60fe01438c508edf9f5d0f2d7ad19f1e",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "encode",
+          "format": "jpeg",
+          "maxEdge": 6000,
+          "quality": 95
+        },
+        "size": [
+          6000,
+          4000
+        ],
+        "cube": "external",
+        "strength": 100,
+        "bytes": 11895727,
+        "native": "9d5dcc59b56811b6ff11b7750ce7d5ff1818e9e00c2ea6c84b1dbdc507414a01",
+        "wasm": "9d5dcc59b56811b6ff11b7750ce7d5ff1818e9e00c2ea6c84b1dbdc507414a01",
+        "equal": true,
+        "fullNative": "9d5dcc59b56811b6ff11b7750ce7d5ff1818e9e00c2ea6c84b1dbdc507414a01",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "encode",
+          "format": "png16",
+          "maxEdge": 3000
+        },
+        "size": [
+          3000,
+          2000
+        ],
+        "cube": "catalog",
+        "strength": 100,
+        "bytes": 36005139,
+        "native": "f35c9d208fb9fb34b721713a9e9c81dd6b6f65d694dfb7f9ea4483284ad8e08d",
+        "wasm": "f35c9d208fb9fb34b721713a9e9c81dd6b6f65d694dfb7f9ea4483284ad8e08d",
+        "equal": true,
+        "fullNative": "f35c9d208fb9fb34b721713a9e9c81dd6b6f65d694dfb7f9ea4483284ad8e08d",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 1280,
+          "maxHeight": 1280
+        },
+        "size": [
+          1280,
+          853
+        ],
+        "compactWasm": false,
+        "cube": "external",
+        "strength": 0,
+        "bytes": 4367360,
+        "native": "d68c90679dd6731667f74f5000ede3c1223114ad505654a54f1aac95ee6e9736",
+        "wasm": "d68c90679dd6731667f74f5000ede3c1223114ad505654a54f1aac95ee6e9736",
+        "equal": true,
+        "sample": {
+          "native": "4d37dd87d041f2495e177b4b0fd3d7d07d12b34cebfb6ed9335c0a9a80fc07f0",
+          "wasm": "4d37dd87d041f2495e177b4b0fd3d7d07d12b34cebfb6ed9335c0a9a80fc07f0",
+          "equal": true
+        },
+        "fullNative": "d68c90679dd6731667f74f5000ede3c1223114ad505654a54f1aac95ee6e9736",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 4096,
+          "maxHeight": 4096
+        },
+        "size": [
+          4096,
+          2731
+        ],
+        "compactWasm": false,
+        "cube": "catalog",
+        "strength": 37,
+        "bytes": 44744704,
+        "native": "1ed86e783b61e79ea4d58d26f7cf8897cfa2448209fac1927d025338bdb4add4",
+        "wasm": "1ed86e783b61e79ea4d58d26f7cf8897cfa2448209fac1927d025338bdb4add4",
+        "equal": true,
+        "sample": {
+          "native": "539e9b13b72d97e8590e27bf8df7553f9d4b7b2bf8fc48868895c959e0ce6df8",
+          "wasm": "539e9b13b72d97e8590e27bf8df7553f9d4b7b2bf8fc48868895c959e0ce6df8",
+          "equal": true
+        },
+        "fullNative": "1ed86e783b61e79ea4d58d26f7cf8897cfa2448209fac1927d025338bdb4add4",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "encode",
+          "format": "jpeg",
+          "maxEdge": 6000,
+          "quality": 95
+        },
+        "size": [
+          6000,
+          4000
+        ],
+        "cube": "external",
+        "strength": 100,
+        "bytes": 13151213,
+        "native": "666174aa88ff90d079af997ee0bbb1324b725587b5f332e747b1a34a72fc9b74",
+        "wasm": "666174aa88ff90d079af997ee0bbb1324b725587b5f332e747b1a34a72fc9b74",
+        "equal": true,
+        "fullNative": "666174aa88ff90d079af997ee0bbb1324b725587b5f332e747b1a34a72fc9b74",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "encode",
+          "format": "png16",
+          "maxEdge": 3000
+        },
+        "size": [
+          3000,
+          2000
+        ],
+        "cube": "catalog",
+        "strength": 100,
+        "bytes": 36005139,
+        "native": "f778c23e7e74931dc04d2d4a78c81d6862548aed8259f29b1ce496b3eb580d9a",
+        "wasm": "f778c23e7e74931dc04d2d4a78c81d6862548aed8259f29b1ce496b3eb580d9a",
+        "equal": true,
+        "fullNative": "f778c23e7e74931dc04d2d4a78c81d6862548aed8259f29b1ce496b3eb580d9a",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "png",
+        "operation": {
+          "kind": "detail",
+          "maxWidth": 6000,
+          "maxHeight": 6000
+        },
+        "size": [
+          6000,
+          4000
+        ],
+        "compactWasm": false,
+        "cube": "external",
+        "strength": 100,
+        "bytes": 96000000,
+        "native": "b4eedf08ef8992cf5c892ea3640aaaaf634d0ffdf6941ce57dacf746b4e36bd3",
+        "wasm": "b4eedf08ef8992cf5c892ea3640aaaaf634d0ffdf6941ce57dacf746b4e36bd3",
+        "equal": true,
+        "fullNative": "b4eedf08ef8992cf5c892ea3640aaaaf634d0ffdf6941ce57dacf746b4e36bd3",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 1280,
+          "maxHeight": 1280
+        },
+        "size": [
+          16,
+          16
+        ],
+        "compactWasm": false,
+        "bytes": 1024,
+        "native": "c73a4f08bddab28f0854e28d260ff123be015570789fa69a95b31abae1f58a30",
+        "wasm": "c73a4f08bddab28f0854e28d260ff123be015570789fa69a95b31abae1f58a30",
+        "equal": true,
+        "previousNative": "c73a4f08bddab28f0854e28d260ff123be015570789fa69a95b31abae1f58a30",
+        "previousNativeEqual": true,
+        "fullNative": "c73a4f08bddab28f0854e28d260ff123be015570789fa69a95b31abae1f58a30",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 1280,
+          "maxHeight": 1280
+        },
+        "size": [
+          16,
+          16
+        ],
+        "compactWasm": false,
+        "strength": 100,
+        "bytes": 1024,
+        "native": "055950ae9e41705227bf6d27b0683d279a1544364a4c42d8a9ee1eb1c54a96fc",
+        "wasm": "055950ae9e41705227bf6d27b0683d279a1544364a4c42d8a9ee1eb1c54a96fc",
+        "equal": true,
+        "previousNative": "055950ae9e41705227bf6d27b0683d279a1544364a4c42d8a9ee1eb1c54a96fc",
+        "previousNativeEqual": true,
+        "fullNative": "055950ae9e41705227bf6d27b0683d279a1544364a4c42d8a9ee1eb1c54a96fc",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "encode",
+          "format": "jpeg",
+          "maxEdge": 1280,
+          "quality": 95
+        },
+        "size": [
+          16,
+          16
+        ],
+        "strength": 100,
+        "bytes": 903,
+        "native": "8dfd4f105e98d2a3ad8c94d81c6b1d212137fdd9bcd55aa29ab7c2b5d28466c9",
+        "wasm": "8dfd4f105e98d2a3ad8c94d81c6b1d212137fdd9bcd55aa29ab7c2b5d28466c9",
+        "equal": true,
+        "previousNative": "8dfd4f105e98d2a3ad8c94d81c6b1d212137fdd9bcd55aa29ab7c2b5d28466c9",
+        "previousNativeEqual": true,
+        "fullNative": "8dfd4f105e98d2a3ad8c94d81c6b1d212137fdd9bcd55aa29ab7c2b5d28466c9",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "encode",
+          "format": "png16",
+          "maxEdge": 1280
+        },
+        "size": [
+          16,
+          16
+        ],
+        "strength": 100,
+        "bytes": 501,
+        "native": "e3118e913f5eecf247820198c4a9583f150d3fac7cb3e2ff8062db5362fab2bd",
+        "wasm": "e3118e913f5eecf247820198c4a9583f150d3fac7cb3e2ff8062db5362fab2bd",
+        "equal": true,
+        "previousNative": "e3118e913f5eecf247820198c4a9583f150d3fac7cb3e2ff8062db5362fab2bd",
+        "previousNativeEqual": true,
+        "fullNative": "e3118e913f5eecf247820198c4a9583f150d3fac7cb3e2ff8062db5362fab2bd",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "legacy",
+        "operation": {
+          "kind": "encode",
+          "format": "rgb16",
+          "maxEdge": 1280
+        },
+        "size": [
+          16,
+          16
+        ],
+        "cube": "external",
+        "strength": 37,
+        "bytes": 1536,
+        "native": "424f116e35d7135a9287a66196d8e52ada25eacdfb45de2a56c8249d1d68966f",
+        "wasm": "424f116e35d7135a9287a66196d8e52ada25eacdfb45de2a56c8249d1d68966f",
+        "equal": true,
+        "fullNative": "424f116e35d7135a9287a66196d8e52ada25eacdfb45de2a56c8249d1d68966f",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "benchmark",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 4096,
+          "maxHeight": 4096
+        },
+        "size": [
+          4096,
+          2731
+        ],
+        "compactWasm": true,
+        "strength": 100,
+        "bytes": 44744704,
+        "native": "ee71fbadc6e49fe957632d26dd91d3b8cc8173331d072b305434dd01602e6856",
+        "wasm": "ee71fbadc6e49fe957632d26dd91d3b8cc8173331d072b305434dd01602e6856",
+        "equal": true,
+        "sample": {
+          "native": "020af03f455f35091969952863e488810908ed4bb7c5e963262a6ced33e28c85",
+          "wasm": "020af03f455f35091969952863e488810908ed4bb7c5e963262a6ced33e28c85",
+          "equal": true
+        },
+        "fullNative": "ee71fbadc6e49fe957632d26dd91d3b8cc8173331d072b305434dd01602e6856",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "detail",
+          "maxWidth": 4097,
+          "maxHeight": 4097
+        },
+        "size": [
+          4097,
+          2731
+        ],
+        "compactWasm": true,
+        "cube": "external",
+        "strength": 37,
+        "bytes": 44755628,
+        "native": "2985adbdba2431236fcb982c8d4431b7fe73dc742b77a311a3668b4d8922e015",
+        "wasm": "2985adbdba2431236fcb982c8d4431b7fe73dc742b77a311a3668b4d8922e015",
+        "equal": true,
+        "sample": {
+          "native": "77c6629c449ea33c01924cf36dabdd2befc3924d215512a232c5274cc194ba08",
+          "wasm": "77c6629c449ea33c01924cf36dabdd2befc3924d215512a232c5274cc194ba08",
+          "equal": true
+        },
+        "fullNative": "2985adbdba2431236fcb982c8d4431b7fe73dc742b77a311a3668b4d8922e015",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "detail",
+          "maxWidth": 6000,
+          "maxHeight": 6000
+        },
+        "size": [
+          6000,
+          4000
+        ],
+        "compactWasm": false,
+        "bytes": 96000000,
+        "native": "9a224758467f9ae10419ee316082c07d60fdbf1521a8068535c2fb7053cbccac",
+        "wasm": "9a224758467f9ae10419ee316082c07d60fdbf1521a8068535c2fb7053cbccac",
+        "equal": true,
+        "fullNative": "9a224758467f9ae10419ee316082c07d60fdbf1521a8068535c2fb7053cbccac",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 1280,
+          "maxHeight": 720
+        },
+        "size": [
+          1080,
+          720
+        ],
+        "compactWasm": false,
+        "bytes": 3110400,
+        "native": "456ef419c280557012f2c858f9ea37434ad313fd1479a0fb008b261704e90101",
+        "wasm": "456ef419c280557012f2c858f9ea37434ad313fd1479a0fb008b261704e90101",
+        "equal": true,
+        "fullNative": "456ef419c280557012f2c858f9ea37434ad313fd1479a0fb008b261704e90101",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "jpg",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 2048,
+          "maxHeight": 2048
+        },
+        "size": [
+          2048,
+          1365
+        ],
+        "compactWasm": false,
+        "bytes": 11182080,
+        "native": "701f6eac7ffe3d7efcf391760175a27866563a26899b3554e948f483fc527738",
+        "wasm": "701f6eac7ffe3d7efcf391760175a27866563a26899b3554e948f483fc527738",
+        "equal": true,
+        "fullNative": "701f6eac7ffe3d7efcf391760175a27866563a26899b3554e948f483fc527738",
+        "fullNativeEqual": true
+      },
+      {
+        "subject": "lowResolution",
+        "operation": {
+          "kind": "preview",
+          "maxWidth": 2048,
+          "maxHeight": 2048
+        },
+        "size": [
+          2048,
+          1536
+        ],
+        "compactWasm": false,
+        "strength": 100,
+        "bytes": 12582912,
+        "native": "0d214167d57777f4f692462aa841f4182bff5a2b1b7c2325488372df08ecdbd9",
+        "wasm": "0d214167d57777f4f692462aa841f4182bff5a2b1b7c2325488372df08ecdbd9",
+        "equal": true,
+        "fullNative": "0d214167d57777f4f692462aa841f4182bff5a2b1b7c2325488372df08ecdbd9",
+        "fullNativeEqual": true
+      }
+    ],
+    "rejections": [
+      {
+        "name": "bad hash",
+        "error": "cubeHash"
+      },
+      {
+        "name": "unsupported cube",
+        "error": "cube"
+      },
+      {
+        "name": "invalid UTF-8",
+        "error": "cube"
+      },
+      {
+        "name": "bad strength",
+        "error": "protocol"
+      },
+      {
+        "name": "bad length",
+        "error": "protocol"
+      },
+      {
+        "name": "brightness on encode",
+        "error": "protocol"
+      },
+      {
+        "name": "two looks",
+        "error": "protocol"
+      },
+      {
+        "name": "compact source metadata mismatch",
+        "error": "sourceMetadata"
+      },
+      {
+        "name": "invalid compact recipe",
+        "error": "render"
+      }
+    ]
+  },
+  "performance": {
+    "browser": "Edg/158.0.4370.61",
+    "machine": {
+      "windows": "10.0.26300",
+      "architecture": "x64",
+      "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+      "logicalCpus": 20,
+      "memoryBytes": 34180526080,
+      "node": "v22.23.2"
+    },
+    "cases": [
+      {
+        "name": "12MP PNG",
+        "inputSha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac",
+        "settings": {
+          "mp": 12,
+          "size": "original",
+          "format": "frame-png",
+          "jpegQuality": 95,
+          "look": "kodak-gold-200-e7022-v1",
+          "strength": 100,
+          "frame": "exif-bar",
+          "film": "Spec3 Original Film",
+          "warmup": 3,
+          "runs": 5,
+          "idleMs": 1500,
+          "requestedMemoryIntervalMs": 100,
+          "workerEvidence": false,
+          "captureMetadata": false,
+          "playbook": "single-import-repeated-preview-and-save"
+        },
+        "outputDimensions": [
+          4000,
+          3320
+        ],
+        "fullDecode": {
+          "createdAt": "2026-12-06T04:30:15.732Z",
+          "executableSha256": "ea2bb7b13e90d2429776f72c7690c728d98cfc578d073d7fbc6e7b01f3c1451a",
+          "exportMs": {
+            "n": 5,
+            "p50": 1113,
+            "p95": 1134.5
+          },
+          "baselinePrivateBytes": 261648384,
+          "peakPrivateBytes": 1259376640,
+          "additionalPeakPrivateBytes": 997728256,
+          "helperPeakPrivateBytes": 243740672,
+          "additionalHostAndWebviewPeakPrivateBytes": 997728256,
+          "sampleSpacingMs": {
+            "n": 257,
+            "p50": 109,
+            "p95": 124
+          },
+          "importLongTasks": 0,
+          "warmupLongTasks": 0,
+          "previewAndSaveLongTasks": 0,
+          "outputSha256": [
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+          ]
+        },
+        "compactDecode": {
+          "createdAt": "2026-12-06T04:38:46.061Z",
+          "executableSha256": "4142326683a6e54c3ff7168319901c68c75a7deac722bbddde5661944237ce64",
+          "exportMs": {
+            "n": 5,
+            "p50": 1107.5,
+            "p95": 1119.6000000089407
+          },
+          "baselinePrivateBytes": 266186752,
+          "peakPrivateBytes": 1222995968,
+          "additionalPeakPrivateBytes": 956809216,
+          "helperPeakPrivateBytes": 243826688,
+          "additionalHostAndWebviewPeakPrivateBytes": 956809216,
+          "sampleSpacingMs": {
+            "n": 258,
+            "p50": 109,
+            "p95": 124
+          },
+          "importLongTasks": 0,
+          "warmupLongTasks": 0,
+          "previewAndSaveLongTasks": 0,
+          "outputSha256": [
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470",
+            "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+          ]
+        }
+      },
+      {
+        "name": "24MP PNG",
+        "inputSha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89",
+        "settings": {
+          "mp": 24,
+          "size": "4096",
+          "format": "frame-png",
+          "jpegQuality": 95,
+          "look": "kodak-gold-200-e7022-v1",
+          "strength": 100,
+          "frame": "exif-bar",
+          "film": "Spec3 Original Film",
+          "warmup": 3,
+          "runs": 5,
+          "idleMs": 1500,
+          "requestedMemoryIntervalMs": 100,
+          "workerEvidence": false,
+          "captureMetadata": false,
+          "playbook": "single-import-repeated-preview-and-save"
+        },
+        "outputDimensions": [
+          4096,
+          3059
+        ],
+        "fullDecode": {
+          "createdAt": "2026-12-06T04:30:46.359Z",
+          "executableSha256": "ea2bb7b13e90d2429776f72c7690c728d98cfc578d073d7fbc6e7b01f3c1451a",
+          "exportMs": {
+            "n": 5,
+            "p50": 1157.199999988079,
+            "p95": 1179.9000000059605
+          },
+          "baselinePrivateBytes": 264732672,
+          "peakPrivateBytes": 974790656,
+          "additionalPeakPrivateBytes": 710057984,
+          "helperPeakPrivateBytes": 515190784,
+          "additionalHostAndWebviewPeakPrivateBytes": 593842176,
+          "sampleSpacingMs": {
+            "n": 293,
+            "p50": 109,
+            "p95": 114
+          },
+          "importLongTasks": 0,
+          "warmupLongTasks": 0,
+          "previewAndSaveLongTasks": 0,
+          "outputSha256": [
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+          ]
+        },
+        "compactDecode": {
+          "createdAt": "2026-12-06T04:37:38.286Z",
+          "executableSha256": "4142326683a6e54c3ff7168319901c68c75a7deac722bbddde5661944237ce64",
+          "exportMs": {
+            "n": 5,
+            "p50": 1195.0999999940395,
+            "p95": 1203.199999988079
+          },
+          "baselinePrivateBytes": 264220672,
+          "peakPrivateBytes": 942682112,
+          "additionalPeakPrivateBytes": 678461440,
+          "helperPeakPrivateBytes": 131907584,
+          "additionalHostAndWebviewPeakPrivateBytes": 678461440,
+          "sampleSpacingMs": {
+            "n": 297,
+            "p50": 110,
+            "p95": 113
+          },
+          "importLongTasks": 0,
+          "warmupLongTasks": 0,
+          "previewAndSaveLongTasks": 0,
+          "outputSha256": [
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3",
+            "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+          ]
+        }
+      },
+      {
+        "name": "24MP JPEG",
+        "inputSha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89",
+        "settings": {
+          "mp": 24,
+          "size": "4096",
+          "format": "frame-jpeg",
+          "jpegQuality": 95,
+          "look": "kodak-gold-200-e7022-v1",
+          "strength": 100,
+          "frame": "exif-bar",
+          "film": "Spec3 Original Film",
+          "warmup": 3,
+          "runs": 5,
+          "idleMs": 1500,
+          "requestedMemoryIntervalMs": 100,
+          "workerEvidence": false,
+          "captureMetadata": false,
+          "playbook": "single-import-repeated-preview-and-save"
+        },
+        "outputDimensions": [
+          4096,
+          3059
+        ],
+        "fullDecode": {
+          "createdAt": "2026-12-06T04:31:20.331Z",
+          "executableSha256": "ea2bb7b13e90d2429776f72c7690c728d98cfc578d073d7fbc6e7b01f3c1451a",
+          "exportMs": {
+            "n": 5,
+            "p50": 1032.9000000059605,
+            "p95": 1043
+          },
+          "baselinePrivateBytes": 262258688,
+          "peakPrivateBytes": 976715776,
+          "additionalPeakPrivateBytes": 714457088,
+          "helperPeakPrivateBytes": 515158016,
+          "additionalHostAndWebviewPeakPrivateBytes": 640634880,
+          "sampleSpacingMs": {
+            "n": 283,
+            "p50": 110,
+            "p95": 123
+          },
+          "importLongTasks": 0,
+          "warmupLongTasks": 0,
+          "previewAndSaveLongTasks": 0,
+          "outputSha256": [
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+          ]
+        },
+        "compactDecode": {
+          "createdAt": "2026-12-06T04:38:12.762Z",
+          "executableSha256": "4142326683a6e54c3ff7168319901c68c75a7deac722bbddde5661944237ce64",
+          "exportMs": {
+            "n": 5,
+            "p50": 1069.5,
+            "p95": 1080.7000000029802
+          },
+          "baselinePrivateBytes": 266399744,
+          "peakPrivateBytes": 858439680,
+          "additionalPeakPrivateBytes": 592039936,
+          "helperPeakPrivateBytes": 131874816,
+          "additionalHostAndWebviewPeakPrivateBytes": 592039936,
+          "sampleSpacingMs": {
+            "n": 285,
+            "p50": 110,
+            "p95": 124
+          },
+          "importLongTasks": 0,
+          "warmupLongTasks": 0,
+          "previewAndSaveLongTasks": 0,
+          "outputSha256": [
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a",
+            "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+          ]
+        }
+      }
+    ]
+  }
+}

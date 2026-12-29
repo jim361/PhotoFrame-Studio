@@ -1,0 +1,375 @@
+{
+  "repository": "https://github.com/storytold/lightcraft",
+  "revision": "3fce8cc399e982319f362c7d819221fd1b379562",
+  "upstream": {
+    "LICENSE-APACHE": {
+      "path": "LICENSE-APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "LICENSE-MIT": {
+      "path": "LICENSE-MIT",
+      "sha256": "1470a5d44a88a9d385d9530763ea411ca199670d07f561a61d54256323972b92"
+    },
+    "NOTICE": {
+      "path": "NOTICE",
+      "sha256": "7283fa940009b481e5927a2c22e7491e138ab6b8379f78b703b589fe339b67a7"
+    },
+    "assets/ATTRIBUTION.md": {
+      "path": "assets/ATTRIBUTION.md",
+      "sha256": "982334229671803a10d2672f62db8408244685da12d66d29a913763d0eec4121"
+    },
+    "src/auto.rs": {
+      "path": "crates/pipeline/src/auto.rs",
+      "sha256": "b7fb178d4fd9f1b86f1d40790f8f48f9b5fa34cdc6081ed67082142a6b1f124c"
+    },
+    "src/blemish.rs": {
+      "path": "crates/pipeline/src/blemish.rs",
+      "sha256": "c14ade986666df133f09b4c886467e5305a72e4a56b326ab70facb7ddfd5c773"
+    },
+    "src/bridge.rs": {
+      "path": "crates/pipeline/src/bridge.rs",
+      "sha256": "2f9cbf84f95f2579f000185e74045701598765948059a4ae12f4256188b83aa7"
+    },
+    "src/color_table.rs": {
+      "path": "crates/pipeline/src/color_table.rs",
+      "sha256": "ae7b1a791ed026f1a73ae96360c10b7451348cbe58bec76afade4abd8be5b6d9"
+    },
+    "src/color_table/batch.rs": {
+      "path": "crates/pipeline/src/color_table/batch.rs",
+      "sha256": "1612225efbe8827206705ad588901550a2abc0708421404bac693d5f1d16d9db"
+    },
+    "src/color_table/decode.rs": {
+      "path": "crates/pipeline/src/color_table/decode.rs",
+      "sha256": "d7e3f9b3d94ba7bc11af0245bd7b1c6df7068e7a3f311acec8e601cdb398f39d"
+    },
+    "src/color_table_tests.rs": {
+      "path": "crates/pipeline/src/color_table_tests.rs",
+      "sha256": "79150a313852545dbc743802276edcc450d2c8749c0d8e0ed76b4c652f363943"
+    },
+    "src/colorops.rs": {
+      "path": "crates/pipeline/src/colorops.rs",
+      "sha256": "5938a22570b766cbc91e7a542c2a0947fb77aea8837ea72a7dbd673724c07f7c"
+    },
+    "src/crystal.rs": {
+      "path": "crates/pipeline/src/crystal.rs",
+      "sha256": "9fa6870dd9418b2b0ca5a83e241a92568dffecb0a21c2a4097f7cb1df4f19877"
+    },
+    "src/cull.rs": {
+      "path": "crates/pipeline/src/cull.rs",
+      "sha256": "8b51868a366d934eb9b2217e347922e448034eda776d5c1ff69328dad6e74130"
+    },
+    "src/curve.rs": {
+      "path": "crates/pipeline/src/curve.rs",
+      "sha256": "1336c406a0ba9e88650405c2c16693292d5b5c168b4c02d772d28a7823b78e01"
+    },
+    "src/curve_input.rs": {
+      "path": "crates/pipeline/src/curve_input.rs",
+      "sha256": "a953455faffe98e6de6d91ccd3b10cbddb817ea3d56256b73fa39f6e5ce4011b"
+    },
+    "src/curve_input_tests.rs": {
+      "path": "crates/pipeline/src/curve_input_tests.rs",
+      "sha256": "41333b63bb5d22aa2992e3f744ae8597c1f8bbd2f400a0e4e05733f9c10196a7"
+    },
+    "src/curve_stage.rs": {
+      "path": "crates/pipeline/src/curve_stage.rs",
+      "sha256": "39f63b55ccc3f97c3346ecb7407c861fe39bc2df95bd93e87fccfd334db1406b"
+    },
+    "src/curve_stage_model.rs": {
+      "path": "crates/pipeline/src/curve_stage_model.rs",
+      "sha256": "e437aec2473722b3cae1b8ec48ee10be0857db9af834b1038e64ee685929cac8"
+    },
+    "src/default_tone.rs": {
+      "path": "crates/pipeline/src/default_tone.rs",
+      "sha256": "12396b21d0c3d0dc2a76a8c8ebd3fcb067675080a45ff0dff49219c72af37d6a"
+    },
+    "src/default_tone_model.rs": {
+      "path": "crates/pipeline/src/default_tone_model.rs",
+      "sha256": "63021d92cf1f71987f90a93b4e6ce7714dbffc1c764fe087c0b143f536018c78"
+    },
+    "src/dust.rs": {
+      "path": "crates/pipeline/src/dust.rs",
+      "sha256": "0e66442e6eb80668c219616260bc1e050a86f715882b44d2ada49cf753dad68e"
+    },
+    "src/film_dust.rs": {
+      "path": "crates/pipeline/src/film_dust.rs",
+      "sha256": "8a67e6834689fbc18f4b4de330be638f68cf05527de898b0071f86ecb7b75f28"
+    },
+    "src/finish.rs": {
+      "path": "crates/pipeline/src/finish.rs",
+      "sha256": "6614a0a365a91290c8c0a852ecb5f0e1adb509806ae1a8ffc562b3ad14938755"
+    },
+    "src/geometry.rs": {
+      "path": "crates/pipeline/src/geometry.rs",
+      "sha256": "48dccd9606f5c21c740e34111b73bb0cd3ee93fa9e84ba4162b7b68df6332032"
+    },
+    "src/grading_stage.rs": {
+      "path": "crates/pipeline/src/grading_stage.rs",
+      "sha256": "6755a1ed5a40890eece29d0ab542a37739d0c54f743b8302bec11f1154104ecb"
+    },
+    "src/grading_stage_model.rs": {
+      "path": "crates/pipeline/src/grading_stage_model.rs",
+      "sha256": "961a9f267a62f9aa2f04e1b7cc63c6f431ec12a7296babe0eeb6d376d8950eae"
+    },
+    "src/hs_range.rs": {
+      "path": "crates/pipeline/src/hs_range.rs",
+      "sha256": "8e84a78565b8e0596d8aa7b04e8b0e709e1b6b6530e62ca89afce8f1e0c05871"
+    },
+    "src/imported.rs": {
+      "path": "crates/pipeline/src/imported.rs",
+      "sha256": "4220a0a57d6b2a338eeb0fe2a8dab36ab3397262ead68e62fdf5d516bb94c00f"
+    },
+    "src/lens_blur.rs": {
+      "path": "crates/pipeline/src/lens_blur.rs",
+      "sha256": "38edf6b1e3c44b1e53223580bd0268a8930633b268cbe1b96745db0019115a09"
+    },
+    "src/lib.rs": {
+      "path": "crates/pipeline/src/lib.rs",
+      "sha256": "5fb83cc33065ec65fc69955f98c7c1cc1db5b80550c2315e6b54724b289fa11c"
+    },
+    "src/light_v3.rs": {
+      "path": "crates/pipeline/src/light_v3.rs",
+      "sha256": "d00c6a0f37ee7613fb3958ebc79fb7c8a47ee20790f33efdb49fdae0bc64e9b3"
+    },
+    "src/light_v3_params.rs": {
+      "path": "crates/pipeline/src/light_v3_params.rs",
+      "sha256": "38a8a9a5c0c5f4edb479b7c32ae782844b3741e4ae17bac6f8869e2144d87467"
+    },
+    "src/local.rs": {
+      "path": "crates/pipeline/src/local.rs",
+      "sha256": "28e0a82551d379d61598ec3b820bbbb4d043c21567b84914d8781fdc240f3d53"
+    },
+    "src/local_tone.rs": {
+      "path": "crates/pipeline/src/local_tone.rs",
+      "sha256": "c95afa6ab500f222de071a7c87bc0da8c9a2cf4f1d2abf1a8d558db43a48e850"
+    },
+    "src/lut.rs": {
+      "path": "crates/pipeline/src/lut.rs",
+      "sha256": "704c813f16cdcb2d0430f1eacf78bf9f71e5abcb2a6911ccd790df1026151deb"
+    },
+    "src/mask_space.rs": {
+      "path": "crates/pipeline/src/mask_space.rs",
+      "sha256": "38daa6f3cd5c3a91607a34f2ba22991cc13e756aa627f6d12b3aeab8935e6b16"
+    },
+    "src/masks.rs": {
+      "path": "crates/pipeline/src/masks.rs",
+      "sha256": "4770db2af8198718f75f940276d22e0f2e68f808a9294aec39a218f563a584bf"
+    },
+    "src/masks/tests.rs": {
+      "path": "crates/pipeline/src/masks/tests.rs",
+      "sha256": "fa1d51f36ff85e97520afa8625e76637020259dcb759810c5c1debb5b6b539ef"
+    },
+    "src/mixer_stage.rs": {
+      "path": "crates/pipeline/src/mixer_stage.rs",
+      "sha256": "e00480ae260df0c82c4015cd72e7c88a364adb70b6847d72d9cd008d5ffa2073"
+    },
+    "src/mixer_stage_model.rs": {
+      "path": "crates/pipeline/src/mixer_stage_model.rs",
+      "sha256": "dc7d5b431c98fc976917d2a45ff59ecf35b9cdb2bbcd3c25280c9f5cbda38ad2"
+    },
+    "src/negative.rs": {
+      "path": "crates/pipeline/src/negative.rs",
+      "sha256": "0bded0a3deb4498fa48f8a871797e5b718dadfeb47bd3c633e20abd0c0286666"
+    },
+    "src/nrc_joint.rs": {
+      "path": "crates/pipeline/src/nrc_joint.rs",
+      "sha256": "2533741320683067c04ad4ce2fa8b89578c5dd0b0a2640bd8ee42ef141eabc24"
+    },
+    "src/optics.rs": {
+      "path": "crates/pipeline/src/optics.rs",
+      "sha256": "ab6a80fdbd65e7ab46b8669e77f1abe9305ce968ae2a4a6231200b3d7a891614"
+    },
+    "src/optics/tests.rs": {
+      "path": "crates/pipeline/src/optics/tests.rs",
+      "sha256": "e44555b1e6d8a687ff614029d7766b7ca01e776699736ff5b3888fcd8b995186"
+    },
+    "src/output.rs": {
+      "path": "crates/pipeline/src/output.rs",
+      "sha256": "1aae1f8a5c6361bd895436d7b6e35bb332868c820aafba8b954a4c70ecef36f7"
+    },
+    "src/profiles.rs": {
+      "path": "crates/pipeline/src/profiles.rs",
+      "sha256": "c093f84f93eb87e7a7d108af0086cfb9c300b09c7256207f41b1efc3ba2bc6ea"
+    },
+    "src/proraw.rs": {
+      "path": "crates/pipeline/src/proraw.rs",
+      "sha256": "d631bb981c3b60410e20a0a2fba147dc54559aa1d9f17d3f6a5963a8758a898a"
+    },
+    "src/redeye.rs": {
+      "path": "crates/pipeline/src/redeye.rs",
+      "sha256": "63638f54c10de4f1edc08b681155fa4826b13805aecdc2a230036c0c1c868b86"
+    },
+    "src/spots.rs": {
+      "path": "crates/pipeline/src/spots.rs",
+      "sha256": "559c4c6424ef60ffdd3fa7530f6f2bcd5cb05f300679b439d5def091a085d0aa"
+    },
+    "src/spots/pinned.rs": {
+      "path": "crates/pipeline/src/spots/pinned.rs",
+      "sha256": "b024720ba6a7c052b3ccbc53483ed2272dc6dbce3606f436db46b26612822b35"
+    },
+    "src/straighten.rs": {
+      "path": "crates/pipeline/src/straighten.rs",
+      "sha256": "bd420d46e9b9df49800ce7ea4f375bede2523b85344fff5e9acac50ecbfb5346"
+    },
+    "src/tests.rs": {
+      "path": "crates/pipeline/src/tests.rs",
+      "sha256": "b567055ceafb0f9cba51cadd03187f705732e72741f821eeddfe5f761e2f041c"
+    },
+    "src/tests_crystal.rs": {
+      "path": "crates/pipeline/src/tests_crystal.rs",
+      "sha256": "f1c001ea8f999f89952d8c624ef1c0200159a235de6741c65edaa08ce5c8d46a"
+    },
+    "src/tests_geometry.rs": {
+      "path": "crates/pipeline/src/tests_geometry.rs",
+      "sha256": "b1be9f8e13d0e8944909c43a29a31b80bf169de2dccc95a3992905aa28ba6f23"
+    },
+    "src/tests_grain.rs": {
+      "path": "crates/pipeline/src/tests_grain.rs",
+      "sha256": "434b9b904f53f992bcbb099349ed4898fe4984c109979a3fb0eee9cb764d7e04"
+    },
+    "src/tests_hdr.rs": {
+      "path": "crates/pipeline/src/tests_hdr.rs",
+      "sha256": "f4d3bf48e39d5504957e6079f0010d2dd6725c420c5054252b1953e93e821e77"
+    },
+    "src/tests_legacy.rs": {
+      "path": "crates/pipeline/src/tests_legacy.rs",
+      "sha256": "ea896b3fbd1244f5f9707473586b14bef5f1bbb8f26cbf619d80298588a5a466"
+    },
+    "src/tests_light.rs": {
+      "path": "crates/pipeline/src/tests_light.rs",
+      "sha256": "1aa4a048c362b1364cb0db3ddc87eada7b7bf588c25d3b1bdf503a98014875f6"
+    },
+    "src/tests_local.rs": {
+      "path": "crates/pipeline/src/tests_local.rs",
+      "sha256": "c4e2a197f5102ae199d4237bb12c47313a0bdcc92758fdc3e396971c7e8ef7cf"
+    },
+    "src/tests_mask_geometry.rs": {
+      "path": "crates/pipeline/src/tests_mask_geometry.rs",
+      "sha256": "51da5a45fa188898f7fcde7aa30d46287754c20473854e6e75dfeb3728ef92a2"
+    },
+    "src/tests_nr_scale.rs": {
+      "path": "crates/pipeline/src/tests_nr_scale.rs",
+      "sha256": "601ac6eb3c6080c747008659c36723a2d3b73cfb4467bfa3d0508db4841a1917"
+    },
+    "src/tests_proraw.rs": {
+      "path": "crates/pipeline/src/tests_proraw.rs",
+      "sha256": "df294c8bc043555346299e635315698a5f78624ce112015a946da8ae7e260a1b"
+    },
+    "src/tests_sharpen.rs": {
+      "path": "crates/pipeline/src/tests_sharpen.rs",
+      "sha256": "942f3ab017ff9ea0e969564320f022c043af4ccaa39cd757731d05416e80b381"
+    },
+    "src/tests_signed_retouch.rs": {
+      "path": "crates/pipeline/src/tests_signed_retouch.rs",
+      "sha256": "7a1b70dcd1196acb18aa3a0ca07286a0d031baf44428f220f682d5d2fbd559a3"
+    },
+    "src/tests_tone.rs": {
+      "path": "crates/pipeline/src/tests_tone.rs",
+      "sha256": "3e699646c46428949dcd63cf0036aa7444c9ffc16fea4f3b96b25f873b385834"
+    },
+    "src/tests_window.rs": {
+      "path": "crates/pipeline/src/tests_window.rs",
+      "sha256": "3265070a678925649fdd60391269de391519b328ed074eed6e792886ad9b7b21"
+    },
+    "src/tone.rs": {
+      "path": "crates/pipeline/src/tone.rs",
+      "sha256": "5aba7acf8790eb88fdbdfca706c65df1c3ff77bf3fe533794c926aebd0d9f595"
+    },
+    "src/transform.rs": {
+      "path": "crates/pipeline/src/transform.rs",
+      "sha256": "d0d0fd6239eb3ca49a8dfe6aadec3e604699429530cfd746d05342f5acc45e63"
+    },
+    "src/upright.rs": {
+      "path": "crates/pipeline/src/upright.rs",
+      "sha256": "fb9c4c186d48f0a3fca62f5a439aaf630a3ec690949eabbe0386175dcdce6f1a"
+    },
+    "src/visualize.rs": {
+      "path": "crates/pipeline/src/visualize.rs",
+      "sha256": "6e9a5aca34d0b0bd8e58ea4869192709b0a425bf201775dfba94ca67737fdb7e"
+    }
+  },
+  "vendored": {
+    "Cargo.toml": "9e8ad49c9439377a98305c83ea10540e640faeac417ec1aa0ab47824a49a5cd7",
+    "LICENSE-APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "LICENSE-MIT": "1470a5d44a88a9d385d9530763ea411ca199670d07f561a61d54256323972b92",
+    "NOTICE": "7283fa940009b481e5927a2c22e7491e138ab6b8379f78b703b589fe339b67a7",
+    "assets/ATTRIBUTION.md": "982334229671803a10d2672f62db8408244685da12d66d29a913763d0eec4121",
+    "geometry.patch": "e822982951bff57d753c8ac943141b18d2978bbe284f84d9c35243ec8bae3991",
+    "masks.patch": "1e481f84f7a002b6f2523eb42fd7424ac148a1290caf5815918a052b3306732f",
+    "owned-blur.patch": "2c2d3b3cc2257bcbf39d88a1d5310909257ebc4d85d4c32fdc75dfc822dc8bf4",
+    "src/auto.rs": "b7fb178d4fd9f1b86f1d40790f8f48f9b5fa34cdc6081ed67082142a6b1f124c",
+    "src/blemish.rs": "c14ade986666df133f09b4c886467e5305a72e4a56b326ab70facb7ddfd5c773",
+    "src/bridge.rs": "2f9cbf84f95f2579f000185e74045701598765948059a4ae12f4256188b83aa7",
+    "src/color_table.rs": "ae7b1a791ed026f1a73ae96360c10b7451348cbe58bec76afade4abd8be5b6d9",
+    "src/color_table/batch.rs": "1612225efbe8827206705ad588901550a2abc0708421404bac693d5f1d16d9db",
+    "src/color_table/decode.rs": "d7e3f9b3d94ba7bc11af0245bd7b1c6df7068e7a3f311acec8e601cdb398f39d",
+    "src/color_table_tests.rs": "79150a313852545dbc743802276edcc450d2c8749c0d8e0ed76b4c652f363943",
+    "src/colorops.rs": "5938a22570b766cbc91e7a542c2a0947fb77aea8837ea72a7dbd673724c07f7c",
+    "src/crystal.rs": "9fa6870dd9418b2b0ca5a83e241a92568dffecb0a21c2a4097f7cb1df4f19877",
+    "src/cull.rs": "8b51868a366d934eb9b2217e347922e448034eda776d5c1ff69328dad6e74130",
+    "src/curve.rs": "1336c406a0ba9e88650405c2c16693292d5b5c168b4c02d772d28a7823b78e01",
+    "src/curve_input.rs": "a953455faffe98e6de6d91ccd3b10cbddb817ea3d56256b73fa39f6e5ce4011b",
+    "src/curve_input_tests.rs": "41333b63bb5d22aa2992e3f744ae8597c1f8bbd2f400a0e4e05733f9c10196a7",
+    "src/curve_stage.rs": "39f63b55ccc3f97c3346ecb7407c861fe39bc2df95bd93e87fccfd334db1406b",
+    "src/curve_stage_model.rs": "e437aec2473722b3cae1b8ec48ee10be0857db9af834b1038e64ee685929cac8",
+    "src/default_tone.rs": "12396b21d0c3d0dc2a76a8c8ebd3fcb067675080a45ff0dff49219c72af37d6a",
+    "src/default_tone_model.rs": "63021d92cf1f71987f90a93b4e6ce7714dbffc1c764fe087c0b143f536018c78",
+    "src/dust.rs": "0e66442e6eb80668c219616260bc1e050a86f715882b44d2ada49cf753dad68e",
+    "src/film_dust.rs": "8a67e6834689fbc18f4b4de330be638f68cf05527de898b0071f86ecb7b75f28",
+    "src/finish.rs": "6614a0a365a91290c8c0a852ecb5f0e1adb509806ae1a8ffc562b3ad14938755",
+    "src/geometry.rs": "42e3b9b32a09dfcf0f68880efe9405d441bd4078974e0ef2390b7966b1666e69",
+    "src/grading_stage.rs": "6755a1ed5a40890eece29d0ab542a37739d0c54f743b8302bec11f1154104ecb",
+    "src/grading_stage_model.rs": "961a9f267a62f9aa2f04e1b7cc63c6f431ec12a7296babe0eeb6d376d8950eae",
+    "src/hs_range.rs": "8e84a78565b8e0596d8aa7b04e8b0e709e1b6b6530e62ca89afce8f1e0c05871",
+    "src/imported.rs": "4220a0a57d6b2a338eeb0fe2a8dab36ab3397262ead68e62fdf5d516bb94c00f",
+    "src/lens_blur.rs": "38edf6b1e3c44b1e53223580bd0268a8930633b268cbe1b96745db0019115a09",
+    "src/lib.rs": "5fb83cc33065ec65fc69955f98c7c1cc1db5b80550c2315e6b54724b289fa11c",
+    "src/light_v3.rs": "d00c6a0f37ee7613fb3958ebc79fb7c8a47ee20790f33efdb49fdae0bc64e9b3",
+    "src/light_v3_params.rs": "38a8a9a5c0c5f4edb479b7c32ae782844b3741e4ae17bac6f8869e2144d87467",
+    "src/local.rs": "28e0a82551d379d61598ec3b820bbbb4d043c21567b84914d8781fdc240f3d53",
+    "src/local_tone.rs": "c95afa6ab500f222de071a7c87bc0da8c9a2cf4f1d2abf1a8d558db43a48e850",
+    "src/lut.rs": "704c813f16cdcb2d0430f1eacf78bf9f71e5abcb2a6911ccd790df1026151deb",
+    "src/mask_space.rs": "38daa6f3cd5c3a91607a34f2ba22991cc13e756aa627f6d12b3aeab8935e6b16",
+    "src/masks.rs": "20a96ddafeaf737da4c6ea506bcdf76ff7b37e6944d7b918ff68e8a3adc29b45",
+    "src/masks/tests.rs": "fa1d51f36ff85e97520afa8625e76637020259dcb759810c5c1debb5b6b539ef",
+    "src/mixer_stage.rs": "e00480ae260df0c82c4015cd72e7c88a364adb70b6847d72d9cd008d5ffa2073",
+    "src/mixer_stage_model.rs": "dc7d5b431c98fc976917d2a45ff59ecf35b9cdb2bbcd3c25280c9f5cbda38ad2",
+    "src/negative.rs": "0bded0a3deb4498fa48f8a871797e5b718dadfeb47bd3c633e20abd0c0286666",
+    "src/nrc_joint.rs": "2533741320683067c04ad4ce2fa8b89578c5dd0b0a2640bd8ee42ef141eabc24",
+    "src/optics.rs": "ab6a80fdbd65e7ab46b8669e77f1abe9305ce968ae2a4a6231200b3d7a891614",
+    "src/optics/tests.rs": "e44555b1e6d8a687ff614029d7766b7ca01e776699736ff5b3888fcd8b995186",
+    "src/output.rs": "1aae1f8a5c6361bd895436d7b6e35bb332868c820aafba8b954a4c70ecef36f7",
+    "src/profiles.rs": "c093f84f93eb87e7a7d108af0086cfb9c300b09c7256207f41b1efc3ba2bc6ea",
+    "src/proraw.rs": "d631bb981c3b60410e20a0a2fba147dc54559aa1d9f17d3f6a5963a8758a898a",
+    "src/redeye.rs": "63638f54c10de4f1edc08b681155fa4826b13805aecdc2a230036c0c1c868b86",
+    "src/spots.rs": "559c4c6424ef60ffdd3fa7530f6f2bcd5cb05f300679b439d5def091a085d0aa",
+    "src/spots/pinned.rs": "b024720ba6a7c052b3ccbc53483ed2272dc6dbce3606f436db46b26612822b35",
+    "src/straighten.rs": "bd420d46e9b9df49800ce7ea4f375bede2523b85344fff5e9acac50ecbfb5346",
+    "src/tests.rs": "b567055ceafb0f9cba51cadd03187f705732e72741f821eeddfe5f761e2f041c",
+    "src/tests_crystal.rs": "f1c001ea8f999f89952d8c624ef1c0200159a235de6741c65edaa08ce5c8d46a",
+    "src/tests_geometry.rs": "b1be9f8e13d0e8944909c43a29a31b80bf169de2dccc95a3992905aa28ba6f23",
+    "src/tests_grain.rs": "434b9b904f53f992bcbb099349ed4898fe4984c109979a3fb0eee9cb764d7e04",
+    "src/tests_hdr.rs": "f4d3bf48e39d5504957e6079f0010d2dd6725c420c5054252b1953e93e821e77",
+    "src/tests_legacy.rs": "ea896b3fbd1244f5f9707473586b14bef5f1bbb8f26cbf619d80298588a5a466",
+    "src/tests_light.rs": "1aa4a048c362b1364cb0db3ddc87eada7b7bf588c25d3b1bdf503a98014875f6",
+    "src/tests_local.rs": "c4e2a197f5102ae199d4237bb12c47313a0bdcc92758fdc3e396971c7e8ef7cf",
+    "src/tests_mask_geometry.rs": "51da5a45fa188898f7fcde7aa30d46287754c20473854e6e75dfeb3728ef92a2",
+    "src/tests_nr_scale.rs": "601ac6eb3c6080c747008659c36723a2d3b73cfb4467bfa3d0508db4841a1917",
+    "src/tests_proraw.rs": "df294c8bc043555346299e635315698a5f78624ce112015a946da8ae7e260a1b",
+    "src/tests_sharpen.rs": "942f3ab017ff9ea0e969564320f022c043af4ccaa39cd757731d05416e80b381",
+    "src/tests_signed_retouch.rs": "7a1b70dcd1196acb18aa3a0ca07286a0d031baf44428f220f682d5d2fbd559a3",
+    "src/tests_tone.rs": "3e699646c46428949dcd63cf0036aa7444c9ffc16fea4f3b96b25f873b385834",
+    "src/tests_window.rs": "3265070a678925649fdd60391269de391519b328ed074eed6e792886ad9b7b21",
+    "src/tone.rs": "5aba7acf8790eb88fdbdfca706c65df1c3ff77bf3fe533794c926aebd0d9f595",
+    "src/transform.rs": "d0d0fd6239eb3ca49a8dfe6aadec3e604699429530cfd746d05342f5acc45e63",
+    "src/upright.rs": "fb9c4c186d48f0a3fca62f5a439aaf630a3ec690949eabbe0386175dcdce6f1a",
+    "src/visualize.rs": "6e9a5aca34d0b0bd8e58ea4869192709b0a425bf201775dfba94ca67737fdb7e"
+  },
+  "adapted": {
+    "../legacy-test/owned_blur.rs": {
+      "path": "crates/raster/src/blur.rs",
+      "sha256": "ab4a592f77b8b843ef754541ad65c9bb7f96b917850d2002cf213bc03e1c73e7",
+      "patch": "owned-blur.patch",
+      "local": "a7e36bbec506d7536692117b7e2839ca7fdbd141a3d85cb65e265e50651fdc72"
+    }
+  }
+}

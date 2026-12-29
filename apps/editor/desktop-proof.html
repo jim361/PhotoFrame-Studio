@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desktop Canvas 경로 비교 · 개발 전용</title>
+    <style>
+      body { margin: 24px auto; max-width: 1100px; padding: 0 20px; font: 15px/1.5 system-ui, sans-serif; color: #202124; background: #f5f5f3; }
+      button, a { font: inherit; margin-right: 16px; } button { padding: 8px 18px; }
+      #status { font-weight: 600; } #summary { white-space: pre-wrap; }
+      textarea { box-sizing: border-box; width: 100%; height: 360px; font: 12px/1.4 Consolas, monospace; }
+      #samples { display: flex; gap: 16px; } figure { margin: 12px 0; width: 48%; }
+      canvas { display: block; max-width: 100%; height: auto; background: #ccc; }
+    </style>
+  </head>
+  <body>
+    <h1>Desktop Canvas 경로 비교</h1>
+    <p>개발 전용 QA입니다. 불투명 합성 RGBA 3종 × 프레임 3종 × 긴 변 2종 × 클리핑 2종을 실제 Canvas에서 비교합니다. 원본 사진이나 제품 WASM을 변경하지 않습니다.</p>
+    <p>각 조건과 경로를 1회 예열하고 3회 측정합니다. 이전 경로는 PNG 인코드·Image 디코드·중립 PixelClient, 새 경로는 composeNativeFrame입니다. 시간에는 검증용 픽셀 읽기·해시·JSON 생성이 포함되지 않습니다.</p>
+    <button id="run" type="button">전체 검사 실행</button>
+    <button id="diagnose" type="button">불일치 단계 진단</button>
+    <a id="download" hidden>결과 JSON 다운로드</a>
+    <p id="status" role="status">준비 중</p>
+    <pre id="summary" aria-label="검사 요약"></pre>
+    <div id="samples"><figure><figcaption>이전 PNG 경로 · 마지막 조건</figcaption><canvas id="old-sample"></canvas></figure><figure><figcaption>새 직접 합성 경로 · 마지막 조건</figcaption><canvas id="new-sample"></canvas></figure></div>
+    <label for="result">전체 결과 JSON</label>
+    <textarea id="result" readonly spellcheck="false"></textarea>
+    <script type="module" src="/src/desktopProof.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "scene": "FilmMatch still life | Portra 400 film",
+  "provenance": "https://www.film-match.com/ held-out still life. Public untagged web JPEGs evaluated as display sRGB. Scene shown as real Portra 400 by the publisher. Source RAW, full scan and viewing profile are unspecified. Only the two unobstructed rows are used. Corresponding 24x24 RGB8 patch centers were chosen before reading color differences.",
+  "images": {
+    "reference": {
+      "file": "reference.jpg",
+      "untaggedSpace": "srgb",
+      "url": "https://res.cloudinary.com/dynpnzd14/image/upload/v1795173661/Actual_Portra_1.222.2_pjbiuw.jpg",
+      "sha256": "a71372dbc94047ea1d705f7f2bd285f326cf3fa9f125ff4246cf2841c8f98cac"
+    },
+    "digital": {
+      "file": "photo-frame/neutral.png",
+      "untaggedSpace": "srgb"
+    },
+    "photoframe": {
+      "file": "photo-frame/kodak-portra-400-e4050-v1.png",
+      "untaggedSpace": "srgb"
+    },
+    "web-digital": {
+      "file": "digital.jpg",
+      "untaggedSpace": "srgb",
+      "url": "https://res.cloudinary.com/dynpnzd14/image/upload/v1795173597/Portra_Comparison_v2_Rec709_1.220.1_nlbx4v.jpg",
+      "sha256": "315dc2a11e4dff32863ff30b077e3dee759514b852f6535e0d40cc7df6b2a2c9"
+    },
+    "filmmatch": {
+      "file": "filmmatch.jpg",
+      "untaggedSpace": "srgb",
+      "url": "https://res.cloudinary.com/dynpnzd14/image/upload/v1795173590/Digital_Matched_1.221.1_sciw6d.jpg",
+      "sha256": "d08ce07ecbd195559a5de8f526370f3e2291619debfbf1bf9d739f925e1d170f"
+    }
+  },
+  "patches": [
+    {"id": "dark skin", "boxes": {"digital": [456, 144, 24, 24], "web-digital": [456, 144, 24, 24], "photoframe": [456, 144, 24, 24], "reference": [526, 216, 24, 24], "filmmatch": [456, 142, 24, 24]}},
+    {"id": "light skin", "boxes": {"digital": [654, 144, 24, 24], "web-digital": [654, 144, 24, 24], "photoframe": [654, 144, 24, 24], "reference": [684, 216, 24, 24], "filmmatch": [654, 142, 24, 24]}},
+    {"id": "blue sky", "boxes": {"digital": [856, 144, 24, 24], "web-digital": [856, 144, 24, 24], "photoframe": [856, 144, 24, 24], "reference": [840, 216, 24, 24], "filmmatch": [856, 142, 24, 24]}},
+    {"id": "foliage", "boxes": {"digital": [1053, 144, 24, 24], "web-digital": [1053, 144, 24, 24], "photoframe": [1053, 144, 24, 24], "reference": [1007, 216, 24, 24], "filmmatch": [1053, 142, 24, 24]}},
+    {"id": "blue flower", "boxes": {"digital": [1248, 144, 24, 24], "web-digital": [1248, 144, 24, 24], "photoframe": [1248, 144, 24, 24], "reference": [1163, 216, 24, 24], "filmmatch": [1248, 142, 24, 24]}},
+    {"id": "bluish green", "boxes": {"digital": [1442, 144, 24, 24], "web-digital": [1442, 144, 24, 24], "photoframe": [1442, 144, 24, 24], "reference": [1322, 216, 24, 24], "filmmatch": [1442, 142, 24, 24]}},
+    {"id": "orange", "boxes": {"digital": [456, 331, 24, 24], "web-digital": [456, 331, 24, 24], "photoframe": [456, 331, 24, 24], "reference": [526, 372, 24, 24], "filmmatch": [456, 336, 24, 24]}},
+    {"id": "purplish blue", "boxes": {"digital": [654, 331, 24, 24], "web-digital": [654, 331, 24, 24], "photoframe": [654, 331, 24, 24], "reference": [684, 372, 24, 24], "filmmatch": [654, 336, 24, 24]}},
+    {"id": "moderate red", "boxes": {"digital": [856, 331, 24, 24], "web-digital": [856, 331, 24, 24], "photoframe": [856, 331, 24, 24], "reference": [840, 372, 24, 24], "filmmatch": [856, 336, 24, 24]}},
+    {"id": "purple", "boxes": {"digital": [1053, 331, 24, 24], "web-digital": [1053, 331, 24, 24], "photoframe": [1053, 331, 24, 24], "reference": [1007, 372, 24, 24], "filmmatch": [1053, 336, 24, 24]}},
+    {"id": "yellow green", "boxes": {"digital": [1248, 331, 24, 24], "web-digital": [1248, 331, 24, 24], "photoframe": [1248, 331, 24, 24], "reference": [1163, 372, 24, 24], "filmmatch": [1248, 336, 24, 24]}},
+    {"id": "orange yellow", "boxes": {"digital": [1442, 331, 24, 24], "web-digital": [1442, 331, 24, 24], "photoframe": [1442, 331, 24, 24], "reference": [1322, 372, 24, 24], "filmmatch": [1442, 336, 24, 24]}}
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "buildScope": "0.1.21 Memory QA",
+  "runnerScope": "windows-tauri-webview2-benchmark-folder-product-save",
+  "machine": {
+    "windows": "10.0.26200",
+    "architecture": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+    "logicalCpus": 20,
+    "memoryBytes": 34180526080,
+    "node": "v22.23.2",
+    "webview2": "Edg/158.0.4370.61"
+  },
+  "jpegWorkload": {
+    "inputJpeg": {
+      "width": 6000,
+      "height": 4000,
+      "bytes": 1164244,
+      "sha256": "3d45f19eb9311b39ab2d018600e48f4bc5145d989f405a1695ddf8535fb57b89"
+    },
+    "outputJpeg": {
+      "width": 4096,
+      "height": 3059,
+      "bytes": 998494,
+      "sha256": "b8f8da5d5b24d16f0108cf23f6268a832f422614b15d2ba450bd716250542d5a"
+    },
+    "mp": 24,
+    "size": "4096",
+    "format": "frame-jpeg",
+    "jpegQuality": 95,
+    "look": "kodak-gold-200-e7022-v1",
+    "strength": 100,
+    "frame": "exif-bar",
+    "film": "Spec3 Original Film",
+    "warmup": 3,
+    "runs": 100,
+    "idleMs": 1500,
+    "requestedMemoryIntervalMs": 100,
+    "workerEvidence": true,
+    "captureMetadata": false,
+    "playbook": "single-import-repeated-preview-and-save"
+  },
+  "addedPeakLimitBytes": 536870912,
+  "trialOrder": {
+    "original": [
+      "detach",
+      "combined"
+    ],
+    "repeat": [
+      "combined",
+      "detach"
+    ]
+  },
+  "builds": {
+    "detach": {
+      "exeSha256": "09919f0c4fa39b911f17c90bbe9f7c5a6ecb66eb8052a13f07924853894e5c8c",
+      "original": {
+        "baselineTreePrivateBytes": 267984896,
+        "addedPeakTreePrivateBytes": 398467072,
+        "rendererIdlePrivateBytes": {
+          "firstFiveMedian": 109551616,
+          "lastFiveMedian": 141844480,
+          "lastMinusFirstFiveMedian": 32292864,
+          "lastFortyMedian": 130435072,
+          "lastFortyP95": 149577728,
+          "tenRunMedians": [
+            109869056,
+            129114112,
+            134256640,
+            133087232,
+            136478720,
+            154380288,
+            110364672,
+            118179840,
+            140165120,
+            141371392
+          ]
+        },
+        "exportMs": {
+          "p50": 1721.1,
+          "p95": 1821.8
+        },
+        "memorySampleSpacingMs": {
+          "n": 3898,
+          "p50": 110,
+          "p95": 112
+        },
+        "matchingOutputsIncludingWarmup": 103
+      },
+      "repeat": {
+        "baselineTreePrivateBytes": 261021696,
+        "addedPeakTreePrivateBytes": 405729280,
+        "rendererIdlePrivateBytes": {
+          "firstFiveMedian": 106364928,
+          "lastFiveMedian": 148021248,
+          "lastMinusFirstFiveMedian": 41656320,
+          "lastFortyMedian": 155480064,
+          "lastFortyP95": 174219264,
+          "tenRunMedians": [
+            108017664,
+            128210944,
+            124532736,
+            128086016,
+            139425792,
+            155176960,
+            154593280,
+            156395520,
+            155682816,
+            159252480
+          ]
+        },
+        "exportMs": {
+          "p50": 1699.3,
+          "p95": 1726
+        },
+        "memorySampleSpacingMs": {
+          "n": 3802,
+          "p50": 110,
+          "p95": 125
+        },
+        "matchingOutputsIncludingWarmup": 103
+      }
+    },
+    "combined": {
+      "exeSha256": "aae0a70851ca53d1a99afa71cf6f3fe932c5c901d8c3d9b99508caeaf1fb8ed8",
+      "original": {
+        "baselineTreePrivateBytes": 260972544,
+        "addedPeakTreePrivateBytes": 394219520,
+        "rendererIdlePrivateBytes": {
+          "firstFiveMedian": 106180608,
+          "lastFiveMedian": 161390592,
+          "lastMinusFirstFiveMedian": 55209984,
+          "lastFortyMedian": 153161728,
+          "lastFortyP95": 169684992,
+          "tenRunMedians": [
+            106921984,
+            120223744,
+            126803968,
+            130732032,
+            134137856,
+            136605696,
+            151724032,
+            153133056,
+            154540032,
+            152786944
+          ]
+        },
+        "exportMs": {
+          "p50": 1706,
+          "p95": 1727.2
+        },
+        "memorySampleSpacingMs": {
+          "n": 3824,
+          "p50": 109,
+          "p95": 125
+        },
+        "matchingOutputsIncludingWarmup": 103
+      },
+      "repeat": {
+        "baselineTreePrivateBytes": 263516160,
+        "addedPeakTreePrivateBytes": 396398592,
+        "rendererIdlePrivateBytes": {
+          "firstFiveMedian": 102871040,
+          "lastFiveMedian": 144183296,
+          "lastMinusFirstFiveMedian": 41312256,
+          "lastFortyMedian": 152465408,
+          "lastFortyP95": 168173568,
+          "tenRunMedians": [
+            106811392,
+            114049024,
+            126009344,
+            135110656,
+            128933888,
+            136116224,
+            153393152,
+            153993216,
+            152147968,
+            154054656
+          ]
+        },
+        "exportMs": {
+          "p50": 1697.6,
+          "p95": 1715.3
+        },
+        "memorySampleSpacingMs": {
+          "n": 3792,
+          "p50": 110,
+          "p95": 125
+        },
+        "matchingOutputsIncludingWarmup": 103
+      }
+    }
+  },
+  "pngCompatibility": {
+    "inputJpeg": {
+      "width": 4000,
+      "height": 3000,
+      "bytes": 705285,
+      "sha256": "0c6a46deb2fb8bbcd03465c8552f27e491c92311a31e9ad0aaee2f69e3bfd4ac"
+    },
+    "outputPng": {
+      "width": 4000,
+      "height": 3320,
+      "bytes": 2578242,
+      "sha256": "8c4f5447772f198fb9a1bf459f48f72658b53db02cb6bcc9f74d81b1c7fb7470"
+    },
+    "frame": "exif-bar",
+    "size": "original",
+    "look": "kodak-gold-200-e7022-v1",
+    "strength": 100,
+    "warmup": 3,
+    "runs": 20,
+    "byBuild": {
+      "detach": {
+        "importLongTasks": 0,
+        "repeatedLongTasks": 0,
+        "exportMs": {
+          "p50": 2188.3,
+          "p95": 2225.7
+        },
+        "matchingPngOutputsIncludingWarmup": 23,
+        "matchingCompatibilityOutputs": 8
+      },
+      "combined": {
+        "importLongTasks": 0,
+        "repeatedLongTasks": 0,
+        "exportMs": {
+          "p50": 2204.3,
+          "p95": 2219.3
+        },
+        "matchingPngOutputsIncludingWarmup": 23,
+        "matchingCompatibilityOutputs": 8
+      }
+    }
+  },
+  "workspaceCompatibility": {
+    "outputGroupsInOrder": [
+      "after",
+      "pngSingle",
+      "batchPng",
+      "batchJpeg",
+      "relinkedV11",
+      "legacyResult"
+    ],
+    "outputSha256InRecordedOrder": [
+      "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288",
+      "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77",
+      "82b1d46db8f47715d375b26a6bc6979466f7941e51e6ccc780000eecca259288",
+      "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77",
+      "120f6e9d0c8e28fe137b5ea109a7c801e5b2cca3458dea1a936318cf83ad9017",
+      "9146af2a021dd9f23afa9b69c0d861a684f4a01bfe6a138246d9e8f041768697",
+      "68947c3fe83d8571907fadc9e217a27c179d9ec8f5c7d4f6d7a7005c81addd77",
+      "c323e12212b9adb94bc9140c2ac94b1f640e482eeea5b8afaffccec0c1a11df3"
+    ]
+  },
+  "selectedQaInstall": {
+    "build": "combined",
+    "exeSha256": "aae0a70851ca53d1a99afa71cf6f3fe932c5c901d8c3d9b99508caeaf1fb8ed8",
+    "matchingCatalogPngOutputs": 46,
+    "matchingRestoredPngOutputs": 3,
+    "independentlyDecodedJpegOutputs": 100,
+    "jpegDecoder": "Windows GDI+"
+  }
+}
