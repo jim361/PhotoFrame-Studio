@@ -279,6 +279,9 @@ test('option ranges, direct-input limits and automatic source labels are explici
   assert.equal(control(ui, '카메라 표시 이름').props.value, metadata.camera);
   assert.ok(ui.html.includes('EXIF 자동 입력'));
   assert.equal(control(ui, '작가명').props.placeholder, '예: 김하늘');
+  const customFooter = render({ ...edit, frameDesign: { ...edit.frameDesign, footerLayout: {} } });
+  assert.equal(control(customFooter, '아이디').props.placeholder, '예: photo_id');
+  assert.equal(control(customFooter, '아이디').props.value, edit.frameDesign!.author);
   assert.equal(control(render({ ...edit, frameDesign: { logo: 'none' } }), '표시할 로고').props.value, 'none');
   assert.equal(render({ ...edit, frameDesign: { logo: 'none' } }).elements.some(node => node.props['aria-label'] === '로고 크기'), false);
 });

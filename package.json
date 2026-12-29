@@ -1,7 +1,7 @@
 {
   "name": "photoframe-studio",
   "private": true,
-  "version": "0.1.89",
+  "version": "1.0.0",
   "workspaces": [
     "apps/editor"
   ],

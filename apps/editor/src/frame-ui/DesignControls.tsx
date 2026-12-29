@@ -224,7 +224,7 @@ export function DesignControls({ edit, update, metadata, photoSize, measuredBloc
   const authorField = <div>
     <label className="caption-label" htmlFor={`${id}-author`}>{customFooter ? '아이디' : '작가명'}
       <input {...author.input} id={`${id}-author`} type="text" aria-label={customFooter ? '아이디' : '작가명'}
-        placeholder={customFooter ? '예: Y_Stone02' : '예: 김하늘'} aria-describedby={author.error ? `${id}-author-error` : undefined} />
+        placeholder={customFooter ? '예: photo_id' : '예: 김하늘'} aria-describedby={author.error ? `${id}-author-error` : undefined} />
     </label>
     {author.error && <p className="frame-warning" role="status" id={`${id}-author-error`}>{author.error}</p>}
     {author.recover && <button className="frame-action" type="button" onClick={author.recover}>작가명의 제어 문자 제거</button>}

@@ -1,6 +1,6 @@
 # 개발 범위와 검증 과제
 
-[Windows 편집기](PRODUCT_SCOPE.md)에서 사진 보정과 필름 스캔 정리, 촬영 정보가 포함된 프레임 출력을 지원합니다. [0.1.89 확인 결과](WINDOWS_DESKTOP.md)와 [빌드 안내](RELEASE_BASELINE.md)를 참조하세요.
+[Windows 편집기](PRODUCT_SCOPE.md)에서 사진 보정과 필름 스캔 정리, 촬영 정보가 포함된 프레임 출력을 지원합니다. [1.0.0 후보 확인 결과](WINDOWS_DESKTOP.md)와 [빌드 안내](RELEASE_BASELINE.md)를 참조하세요.
 
 - **사용자 로고** · 다른 PC에서 작업을 열면 등록한 로고 파일이 필요합니다. [폴더와 이름 규칙](LOGOS.md)
 - **배포** · 서명과 새 Windows 환경에서의 설치 및 업데이트 확인이 남아 있습니다.

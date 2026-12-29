@@ -1,6 +1,6 @@
 [package]
 name = "photoframe-studio-desktop"
-version = "0.1.89"
+version = "1.0.0"
 description = "PhotoFrame Studio Windows preview"
 edition = "2024"
 rust-version = "1.95"

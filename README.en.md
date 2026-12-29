@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md">한국어</a> &nbsp;·&nbsp; <strong>English</strong> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 
-# PhotoFrame Studio
+# PhotoFrame Studio 1.0.0
 
 A Windows photo editor for fine-tuning film scans and digital photos, then framing them with camera and film details.
 
@@ -11,7 +11,7 @@ A Windows photo editor for fine-tuning film scans and digital photos, then frami
 </p>
 <p align="center"><strong>Tokyo on film</strong> &nbsp; / &nbsp; Magazine cover · Info bar · Vertical band</p>
 
-[Build for Windows](docs/RELEASE_BASELINE.md) · [Frame layout code](apps/editor/src/frame-ui/solverCanvas.ts) · [Test results](docs/WINDOWS_DESKTOP.md)
+[Build for Windows](docs/RELEASE_BASELINE.md) · [Frame layout code](apps/editor/src/frame-ui/solverCanvas.ts) · [Test results](docs/WINDOWS_DESKTOP.md) · [PhotoFrame Web (planned URL)](https://jim361.github.io/PhotoFrame-Web/)
 
 ## A few favorites from several rolls
 

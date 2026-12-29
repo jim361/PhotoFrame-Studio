@@ -1,4 +1,4 @@
-# PhotoFrame Studio 0.1.89
+# PhotoFrame Studio 1.0.0
 
 Windows x64에서 사진을 정리하고 촬영 정보를 담은 프레임을 만드는 앱입니다.
 

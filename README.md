@@ -1,6 +1,6 @@
 <p align="right"><strong>한국어</strong> &nbsp;·&nbsp; <a href="README.en.md">English</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a></p>
 
-# PhotoFrame Studio
+# PhotoFrame Studio 1.0.0
 
 필름 스캔과 디지털 사진을 다듬고, 프레임에 촬영 정보를 담는 Windows 사진 편집기
 
@@ -11,7 +11,7 @@
 </p>
 <p align="center"><strong>Tokyo on film</strong> &nbsp; / &nbsp; 잡지 표지 · 정보 바 · 세로 띠지</p>
 
-[Windows 빌드](docs/RELEASE_BASELINE.md) · [프레임 배치 코드](apps/editor/src/frame-ui/solverCanvas.ts) · [검증 기록](docs/WINDOWS_DESKTOP.md)
+[Windows 빌드](docs/RELEASE_BASELINE.md) · [프레임 배치 코드](apps/editor/src/frame-ui/solverCanvas.ts) · [검증 기록](docs/WINDOWS_DESKTOP.md) · [PhotoFrame Web 공개 예정 주소](https://jim361.github.io/PhotoFrame-Web/)
 
 ## 여러 롤에서 고른 사진을 정리하는 방법
 
