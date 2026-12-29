@@ -1,6 +1,6 @@
 # Windows x64 빌드 · 1.0.0
 
-PhotoFrame Studio와 [PhotoFrame Web](https://jim361.github.io/PhotoFrame-Web/)은 1.0.0 동시 공개를 준비 중입니다. 공개 예정 저장소는 각각 `PhotoFrame-Studio`와 `PhotoFrame-Web`입니다. 이 문서는 Windows 앱 빌드와 배포 파일만 다룹니다.
+[PhotoFrame Studio 1.0.0](https://github.com/jim361/PhotoFrame-Studio/releases/tag/release-1.0.0)의 Windows 빌드와 배포 파일을 다룹니다. 프레임 편집은 [PhotoFrame Web](https://jim361.github.io/PhotoFrame-Web/)에서도 사용할 수 있습니다.
 
 저장소 루트에서 PowerShell 7로 실행합니다. Node.js 22.23.2, npm 10, Windows용 Rust 1.95.0 MSVC, Visual Studio C++ x64 도구와 Windows SDK를 기준으로 합니다. 데스크톱 앱을 실행하려면 WebView2 Runtime이 필요합니다.
 
@@ -38,8 +38,8 @@ npm run desktop:build
 
 ## 배포 파일 확인
 
-- `PhotoFrame-Studio-1.0.0-x64-setup.exe`는 NSIS가 만든 `PhotoFrame Studio_1.0.0_x64-setup.exe`의 파일명만 바꾼 Windows x64 설치 파일입니다. 현재 사용자용이며 WebView2 Runtime이 없으면 설치 중 다운로드가 필요할 수 있습니다.
-- `PhotoFrame-Studio-1.0.0-source.zip`은 같은 후보 커밋에서 `git archive`로 만든 소스입니다. 네이티브 실행 파일과 빌드 도구는 포함하지 않습니다.
+- `PhotoFrame-Studio-1.0.0-x64-setup.exe`는 NSIS가 만든 `PhotoFrame Studio_1.0.0_x64-setup.exe`의 파일명만 바꾼 Windows x64 설치 파일입니다. 이 설치 파일은 미서명이며 현재 사용자용입니다. WebView2 Runtime이 없으면 설치 중 다운로드가 필요할 수 있습니다.
+- `PhotoFrame-Studio-1.0.0-source.zip`은 `release-1.0.0` 태그에서 `git archive`로 만든 소스입니다. 네이티브 실행 파일과 빌드 도구는 포함하지 않습니다.
 - 배포 폴더에서 다음 명령으로 두 파일의 SHA-256을 `SHA256SUMS.txt`와 대조할 수 있습니다. 서명 등으로 파일 내용이 바뀌면 체크섬도 새로 생성합니다.
 
 ```powershell

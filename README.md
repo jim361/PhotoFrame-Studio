@@ -11,7 +11,7 @@
 </p>
 <p align="center"><strong>Tokyo on film</strong> &nbsp; / &nbsp; 잡지 표지 · 정보 바 · 세로 띠지</p>
 
-[Windows 빌드](docs/RELEASE_BASELINE.md) · [프레임 배치 코드](apps/editor/src/frame-ui/solverCanvas.ts) · [검증 기록](docs/WINDOWS_DESKTOP.md) · [PhotoFrame Web 공개 예정 주소](https://jim361.github.io/PhotoFrame-Web/)
+**[Windows x64 설치 파일 · 미서명](https://github.com/jim361/PhotoFrame-Studio/releases/download/release-1.0.0/PhotoFrame-Studio-1.0.0-x64-setup.exe)** · [PhotoFrame Web](https://jim361.github.io/PhotoFrame-Web/) · [프레임 배치 코드](apps/editor/src/frame-ui/solverCanvas.ts) · [검증 기록](docs/WINDOWS_DESKTOP.md)
 
 ## 여러 롤에서 고른 사진을 정리하는 방법
 

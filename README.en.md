@@ -11,7 +11,7 @@ A Windows photo editor for fine-tuning film scans and digital photos, then frami
 </p>
 <p align="center"><strong>Tokyo on film</strong> &nbsp; / &nbsp; Magazine cover · Info bar · Vertical band</p>
 
-[Build for Windows](docs/RELEASE_BASELINE.md) · [Frame layout code](apps/editor/src/frame-ui/solverCanvas.ts) · [Test results](docs/WINDOWS_DESKTOP.md) · [PhotoFrame Web (planned URL)](https://jim361.github.io/PhotoFrame-Web/)
+**[Windows x64 installer · unsigned](https://github.com/jim361/PhotoFrame-Studio/releases/download/release-1.0.0/PhotoFrame-Studio-1.0.0-x64-setup.exe)** · [PhotoFrame Web](https://jim361.github.io/PhotoFrame-Web/) · [Frame layout code](apps/editor/src/frame-ui/solverCanvas.ts) · [Test results](docs/WINDOWS_DESKTOP.md)
 
 ## A few favorites from several rolls
 
