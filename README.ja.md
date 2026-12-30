@@ -11,7 +11,7 @@
 </p>
 <p align="center"><strong>Tokyo on film</strong> &nbsp; / &nbsp; 雑誌の表紙・情報バー・縦帯</p>
 
-**[Windows x64 インストーラー · 署名なし](https://github.com/jim361/PhotoFrame-Studio/releases/download/release-1.0.0/PhotoFrame-Studio-1.0.0-x64-setup.exe)** · [フレーム配置の実装](apps/editor/src/frame-ui/solverCanvas.ts) · [検証記録](docs/WINDOWS_DESKTOP.md)
+**[Windows x64 インストーラー · 署名なし](https://github.com/jim361/PhotoFrame-Studio/releases/download/release-1.0.0/PhotoFrame-Studio-1.0.0-x64-setup.exe)** · [ブラウザでフレームを編集](https://jim361.github.io/PhotoFrame-Web/ "PhotoFrame Web") · [フレーム配置の実装](apps/editor/src/frame-ui/solverCanvas.ts) · [検証記録](docs/WINDOWS_DESKTOP.md)
 
 ## 数本のフィルムから選んだ写真をまとめて仕上げる
 
