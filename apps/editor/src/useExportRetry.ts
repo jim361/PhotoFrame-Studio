@@ -17,7 +17,7 @@ function stillCurrent(now:Photo, then:Original) {
 // Compare the immutable workspace objects, never the rendered snapshot: the latter
 // can include an export-only outer matte and deliberately has no edit history.
 export function trackRetry(workspace: string, photos: Photo[], data: ExportRetry): Pending {
-  const ids = new Set(data.jobs.map(job => job.id));
+  const ids = new Set(data.jobs.filter(job => job.status !== 'saved').map(job => job.id));
   // Never keep the potentially large undo stack alive for an unfinished batch.
   const originals = new Map<string,Original>();
   for (const {history: _history, ...photo} of photos) {
@@ -32,10 +32,12 @@ export function checkRetry(previous: Pending | null, workspace: string, photos: 
   const {data,originals} = previous;
   let excluded = data.excluded ?? 0;
   const jobs = data.jobs.filter(job => {
+    // A committed result is a receipt, even if its source is later edited or removed.
+    if (job.status === 'saved') return true;
     const now = current.get(job.id);
     const then = originals.get(job.id);
     if (now && then && stillCurrent(now,then)) return true;
-    if (job.status !== 'saved') excluded++;
+    excluded++;
     return false;
   });
   if (!jobs.some(job => job.status !== 'saved')) return null;

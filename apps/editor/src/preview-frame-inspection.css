@@ -1,19 +1,4 @@
-.preview-frame-detail {
-  width: min(calc(100% - 32px), 760px);
-  max-height: clamp(88px, 16vh, 140px);
-  flex-shrink: 0;
-  align-self: center;
-  margin: 4px 0 8px;
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  background: #171717;
-  border: 1px solid #414141;
-  border-radius: 4px;
-}
-
-.preview-frame-detail canvas { display: block; height: auto; }
-.preview-frame-detail > span { display: block; padding: 8px 12px; color: var(--muted); font-size: 12px; }
+@import './preview-frame-zoom.css';
 
 .preview-frame-views {
   display: inline-flex;
@@ -43,6 +28,6 @@
   background: var(--pressed);
 }
 
-.preview .preview-frame-detail:focus-visible,
+.preview .preview-frame-scale button:focus-visible,
 .preview .preview-frame-views button:focus-visible,
 .preview .preview-frame-detail-toggle:focus-visible { outline-color: var(--accent); }

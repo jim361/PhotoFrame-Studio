@@ -116,7 +116,7 @@ test('palette options mount only for an enabled palette in the text and logo tab
   const areas = [
     ['white', '하단 촬영 정보 여백 안의 팔레트 위치'],
     ['vertical-band', '띠지 안의 팔레트 위치'],
-    ['magazine', '팔레트를 켜면 표지 하단에 여백이 생깁니다. 위치 편집에서'],
+    ['magazine', '팔레트를 켜면 표지 하단에 여백이 생깁니다. 배치 탭에서'],
   ] as const;
   for (const [frame, area] of areas) {
     const before = { ...edit, frame };
@@ -532,13 +532,14 @@ test('name shortcuts change only information and logo, and promise name-only out
   }
 });
 
-test('manual camera without EXIF becomes visible and can later be hidden without losing its value', () => {
+test('manual camera without EXIF stays hidden until shown without losing its value', () => {
   const before: DesignFrameSettings = { frame: 'instax-square', frameWidth: 6, caption: '', frameDesign: { fields: ['date'], logo: 'auto' } };
   const ui = render(before, undefined);
   control(ui, '카메라 표시 이름').props.onChange({ target: { value: '손으로 적은 카메라' } });
   const entered = apply(ui, before);
-  assert.equal(contentApi.frameContent(entered).camera, '손으로 적은 카메라');
-  assert.deepEqual(entered.frameDesign!.fields, ['date', 'camera']);
+  assert.equal(contentApi.frameContent(entered).camera, '');
+  assert.equal(entered.frameDesign?.metadataOverrides?.camera, '손으로 적은 카메라');
+  assert.deepEqual(entered.frameDesign!.fields, ['date']);
   const typed = { ...entered, frameDesign: { ...entered.frameDesign, fields: ['date'] as FrameDesign['fields'] } };
   const hidden = render(typed, undefined);
   assert.ok(hidden.html.includes('입력한 이름은 현재 숨겨져 있습니다'));

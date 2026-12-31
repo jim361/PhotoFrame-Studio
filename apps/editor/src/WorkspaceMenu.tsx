@@ -3,15 +3,31 @@ import { Download, Upload, Copy, X } from 'lucide-react';
 import type { WorkspaceUsage, WorkspaceSummary } from './workspaceStorage';
 import { readWorkspaceCard } from './workspaceStorage';
 import { isDesktop } from './desktopIO';
+import type { Photo } from './editor';
+import { availableExternalLut } from './externalLut.ts';
 
 type Props = {
   photoCount: number; share: () => void;
+  photos?: readonly Photo[];
   capacity?: React.ReactNode;
   listState: 'loading' | 'ready' | 'failed'; listNotice: string; retry: () => void;
   cleanImages?: () => void; usage?: WorkspaceUsage; inspectStorage?: () => void;
   status: string; busy: boolean; hasPhotos: boolean; currentId: string; works: WorkspaceSummary[]; listError: string;
   close: () => void; saveFile: () => void; importFile: () => void; copy: () => void; open: (id: string) => void;
 };
+
+export function BackupLutNotice({ photos }: { photos: readonly Photo[] }) {
+  // Workspace PNG embeds all referenced LUTs, even at zero strength.
+  const missing = photos.flatMap((photo, index) => {
+    const lut = photo.engine === 'lightcraft' && photo.edit.cubeLook;
+    return lut && !availableExternalLut(lut)
+      ? [<li key={photo.id}>{index + 1}번 <bdi>{photo.name}</bdi> · <bdi>{lut.name}</bdi></li>] : [];
+  });
+  return missing.length ? <div className="backup-lut-notice" role="alert">
+    작업 PNG를 백업하려면 룩 탭에서 다음 사진의 색상 변환 파일(LUT)을 다시 연결하세요. 강도가 0%여도 파일이 필요합니다.
+    <ul>{missing}</ul>
+  </div> : null;
+}
 
 function storageSize(bytes: number) {
   if (bytes < 1024) return bytes + ' B';
@@ -78,6 +94,7 @@ export default function WorkspaceMenu(props: Props) {
     <header><h2 id="workspace-menu-title">작업 저장·열기</h2><button className="icon-button" aria-label="작업 메뉴 닫기" disabled={props.busy} onClick={props.close}><X size={20} /></button></header>
     <p className="workspace-save-status" role="status">{props.status}</p>
     <p className="workspace-storage-note">현재 작업 · 원본과 작업용 이미지 합계 4GiB까지<br />{props.capacity}</p>
+    {props.photos && <BackupLutNotice photos={props.photos} />}
     <div className="workspace-file-actions">
       <button disabled={props.busy || !props.hasPhotos} onClick={props.saveFile}><Download size={20} /><span>작업 PNG 저장<small>백업용 · 원본 {props.photoCount}장 전체와 편집값 포함</small></span></button>
       <button disabled={props.busy || !props.hasPhotos} onClick={props.share}><Download size={20} /><span>완성 사진 내보내기<small>공유용 · 작업 파일 없이 저장</small></span></button>

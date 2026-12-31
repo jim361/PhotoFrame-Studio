@@ -19,8 +19,18 @@ const parameters = new Map(nativeSchema.controls.map(s => [s.id, s]));
 type Props = {
   tool: 'compose' | 'develop';
   photo: Extract<Photo, {engine:'lightcraft'}>;
-  onChange: (value: NativeSettings) => void;
+  onChange: (value: NativeSettings) => boolean | void;
 };
+
+export function photoToolChanged(value: NativeSettings, tool: Props['tool']) {
+  if (tool === 'develop') return !!value.dust?.length || value.treatment === 'bw'
+    || Object.keys(value.controls).some(id => activeIds.has(id));
+  const c = value.composition;
+  if (!c) return false;
+  const { x0, y0, x1, y1 } = c.crop;
+  return !!(c.rotation || c.flipX || c.flipY || c.angle || c.perspective?.horizontal || c.perspective?.vertical
+    || x0 || y0 || x1 !== 1 || y1 !== 1);
+}
 
 export function LightCraftPanel({ tool, photo, onChange }: Props) {
   const value = photo.edit.native;
@@ -37,7 +47,7 @@ export function LightCraftPanel({ tool, photo, onChange }: Props) {
       onChange(clean);
     }
     return <div className="lc-controls lc-geometry">
-      <div className="lc-row"><b>사진 영역</b>
+      <div className="lc-row"><b>사진 영역{photoToolChanged(value, tool) && <span role="img" aria-label="구도 변경됨"> · 변경됨</span>}</b>
         <button type="button" disabled={!value.composition} onClick={clearComposition}>구도 초기화</button>
       </div>
       <CropTool photo={photo} onChange={onChange} />
@@ -56,12 +66,15 @@ export function LightCraftPanel({ tool, photo, onChange }: Props) {
   return <div className="lc-controls">
     <div className="lc-row">
       <button type="button" aria-pressed={bw} onClick={() => onChange({ ...value, version: atLeastV2(value), treatment: bw ? 'color' : 'bw' })}>흑백</button>
-      <button type="button" disabled={!changed && !bw} aria-label="이 패널의 사진 보정 초기화" onClick={clearDevelop}>보정 초기화</button>
+      <button type="button" disabled={!changed && !bw} aria-describedby="develop-reset-scope" onClick={clearDevelop}>색·밝기 등 보정값 초기화</button>
     </div>
+    <p className="lc-note" id="develop-reset-scope">흑백과 아래 슬라이더만 초기화합니다. 구도와 먼지·흠집 제거는 유지됩니다.</p>
     <DustTool photo={photo} onChange={onChange} />
     {big && hasSpatial && <p className="lc-note" role="status">현재 보정은 사진 영역 1,200만 화소 이내로 내보낼 수 있습니다.</p>}
     {groups.map(({title, ids}, i) => <details key={title} open={i === 0 || i === 2}>
-      <summary><ChevronDown size={15} />{title}</summary>
+      <summary><ChevronDown size={15} />{title}
+        {ids.some(id => Object.hasOwn(value.controls, id)) && <span role="img" aria-label="변경됨" style={{ color: 'var(--accent)' }}>●</span>}
+      </summary>
       {ids.map(id => {
         const spec = parameters.get(id)!;
         const current = value.controls[id] ?? spec.default;

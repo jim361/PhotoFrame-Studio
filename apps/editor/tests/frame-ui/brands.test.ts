@@ -24,6 +24,9 @@ test('local manufacturer names are stable across refresh, missing files and work
   try {
     assert.equal(resolveBrand('새 카메라', 'A1'), id);
     assert.equal(resolveCaptureBrand(undefined, false, '새 카메라 A1'), id);
+    assert.equal(resolveCaptureBrand(undefined, false, '새 카메라 A1', []), undefined);
+    assert.equal(resolveCaptureBrand(undefined, false, '새 카메라 A1', ['lens']), undefined);
+    assert.equal(resolveCaptureBrand(undefined, false, '새 카메라 A1', ['camera']), id);
     assert.equal(resolveBrand('새 카메라들'), undefined);
     assert.equal(missingLogo(id), undefined);
   } finally { replaceBrands([]); }

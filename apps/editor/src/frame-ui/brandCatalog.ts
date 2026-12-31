@@ -89,7 +89,9 @@ export function resolveBrand(make?: string, model?: string): BrandId | undefined
   return id;
 }
 
-export function resolveCaptureBrand(metadata?: CaptureMetadata, accepted = false, manualCamera?: string): BrandId | undefined {
+export function resolveCaptureBrand(metadata?: CaptureMetadata, accepted = false, manualCamera?: string, fields?: readonly string[]): BrandId | undefined {
+  // Explicitly hidden camera information must not disclose the brand through an automatic logo.
+  if (fields && !fields.includes('camera')) return undefined;
   if (manualCamera) {
     const value = normal(manualCamera);
     const local = brandCatalog.filter(brand => brand.id.startsWith('local:'))

@@ -118,12 +118,12 @@ test('roll copy sends explicit selections once and drops protected exceptions wh
   toggle(permission(), true);
   assert.equal(target('other').checked, false);
   click(submit());
-  assert.deepEqual(calls, [[['same-a', 'same-b', '250D'], { camera: 'Nikon F5', filmName: '500T' }, true, true]]);
+  assert.deepEqual(calls, [[['same-a', 'same-b', '250D'], { camera: 'Nikon F5', filmName: '500T' }, 'keep', true]]);
 
   toggle(target('other'), true);
   toggle(find({ name: 'capture-batch-overwrite' }), true);
   click(submit());
-  assert.deepEqual(calls[1], [['same-a', 'same-b', '250D', 'other'], { camera: 'Nikon F5', filmName: '500T' }, true, false]);
+  assert.deepEqual(calls[1], [['same-a', 'same-b', '250D', 'other'], { camera: 'Nikon F5', filmName: '500T' }, 'keep', false]);
 });
 
 test('a camera-only preset protects known films in a batch and still applies directly to the current photo', () => {
@@ -145,5 +145,48 @@ test('a camera-only preset protects known films in a batch and still applies dir
   const submit = current({ className: 'primary-button' });
   assert.equal(submit.disabled, false);
   (submit.onClick as () => void)();
-  assert.deepEqual(calls, [[['known'], { camera: 'New camera' }, false, false]]);
+  assert.deepEqual(calls, [[['known'], { camera: 'New camera' }, 'keep', false]]);
+});
+
+test('단일 사진의 기존 프리셋도 날짜·시간을 명시적으로 선택하고 표시 방식을 전달한다', () => {
+  const calls: unknown[] = [];
+  const values = { camera: 'F3', lens: '50mm', filmName: '400', date: '2026-12-31', time: '11:20', iso: 400, author: '작가' };
+  const find = renderDialog({
+    photos: [photo('a')], currentId: 'a', request: { scope: 'current', label: '구형 롤', values },
+    apply: (...args) => calls.push(args), close: () => {},
+  });
+  const field = (value: string) => find({ name: 'capture-batch-field', value });
+  const select = (value: string) => (field(value).onChange as (event: { target: { checked: boolean } }) => void)({ target: { checked: true } });
+  const mode = (value: string) => (find({ name: 'capture-batch-visibility', value }).onChange as () => void)();
+  const submit = () => (find({ className: 'primary-button' }).onClick as () => void)();
+  for (const key of Object.keys(values)) assert.equal(field(key).checked, ['camera', 'lens', 'filmName'].includes(key));
+  select('date');
+  select('author');
+  mode('hide');
+  assert.equal(field('author').checked, false);
+  assert.equal(field('author').disabled, true);
+  submit();
+  mode('show');
+  submit();
+  const applied = { camera: 'F3', lens: '50mm', filmName: '400', date: '2026-12-31' };
+  assert.deepEqual(calls, [[['a'], applied, 'hide', false], [['a'], applied, 'show', false]]);
+});
+
+test('값이 같고 표시만 달라지는 경우에도 변경 장수와 실제 적용 결과가 일치한다', () => {
+  const visible = photo('visible'), hidden = photo('hidden');
+  const values = { camera: 'F3' };
+  visible.edit.frameDesign = { basicCapture: true, fields: ['camera'], metadataOverrides: values };
+  hidden.edit.frameDesign = { basicCapture: true, fields: [], metadataOverrides: values };
+  const photos = [visible, hidden];
+  for (const mode of ['keep', 'show', 'hide'] as const) {
+    const count = selection.captureBatchChangeCount(photos, values, mode, false);
+    assert.equal(count, mode === 'keep' ? 0 : 1);
+    if (!count) continue;
+    const result = applyCaptureBatch(photos, photos.map(item => item.id), values, mode, () => {});
+    assert.equal(result.filter((item, index) => item !== photos[index]).length, count);
+    for (const item of result) {
+      assert.deepEqual(item.edit.frameDesign?.fields, mode === 'hide' ? [] : ['camera']);
+      assert.deepEqual(item.edit.frameDesign?.metadataOverrides, values);
+    }
+  }
 });

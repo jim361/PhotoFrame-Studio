@@ -20,7 +20,7 @@ const tick = () => new Promise<void>(resolve => setImmediate(resolve));
 const photo = (id: string, engine: 'lightcraft' | 'canvas') => ({ id, engine, name: `${id}.jpg`, src: `blob:${id}`,
   original: { src: `blob:${id}-original` }, edit: { frame: 'exif-bar', caption: `문구 ${id}` }, metadata: { camera: `카메라 ${id}` } });
 
-function fixture(issues: ReadonlyMap<string, ExportIssue> = new Map()) {
+function fixture(issues: ReadonlyMap<string, ExportIssue> = new Map(), dimensions?: Map<string, {width: number; height: number}>) {
   const slots: any[] = [], calls: string[] = [], targets = new Map<string, { width: number; height: number; getContext(): unknown }>();
   const nativeJobs: { args: unknown[]; rendered: ReturnType<typeof deferred<{canvas: {width: number; height: number}}>> }[] = [];
   const legacyJobs: unknown[][] = [];
@@ -65,7 +65,7 @@ function fixture(issues: ReadonlyMap<string, ExportIssue> = new Map()) {
   vm.compileFunction(code, ['require', 'exports'])((id: string) => { assert.ok(id in deps, id); return deps[id]; }, api);
   const draw = (photos: ReturnType<typeof photo>[], maxEdge: number) => {
     cursor = 0; scheduled = [];
-    return api.default({ photos, issues, maxEdge, signal: controller.signal, pendingRender });
+    return api.default({ photos, issues, dimensions, maxEdge, signal: controller.signal, pendingRender });
   };
   function change(photos: ReturnType<typeof photo>[], maxEdge: number) {
     const tree = draw(photos, maxEdge);
@@ -92,6 +92,27 @@ function fixture(issues: ReadonlyMap<string, ExportIssue> = new Map()) {
   return { change, controller, pendingRender, targets, calls, nativeJobs, legacyJobs, legacyCanvas, zoomTarget, focus,
     pauseLegacy: (gate: typeof legacyGate) => { legacyGate = gate; } };
 }
+
+test('출력 미리보기 100%에서는 실제 규격을 요청하고 큰 인쇄물은 축소본으로 표시한다', async () => {
+  for (const [width, edge, label] of [[1600,1600,'100%'], [12000,4096,'축소본 100%']] as const) {
+    const ui = fixture(new Map(), new Map([['info', {width, height:800}]]));
+    const photos = [photo('info', 'lightcraft')];
+    const {grid} = ui.change(photos, 16384); await tick();
+    ui.nativeJobs[0].rendered.resolve({canvas:{width:224, height:112}}); await tick();
+    grid.props.children[0].props.children.props.onClick({currentTarget:{isConnected:true, focus() {}}});
+    ui.change(photos,16384); await tick();
+    ui.nativeJobs[1].rendered.resolve({canvas:{width:1024, height:512}}); await tick();
+    const {zoom} = ui.change(photos,16384);
+    const scale = zoom.props.children[0].props.children[1].props.children[0];
+    assert.equal(scale.props.children, label);
+    scale.props.onClick();
+    ui.change(photos,16384); await tick();
+    assert.deepEqual(ui.nativeJobs[2].args.slice(3), [edge, edge, false, edge]);
+    ui.nativeJobs[2].rendered.resolve({canvas:{width:edge, height:800}}); await tick();
+    assert.equal(ui.zoomTarget.width,edge);
+    ui.controller.abort();
+  }
+});
 
 test('frame previews render real edit inputs sequentially, honor the selected edge and release temporary canvases', async () => {
   const ui = fixture(new Map([['print', { reason: '지정한 mm·DPI 규격보다 출력 긴 변이 작습니다.', example: '예: 원본 크기를 선택하세요.' }]]));

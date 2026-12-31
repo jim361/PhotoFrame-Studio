@@ -15,13 +15,17 @@ export const exportPixelLimit = (format: ExportFormat) => isFrameExport(format) 
 export const usesLookForPhotoJpeg = (photo: Photo) =>
   photo.engine === 'lightcraft' && Boolean(photo.edit.filmLook?.strength || photo.edit.cubeLook?.strength);
 export type ExportSettings = { format: ExportFormat; maxEdge?: number; quality: number; metadataPolicy?: 'omit' | 'original-capture' };
-export type ExportResult = { name: string; width: number; height: number; bytes: number };
+export type ExportResult = {
+  name: string; width: number; height: number; bytes: number;
+  // A display label and save round only. Folder grants stay with the desktop host.
+  folder?: { name: string; round: number };
+};
 export function exceedsImportLimits({ name, width, height, bytes }: ExportResult) {
   if (/\.tiff?$/i.test(name)) return bytes > maxLegacySourceBytes || width * height > 12_000_000;
   return bytes > maxSourceBytes || !fitsNativePhotoSize(width, height);
 }
 export type ExportJob = {
-  id: string; photo: Photo; filename: string;
+  id: string; photo: Photo; filename: string; sequence?: number;
   status: 'pending' | 'rendering' | 'saving' | 'saved' | 'failed' | 'cancelled' | 'held';
   result?: ExportResult; error?: string;
 };
@@ -40,7 +44,7 @@ export function validateExportSettings(value: ExportSettings): ExportSettings {
   return { ...value };
 }
 
-export function createExportJobs(photos: Photo[], settings: ExportSettings): ExportJob[] {
+export function createExportJobs(photos: Photo[], settings: ExportSettings, previous: readonly ExportJob[] = []): ExportJob[] {
   validateExportSettings(settings);
   if (!photos.length || photos.length > workspaceLimits.photos || new Set(photos.map(p => p.id)).size !== photos.length)
     throw new Error(`서로 다른 사진 1~${workspaceLimits.photos}장을 선택해 주세요.`);
@@ -49,14 +53,25 @@ export function createExportJobs(photos: Photo[], settings: ExportSettings): Exp
   if ((!isFrameExport(format) || frame16) && photos.some(p => p.engine !== 'lightcraft'))
     throw new Error(frame16 ? '16비트 프레임 출력은 정밀 사진에서 사용할 수 있습니다.' : '사진 전용 JPEG·16비트 출력은 정밀 사진에서 사용할 수 있습니다.');
   const extension = format === 'jpeg' || format === 'frame-jpeg' ? 'jpg' : format === 'tiff16' || format === 'frame-tiff16' ? 'tif' : 'png';
-  return photos.map((source, index) => {
+  const sources = new Map(photos.map(photo => [photo.id, photo]));
+  const unfinished = previous.filter(job => job.status !== 'saved');
+  if (previous.length && (unfinished.length !== sources.size || unfinished.some(job => !sources.has(job.id))))
+    throw new Error('미완료 사진이 변경되었습니다. 내보내기 창을 다시 열어 주세요.');
+  function prepare(source: Photo, sequence: number): ExportJob {
+    if (!Number.isInteger(sequence) || sequence < 1 || sequence > workspaceLimits.photos)
+      throw new Error('기존 출력 번호를 확인할 수 없습니다. 새로 내보내 주세요.');
     const photo = snapshotPhotoForRender(source);
     // A fixed numeric prefix also avoids Windows device names and duplicate source names.
     const stem = Array.from(photo.name.replace(/\.[^.]+$/, '').replace(/[\x00-\x1f\x7f<>:"/\\|?*]/g, '-')).slice(0, 100).join('').trim().replace(/[. ]+$/, '') || '사진';
     const frameName = photo.edit.frame === 'none' ? '프레임 없음' : frameNames[photo.edit.frame];
     const variant = isFrameExport(format) && frameName ? frameName + (frame16 ? '-16bit' : '') : format;
-    return { id: photo.id, photo, filename: `${String(index + 1).padStart(2, '0')}-${stem}-${variant}.${extension}`, status: 'pending' };
-  });
+    return { id: photo.id, photo, sequence, filename: `${String(sequence).padStart(2, '0')}-${stem}-${variant}.${extension}`, status: 'pending' };
+  }
+  // Filtering edited photos or changing the workspace order must never renumber the batch.
+  return previous.length
+    ? previous.map(job => job.status === 'saved' ? job
+      : prepare(sources.get(job.id)!, job.sequence ?? Number(/^(\d+)-/.exec(job.filename)?.[1])))
+    : photos.map((photo, index) => prepare(photo, index + 1));
 }
 
 export const exportCancelled = () => new DOMException('출력을 취소했습니다.', 'AbortError');

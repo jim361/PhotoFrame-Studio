@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { dialogKeyDown, useDialogHistory } from './useDialogHistory';
+import { useDraftClose } from './DraftCloseDialog';
 import { createPortal } from 'react-dom';
 import { Check, ChevronRight, Crop, RotateCcw, ScanLine, Ruler, X } from 'lucide-react';
 import { compositionOf, cropToRatio, orientedSize, validNativeCrop, withAngle, withComposition } from './nativeComposition';
@@ -67,6 +68,11 @@ function CropDialog({photo, onChange, close}: Props & {close: () => void}) {
   const different = angle !== (compositionOf(initial).angle ?? 0)
     || (Object.keys(c.crop) as (keyof typeof c.crop)[]).some(k => Math.abs(c.crop[k] - compositionOf(initial).crop[k]) > 1e-12);
   const canLevel = Math.min(size.width, size.height) > 1;
+  const { requestClose, confirmation } = useDraftClose(different, {
+    title: '자르기와 수평 변경을 적용할까요?',
+    description: '버리면 이 창에서 바꾼 구도만 사라집니다.',
+    busy, close, apply,
+  });
 
   useLayoutEffect(() => {
     const el = dialog.current!, box = stage.current!;
@@ -255,10 +261,17 @@ function CropDialog({photo, onChange, close}: Props & {close: () => void}) {
       if (line) { changeMode(); return; }
       history.move(direction);
       setNotice('');
-    })} onCancel={e => { e.preventDefault(); if (line) changeMode(); else close(); }}>
+    })} onCancel={e => {
+      e.preventDefault();
+      if (line || drag.current) {
+        drag.current = null;
+        setDragPreview(undefined);
+        changeMode();
+      } else requestClose();
+    }}>
     <header>
       <Crop size={17}/><h2 id="crop-title">자르기와 수평</h2><span>{original.name}</span>
-      <button type="button" aria-label="구도 편집 닫기" onClick={close}><X size={17}/></button>
+      <button type="button" aria-label="구도 편집 닫기" onClick={requestClose}><X size={17}/></button>
     </header>
     <div className="crop-work">
       <div className="crop-stage" ref={stage}>
@@ -323,8 +336,9 @@ function CropDialog({photo, onChange, close}: Props & {close: () => void}) {
     <footer>
       <button type="button" disabled={!ready || busy} onClick={() => selectCrop(initial, '자유')}>
         <RotateCcw size={14}/>편집 전으로</button>
-      <button type="button" onClick={close}>취소</button>
+      <button type="button" onClick={requestClose}>취소</button>
       <button type="button" className="crop-apply" disabled={!ready || busy || !different} onClick={apply}><Check size={15}/>적용</button>
     </footer>
+    {confirmation}
   </dialog>;
 }

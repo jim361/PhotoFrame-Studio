@@ -14,6 +14,7 @@ import * as externalLut from '../src/externalLut.ts';
 import * as catalog from '../src/filmCatalog.ts';
 import * as lookFavorites from '../src/lookFavorites.ts';
 import * as geometry from '../src/geometry.ts';
+import * as dialogHistory from '../src/useDialogHistory.ts';
 
 type Panel = typeof import('../src/Controls').default;
 type Props = React.ComponentProps<Panel>;
@@ -34,7 +35,8 @@ function load<T>(file: string, imports: Record<string, unknown>): T {
 }
 const { default: Controls, LookControls } = load<typeof import('../src/Controls')>('Controls', {
   'lucide-react': new Proxy({}, { get: () => noop }),
-  './LightCraftPanel': { LightCraftPanel: noop }, './FrameControls': { FrameControls: noop }, './pixelViewport': { detailSize: () => ({ width: 120, height: 80 }) },
+  './LightCraftPanel': { LightCraftPanel: noop, photoToolChanged: (...args: Parameters<typeof photoToolChanged>) => photoToolChanged(...args) },
+  './FrameControls': { FrameControls: noop }, './pixelViewport': { detailSize: () => ({ width: 120, height: 80 }) },
   './filmLook.ts': look, './externalLut.ts': externalLut, './filmCatalog.ts': catalog,
   './lookFavorites.ts': lookFavorites,
 });
@@ -66,7 +68,7 @@ function mountProbe(t: TestContext, Probe: () => React.ReactElement | null) {
 
 import * as native from '../src/nativeSettings.ts';
 import * as compose from '../src/nativeComposition.ts';
-const { LightCraftPanel } = load<typeof import('../src/LightCraftPanel')>('LightCraftPanel', {
+const { LightCraftPanel, photoToolChanged } = load<typeof import('../src/LightCraftPanel')>('LightCraftPanel', {
   'lucide-react': new Proxy({}, { get: () => noop }),
   './CropTool': { CropTool: noop },
   './DustTool': { DustTool: noop },
@@ -75,7 +77,7 @@ const { LightCraftPanel } = load<typeof import('../src/LightCraftPanel')>('Light
   './nativeSettings': native, './nativeComposition': compose,
 });
 
-test('LightCraft 도구 여섯 개에서 구도와 보정을 방향키로 열고 프레임으로 복귀한다', t => {
+test('LightCraft 도구 일곱 개에서 구도와 보정을 방향키로 열고 프레임으로 복귀한다', t => {
   const props: Props = {
     photo: { id: 'p', name: 'p', src: 'p', width: 120, height: 80, engine: 'lightcraft',
       edit: { ...initialEdit, native: native.initialNativeSettings() } },
@@ -85,7 +87,7 @@ test('LightCraft 도구 여섯 개에서 구도와 보정을 방향키로 열고
   let tree: Node[] = [];
   const redraw = mountProbe(t, () => { tree = nodes(Controls(props)); return null; });
   const tabs = () => tree.filter(node => node.props.role === 'tab');
-  assert.deepEqual(tabs().map(node => node.props.id), ['tab-compose', 'tab-develop', 'tab-look', 'tab-frame', 'tab-display', 'tab-output']);
+  assert.deepEqual(tabs().map(node => node.props.id), ['tab-compose', 'tab-develop', 'tab-look', 'tab-frame', 'tab-display', 'tab-placement', 'tab-output']);
   const step = (key: string) => tabs().find(n => n.props['aria-selected'])!.props.onKeyDown({ key, preventDefault: noop, stopPropagation: noop });
   step('ArrowUp');
   assert.equal(tree.find(n => n.props.tool)?.props.tool, 'develop');
@@ -96,23 +98,108 @@ test('LightCraft 도구 여섯 개에서 구도와 보정을 방향키로 열고
   assert.equal(props.frameView, 'shape');
 });
 
-test('보정 슬라이더의 설정값이 유효하고 초기화해도 크롭과 패널 밖의 설정은 남는다', () => {
+test('보정 초기화는 흑백과 슬라이더만 지우고 구도·먼지·패널 밖의 설정은 유지한다', () => {
   let value = compose.cropToRatio(native.initialNativeSettings(), 120, 80, 1);
   const crop = value.composition;
+  const dust = [{ x: .25, y: .5, radius: .002 }];
+  assert.equal(photoToolChanged(value, 'compose'), true);
+  assert.equal(photoToolChanged(compose.cropToRatio(value, 120, 80, null), 'compose'), false);
   value = native.setNativeControl(value, 'detail.sharpenRadius', 1.4);
+  assert.equal(photoToolChanged(value, 'develop'), false);
+  value = native.withDust(value, dust);
+  assert.equal(photoToolChanged(value, 'develop'), true);
   const render = () => nodes(LightCraftPanel({ tool: 'develop', onChange: v => { native.serializeNativeSettings(v); value = v; },
     photo: { id: 'p', name: 'p', src: 'p', width: 120, height: 80, engine: 'lightcraft', edit: { ...initialEdit, native: value } } }));
   const sliders = render().filter(n => n.props.type === 'range');
   assert.equal(sliders.length, 20);
+  const reset = () => render().find(n => n.props.children === '색·밝기 등 보정값 초기화')!;
+  assert.equal(reset().props.disabled, true);
+  assert.match(render().find(n => n.props.id === reset().props['aria-describedby'])!.props.children, /구도와 먼지·흠집 제거는 유지/);
+  render().find(n => n.props.children === '흑백')!.props.onClick();
+  assert.equal(value.treatment, 'bw');
+  assert.equal(reset().props.disabled, false);
   for (const slider of sliders) {
     const spec = native.nativeSchema.controls.find(s => 'lc-' + s.id === slider.props.id)!;
     const next = spec.default === spec.max ? spec.min : spec.max;
     render().find(n => n.props.id === slider.props.id)!.props.onChange({target:{value:String(next)}});
     assert.equal(value.controls[spec.id], next);
   }
-  render().find(n => n.props['aria-label'] === '이 패널의 사진 보정 초기화')!.props.onClick();
+  assert.equal(render().filter(n => n.props['aria-label'] === '변경됨').length, 4);
+  reset().props.onClick();
+  assert.equal(value.treatment, undefined);
+  assert.equal(reset().props.disabled, true);
+  assert.deepEqual(value.dust, dust);
   assert.deepEqual(value.controls, {'detail.sharpenRadius': 1.4});
   assert.deepEqual(value.composition, crop);
+});
+
+test('편집 창에서 실제 변경만 확인하고 계속 편집·버리기·적용과 Esc를 구분한다', t => {
+  const { useDraftClose } = load<typeof import('../src/DraftCloseDialog')>('DraftCloseDialog', {
+    react: { ...React, useLayoutEffect: noop, useRef: () => ({current:null}) },
+    './useDialogHistory': dialogHistory, './draft-close.css': {},
+  });
+  let result!: ReturnType<typeof useDraftClose>, history!: ReturnType<typeof dialogHistory.useDialogHistory<number>>;
+  let busy = false;
+  const actions: string[] = [];
+  const redraw = mountProbe(t, () => {
+    history = dialogHistory.useDialogHistory(0);
+    result = useDraftClose(history.current !== 0, {
+      title: '변경 적용', description: '구도', busy,
+      close() { actions.push('닫기'); }, apply() { actions.push('적용'); },
+    });
+    return null;
+  });
+  const request = () => flushSync(result.requestClose);
+  const tree = () => {
+    const confirmation = result.confirmation as Node;
+    return nodes((confirmation.type as React.FunctionComponent<any>)(confirmation.props) as React.ReactNode);
+  };
+  const press = (label: string) => click(tree().find(n => n.props.children === label)!);
+  request();
+  assert.equal(result.confirmation, false);
+  flushSync(() => history.change(1));
+  request();
+  press('계속 편집');
+  assert.equal(result.confirmation, false);
+  assert.equal(history.current, 1);
+  request();
+  let stopped = false;
+  flushSync(() => tree()[0].props.onCancel({ preventDefault: noop, stopPropagation() { stopped = true; } }));
+  assert.equal(stopped, true);
+  assert.equal(result.confirmation, false);
+  flushSync(() => history.move('undo'));
+  request();
+  assert.deepEqual(actions, ['닫기', '닫기']);
+  flushSync(() => history.move('redo'));
+  busy = true;
+  redraw();
+  request();
+  assert.equal(tree().find(n => n.props.children === '적용')!.props.disabled, true);
+  busy = false;
+  redraw();
+  press('적용');
+  assert.equal(result.confirmation, false);
+  assert.equal(history.current, 1, '적용 실패로 창이 남아도 기록을 유지한다');
+  request();
+  press('버리기');
+  assert.deepEqual(actions, ['닫기', '닫기', '적용', '닫기']);
+});
+
+test('후보 목록이 비면 반대쪽 목록의 이름과 남은 수를 안내하고 전환을 허용한다', () => {
+  const { CandidateReview } = load<typeof import('../src/DustCandidates')>('DustCandidates', {
+    'lucide-react': new Proxy({}, { get: () => noop }),
+  });
+  for (const held of [true, false]) {
+    let target = held;
+    const tree = nodes(CandidateReview({ list: [], total: 7, held, sourceLong: 2000, block: '', disabled: false,
+      choose: noop, finish: noop, approve: noop, reject: noop, filter: next => { target = next; } }));
+    assert.match(tree.find(n => n.props.role === 'status')!.props.children,
+      held ? /보류 후보가 없습니다.*일반 목록.*7곳/ : /일반 후보가 없습니다.*보류 목록.*7곳/);
+    const other = tree.find(n => n.props['aria-pressed'] === false)!;
+    assert.equal(other.props.disabled, false);
+    other.props.onClick();
+    assert.equal(target, !held);
+  }
 });
 
 test('편집 탭을 방향키로 순회하며 각 탭이 공통 편집 패널을 가리킨다', t => {
@@ -126,8 +213,8 @@ test('편집 탭을 방향키로 순회하며 각 탭이 공통 편집 패널을
   const tabs = () => tree.filter(node => node.props.role === 'tab');
   const indicator = () => tree.find(node => node.props.role === 'tablist')!.props.style;
   assert.equal(indicator()['--tab-count'], tabs().length);
-  assert.deepEqual(tabs().map(node => node.props['aria-label']), ['필름 룩', '프레임', '표시 내용', '출력']);
-  for (const index of [0, 1, 2, 3, 0]) {
+  assert.deepEqual(tabs().map(node => node.props['aria-label']), ['필름 룩', '프레임', '표시 내용', '배치', '출력']);
+  for (const index of [0, 1, 2, 3, 4, 0]) {
     const panel = tree.find(node => node.props.role === 'tabpanel')!;
     assert.deepEqual(tabs().map(node => node.props.tabIndex), tabs().map((_, i) => i === index ? 0 : -1));
     assert.equal(indicator()['--tab-index'], index);
@@ -143,13 +230,16 @@ test('편집 탭을 방향키로 순회하며 각 탭이 공통 편집 패널을
   assert.equal(section('display')!.props['aria-selected'], true);
   assert.equal(section('content')!.props['aria-pressed'], true);
   assert.equal(indicator()['--tab-index'], 2);
-  section('output')!.props.onClick();
+  section('placement')!.props.onClick();
   assert.equal(section('content'), undefined);
   assert.equal(indicator()['--tab-index'], 3);
+  assert.equal(props.frameView, 'placement');
+  section('output')!.props.onClick();
+  assert.equal(indicator()['--tab-index'], 4);
   section('display')!.props.onClick();
   assert.equal(section('content')!.props['aria-pressed'], true);
   assert.equal(indicator()['--tab-index'], 2);
-  for (const [key, index] of [['End', 3], ['Home', 0], ['ArrowLeft', 3]] as const) {
+  for (const [key, index] of [['End', 4], ['Home', 0], ['ArrowLeft', 4]] as const) {
     tree.find(node => node.props['aria-selected'] === true)!.props.onKeyDown({ key, preventDefault: noop, stopPropagation: noop });
     assert.equal(indicator()['--tab-index'], index);
   }

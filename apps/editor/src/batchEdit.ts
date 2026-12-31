@@ -1,5 +1,5 @@
 import { frameSelectionPatch, hasCaptureValues, missingCaptureValues, patchCaptureValues, validCaptureValues } from './frame-ui/captureValues.ts';
-import type { CaptureValues } from './frame-ui/captureValues';
+import type { CaptureValues, CaptureVisibility } from './frame-ui/captureValues';
 import { curveChannels, curveInputs, hslBands } from './colorDetails.ts';
 import { parseRecipe } from './editRecipe.ts';
 import { emptyHistory, historyBatchHead, recordEdit, travelHistory } from './editHistory.ts';
@@ -14,7 +14,9 @@ import { nativeSchema, parseNativeSettings, serializeNativeSettings } from './na
 import type { NativeSettings } from './nativeSettings';
 import { workspaceLimits } from './workspaceDocument.ts';
 import { designOptions } from './frame-ui/settings.ts';
-import { extractFrameStyle, extractRollStyle, frameStylePatch } from './frame-ui/styleLibrary.ts';
+import { validFrameOutput } from './frame-ui/output.ts';
+import { studioPatch } from './frame-ui/studio.ts';
+import { coverText, extractFrameStyle, extractRollStyle, frameStylePatch } from './frame-ui/styleLibrary.ts';
 import type { FrameStyle } from './frame-ui/styleLibrary';
 
 export type BatchEngine = 'canvas' | 'lightcraft';
@@ -232,13 +234,8 @@ export function applyNativePresetBatch(photos: Photo[], targets: readonly { id: 
   }, preflight);
 }
 
-function frameBatchStylePatch(style: FrameStyle, edit: Photo['edit']) {
-  const placeChanged = style.place !== undefined && style.place !== edit.caption;
-  if (style.roll) {
-    const patch = frameStylePatch(style, edit);
-    const next = { ...edit, ...patch };
-    return !placeChanged && JSON.stringify(extractRollStyle(next)) === JSON.stringify(extractRollStyle(edit)) ? undefined : patch;
-  }
+function styleForTarget(style: FrameStyle, edit: Photo['edit']): FrameStyle {
+  if (style.roll) return style;
   const frameEdit = edit.frameDesign?.frameMemory || edit.frameDesign?.studio || style.studio
     ? { ...edit, ...frameSelectionPatch(edit, style.frame) }
     : { ...edit, frame: style.frame };
@@ -256,17 +253,38 @@ function frameBatchStylePatch(style: FrameStyle, edit: Photo['edit']) {
     if (Object.keys(layout).length) targetStyle.frameLayout = layout;
     else delete targetStyle.frameLayout;
   }
-  const patch = frameStylePatch(targetStyle, edit);
-  const next = { ...edit, ...patch };
-  // Compare extracted styles so layout key order does not create a second undo entry.
-  if (placeChanged || (style.frame === 'instant' && next.frameDesign?.instantFooterHeight !== edit.frameDesign?.instantFooterHeight)
-    || JSON.stringify(extractFrameStyle(next)) !== JSON.stringify(extractFrameStyle(edit))) return patch;
+  return targetStyle;
 }
 
-export function previewFrameBatch(source: Photo, targets: Photo[], includeRoll = false, includePlace = false): Photo[] {
-  const style = includeRoll ? extractRollStyle(source.edit, includePlace) : extractFrameStyle(source.edit, includePlace);
+function prepareFrameBatch(source: Photo, includeRoll: boolean, includePlace: boolean, includeOutput: boolean) {
+  const extract = includeRoll ? extractRollStyle : extractFrameStyle;
+  const style = extract(source.edit, includePlace);
+  const text = includePlace && style.frame === 'magazine' ? coverText(source.edit) : undefined;
+  const output = source.edit.frameOutput;
+  if (includeOutput && output !== undefined && !validFrameOutput(output, false)) {
+    throw new Error('적용할 수 없는 출력 규격입니다.');
+  }
+  return (edit: Photo['edit']) => {
+    const patch = frameStylePatch(styleForTarget(style, edit), edit, includeOutput);
+    if (includeOutput && !includeRoll) patch.frameOutput = output && { ...output };
+    if (text?.caption) patch.caption = text.caption;
+    if (text?.subtitle) {
+      Object.assign(patch, studioPatch({ ...edit, ...patch }, { subtitle: text.subtitle }));
+    }
+    const next = { ...edit, ...patch };
+    // Text and output dimensions are not necessarily part of the extracted style.
+    if (next.caption !== edit.caption
+      || next.frameDesign?.studio?.magazine?.subtitle !== edit.frameDesign?.studio?.magazine?.subtitle
+      || (includeOutput && !includeRoll && JSON.stringify(next.frameOutput) !== JSON.stringify(edit.frameOutput))
+      || (style.frame === 'instant' && next.frameDesign?.instantFooterHeight !== edit.frameDesign?.instantFooterHeight)
+      || JSON.stringify(extract(next)) !== JSON.stringify(extract(edit))) return patch;
+  };
+}
+
+export function previewFrameBatch(source: Photo, targets: Photo[], includeRoll = false, includePlace = false, includeOutput = includeRoll): Photo[] {
+  const patchFor = prepareFrameBatch(source, includeRoll, includePlace, includeOutput);
   return targets.map(photo => {
-    const patch = frameBatchStylePatch(style, photo.edit);
+    const patch = patchFor(photo.edit);
     if (!patch) return photo;
     const preview = { ...photo };
     preview.edit = { ...photo.edit, ...patch };
@@ -275,7 +293,7 @@ export function previewFrameBatch(source: Photo, targets: Photo[], includeRoll =
 }
 
 export function applyCaptureBatch(photos: Photo[], targetIds: readonly string[], values: CaptureValues,
-  show: boolean, preflight: Preflight, fillMissing = false): Photo[] {
+  show: boolean | CaptureVisibility, preflight: Preflight, fillMissing = false): Photo[] {
   if (!validCaptureValues(values) || !hasCaptureValues(values)) throw new Error('적용할 촬영 정보를 선택해 주세요.');
   return applySelectedBatch(photos, targetIds, photo => {
     const changes = fillMissing ? missingCaptureValues(photo.edit, photo.metadata, values) : values;
@@ -293,12 +311,12 @@ export function applyCaptureBatch(photos: Photo[], targetIds: readonly string[],
   }, preflight);
 }
 
-export function applyFrameBatch(photos: Photo[], sourceId: string, targetIds: readonly string[], preflight: Preflight, includeRoll = false, includePlace = false): Photo[] {
+export function applyFrameBatch(photos: Photo[], sourceId: string, targetIds: readonly string[], preflight: Preflight, includeRoll = false, includePlace = false, includeOutput = includeRoll): Photo[] {
   const source = photos.find(photo => photo.id === sourceId);
   if (!source || source.edit.frame === 'none' || targetIds.includes(sourceId)) throw new Error('기준 사진과 다른 사진을 선택해 주세요.');
-  const style = includeRoll ? extractRollStyle(source.edit, includePlace) : extractFrameStyle(source.edit, includePlace);
+  const patchFor = prepareFrameBatch(source, includeRoll, includePlace, includeOutput);
   return applySelectedBatch(photos, targetIds, photo => {
-    const patch = frameBatchStylePatch(style, photo.edit);
+    const patch = patchFor(photo.edit);
     if (!patch) return;
     if (photo.engine === 'lightcraft') {
       const edit = { ...photo.edit, ...patch };

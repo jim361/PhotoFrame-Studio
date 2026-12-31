@@ -100,6 +100,8 @@ export default function ExportDialog(props: Props) {
   const openInitialPreview = useRef(props.initialPhotoIds !== undefined);
   const pendingFramePreview = useRef<Promise<void> | null>(null);
   const [offer, setOffer] = useState(props.retry);
+  const [editingRetry, setEditingRetry] = useState(false);
+  const excluded = useRef<number | undefined>(undefined);
   const snapshots = useRef<ExportJob[]>([]), fixedSettings = useRef<ExportSettings | null>(null);
   const batchIds = props.photos.filter(photo => props.batchPhotoIds?.includes(photo.id)).map(photo => photo.id);
   const summary = props.frameSummary;
@@ -115,19 +117,24 @@ export default function ExportDialog(props: Props) {
   const [folderError, setFolderError] = useState<{ batchId: string; text: string }>();
   const [previewSignal, setPreviewSignal] = useState<AbortSignal>();
   const framed = isFrameExport(format), frame16 = isFrame16Export(format), frameJpeg = format === 'frame-jpeg';
-  const hasCurrent = props.photos.some(photo => photo.id === props.selectedId);
+  const currentPhoto = props.photos.find(photo => photo.id === props.selectedId);
+  const reviewingRetry = !running && !editingRetry && jobs.some(job => job.status !== 'saved');
   const chosen = useMemo<Photo[]>(() => {
+    // Direct retry renders the pinned snapshot. An edited retry starts from the
+    // original workspace values so an export-only matte can be removed again.
+    if (reviewingRetry) return jobs.filter(job => job.status !== 'saved').map(job => job.photo);
     const photos = props.photos.filter(photo => ids.includes(photo.id));
     const ratio = framed ? frameRatios.find(option => option.label === outerRatio) : undefined;
     if (!ratio) return photos;
     const appearance = frameOutputAppearance.read();
     return photos.map(photo => withOuterMatte(photo, ratio, appearance));
-  }, [props.photos, ids, framed, outerRatio]);
+  }, [props.photos, ids, framed, outerRatio, reviewingRetry, jobs]);
   const maxExportEdge = exportEdgeLimit(format);
   const maxEdge = size === 'original' ? undefined : Number(size === 'custom' ? custom : size);
   const validPreviewEdge = maxEdge === undefined || (Number.isInteger(maxEdge) && maxEdge >= 1 && maxEdge <= maxExportEdge);
-  const locked = !!offer || running || jobs.length > 0;
-  const { issues, dimensions, pending: checking } = useExportPreflight(chosen, format, maxEdge, validPreviewEdge && !locked);
+  const selectionLocked = running || jobs.length > 0;
+  const locked = running || (jobs.length > 0 && !editingRetry);
+  const { issues, dimensions, warnings, pending: checking } = useExportPreflight(chosen, format, maxEdge, validPreviewEdge && (!locked || reviewingRetry));
   const blocked = !validPreviewEdge || checking || issues.size > 0;
   const { listImage } = props;
   const proof = !outerRatio && chosen.length === 1 && chosen[0].id === props.selectedId && !previewSignal && !blocked
@@ -182,15 +189,27 @@ export default function ExportDialog(props: Props) {
   function resume() {
     if (!offer || runningRef.current || snapshots.current.length) return;
     hideFramePreviews();
-    release.current = props.pin(offer.jobs.map(job => job.photo));
+    const unfinished = offer.jobs.filter(job => job.status !== 'saved');
+    release.current = props.pin(unfinished.map(job => job.photo));
+    excluded.current = offer.excluded;
     fixedSettings.current = offer.settings;
     configure(offer.settings, offer.outerRatio);
-    setSelection({ scope: 'custom', ids: offer.jobs.map(job => job.id) });
+    setSelection({ scope: 'custom', ids: unfinished.map(job => job.id) });
     publish(offer.jobs);
     setOffer(undefined);
   }
+  function previewOthers() {
+    if (runningRef.current || editingRetry || !fixedSettings.current) return;
+    setOffer({ jobs: snapshots.current, settings: fixedSettings.current, outerRatio, excluded: excluded.current });
+    release.current?.(); release.current = null;
+    fixedSettings.current = null;
+    publish([]); setNotice(undefined);
+    setSelection({ scope: 'current', ids: [props.selectedId] });
+    configure({ format: 'frame-png', maxEdge: 2048, quality: 95 }, '');
+    toggleFramePreviews();
+  }
   async function start() {
-    if (offer || runningRef.current || !props.canStart() || (!snapshots.current.length && blocked)) return;
+    if (offer || runningRef.current || !props.canStart() || blocked || !chosen.length) return;
     const previewSettled = pendingFramePreview.current;
     hideFramePreviews();
     runningRef.current = true; setRunning(true); setCancelling(false); setNotice(undefined); props.busy(true);
@@ -205,13 +224,14 @@ export default function ExportDialog(props: Props) {
           return;
         }
       }
-      const options = fixedSettings.current ?? validateExportSettings({
+      const options = (editingRetry ? null : fixedSettings.current) ?? validateExportSettings({
         format, quality, ...(maxEdge === undefined ? {} : { maxEdge }),
         ...(frame16 && includeCapture ? { metadataPolicy: 'original-capture' } : {}),
       });
-      const current = snapshots.current.length ? snapshots.current : createExportJobs(chosen, options);
+      const current = snapshots.current.length && !editingRetry ? snapshots.current : createExportJobs(chosen, options, snapshots.current);
       const pending = current.filter(job => job.status !== 'saved');
       if (!pending.length) return;
+      const round = 1 + Math.max(0, ...current.map(job => job.result?.folder?.round ?? 0));
       const reusePreview = !snapshots.current.length && current.length === 1;
       if (!reusePreview) props.takeCompactPreview?.();
       if (props.desktop) {
@@ -223,9 +243,9 @@ export default function ExportDialog(props: Props) {
         }
       } else if (pending.length !== 1) throw new Error('여러 사진의 폴더 출력은 Windows 앱에서 사용할 수 있습니다.');
       if (active.current) setNotice(undefined);
-      if (!snapshots.current.length) {
-        release.current = props.pin(current.map(job => job.photo)); fixedSettings.current = options;
-      }
+      if (!snapshots.current.length) release.current = props.pin(current.map(job => job.photo));
+      fixedSettings.current = options;
+      if (active.current) setEditingRetry(false);
       const finished = await executeExportQueue(current, abort.signal, async (job, saving) => {
         const output = await renderExport(job.photo, options, abort.signal, undefined, reusePreview ? props.takeCompactPreview : undefined);
         checkExportCancelled(abort.signal); saving();
@@ -234,10 +254,13 @@ export default function ExportDialog(props: Props) {
           : await saveOutput(output.blob, job.filename, output.kind, props.download);
         if (!saved) throw new DOMException('저장을 취소했습니다.', 'AbortError');
         if (batch) savedInBatch = true;
-        return { name: saved.name, width: output.width, height: output.height, bytes: output.blob.size };
+        return { name: saved.name, width: output.width, height: output.height, bytes: output.blob.size,
+          ...(batch && { folder: { name: batch.name, round } }) };
       }, publish);
-      props.rememberRetry?.(finished.every(job => job.status === 'saved') ? null
-        : { jobs: finished, settings: options, outerRatio });
+      const unfinished = finished.filter(job => job.status !== 'saved');
+      if (active.current && unfinished.length) setSelection({ scope: 'custom', ids: unfinished.map(job => job.id) });
+      props.rememberRetry?.(!unfinished.length ? null
+        : { jobs: finished, settings: options, outerRatio, ...(excluded.current && { excluded: excluded.current }) });
     } catch (error) {
       if (active.current) setNotice({ error: true, text: error instanceof Error ? error.message : String(error) });
     } finally {
@@ -257,45 +280,57 @@ export default function ExportDialog(props: Props) {
   }
   function cancel() { setCancelling(true); controller.current?.abort(); }
   function canResetSettings(queue: readonly ExportJob[]) {
-    return !queue.some(job => job.status === 'saved') && queue.some(job => job.status === 'failed' || job.status === 'cancelled');
+    return queue.some(job => job.status === 'failed' || job.status === 'cancelled' || job.status === 'held');
   }
   function changeSettings() {
     const current = snapshots.current;
     if (runningRef.current || !canResetSettings(current)) return;
+    if (current.some(job => job.status === 'saved') || excluded.current) {
+      setEditingRetry(true);
+      setNotice(undefined);
+      return;
+    }
     release.current?.(); release.current = null;
     fixedSettings.current = null;
     props.rememberRetry?.(null);
     publish([]); setNotice(undefined);
   }
   const { remaining, saved, failed, message } = exportProgress(jobs, running, cancelling, notice);
-  const canChangeSettings = !running && canResetSettings(jobs);
+  const canChangeSettings = !running && !editingRetry && canResetSettings(jobs);
+  const complete = !running && jobs.length > 0 && !remaining;
   return <dialog ref={dialog} className="export-dialog" aria-labelledby="export-title" onCancel={event => { event.preventDefault(); if (!runningRef.current) close(); }}>
     <header><h2 id="export-title">사진 내보내기</h2><button className="icon-button" aria-label="출력 창 닫기" disabled={running} onClick={close}><X size={20} /></button></header>
     <div className="export-body">
-      {!offer && !jobs.length && props.previewLook && ids.includes(props.selectedId) &&
+      {!jobs.length && props.previewLook && ids.includes(props.selectedId) &&
         <p className="export-note" role="status">미리 본 ‘{props.previewLook}’은 적용 전입니다. 현재 적용된 설정으로 저장합니다.</p>}
       {offer && <section className="retry-offer" aria-label="지난 출력">
         <strong>지난 출력에서 {offer.jobs.filter(job => job.status !== 'saved').length}장이 남았습니다.</strong>
         {!!offer.excluded && <p className="export-note">편집하거나 삭제한 사진 {offer.excluded}장은 제외했습니다.</p>}
-        <p className="export-note">기존 파일과 번호를 유지합니다. 이어서 출력할 때 폴더를 다시 선택하세요.</p>
+        <p className="export-note">다른 사진도 아래에서 미리 볼 수 있습니다. 이어서 저장할 때는 기존 파일과 번호를 유지하며 폴더를 다시 선택합니다.</p>
         <button type="button" className="secondary-button" onClick={resume}>미완료 목록 열기</button>
-        <button type="button" className="secondary-button" onClick={() => { props.rememberRetry?.(null); setOffer(undefined); }}>목록 지우고 새로 시작</button>
+        <button type="button" className="secondary-button" onClick={() => {
+          props.rememberRetry?.(null); setOffer(undefined); excluded.current = undefined; setLastSavedBatch(undefined);
+        }}>목록 지우고 새로 시작</button>
       </section>}
       {!running && lastSavedBatch && <p className="export-folder">마지막 저장 폴더 · {lastSavedBatch.name}</p>}
       {!!jobs.length && <section className="export-results" aria-labelledby="export-results-title">
-        <h3 id="export-results-title">사진별 출력 상태</h3>
+        <h3 id="export-results-title">{editingRetry ? '지난 출력 결과' : '사진별 출력 상태'}</h3>
         <ol className="export-job-list" aria-labelledby="export-results-title">{jobs.map(job => <li key={job.id} data-status={job.status}>
           <div><strong>{job.result?.name ?? job.filename}</strong><span>{statusNames[job.status]}</span></div>
+          {job.result?.folder && <small className="export-job-folder">{job.result.folder.round}차 저장 폴더 · {job.result.folder.name}</small>}
           {job.result && <small>{job.result.width} × {job.result.height}px · {(job.result.bytes / 1024 / 1024).toFixed(2)}MiB{exceedsImportLimits(job.result) ? ' · 다시 열 수 있는 크기를 넘었습니다. 편집을 이어가려면 작업 파일을 보관하세요.' : ''}</small>}
           {job.error && <small className="export-job-error">{job.error}</small>}
         </li>)}</ol>
+        {canChangeSettings && props.rememberRetry &&
+          <button type="button" className="secondary-button" onClick={previewOthers}>목록 유지하고 다른 사진 미리보기</button>}
       </section>}
-      <fieldset className="export-scope" disabled={locked}><legend className="sr-only">내보낼 사진 · {chosen.length}장</legend>
+      {editingRetry && <p className="export-note export-retry-note">미완료 {remaining}장만 새 설정으로 검사합니다. 완료한 파일과 각 사진의 번호는 그대로 유지됩니다.</p>}
+      {!complete && <fieldset className="export-scope" disabled={selectionLocked}><legend className="sr-only">내보낼 사진 · {chosen.length}장</legend>
         <div className="export-scopes">
           <div>
-            <button type="button" aria-pressed={scope === 'current'} aria-describedby="export-current-count" disabled={!hasCurrent}
+            <button type="button" aria-pressed={scope === 'current'} aria-describedby="export-current-count" data-count={currentPhoto ? 1 : 0} disabled={!currentPhoto}
               onClick={() => setSelection({ scope: 'current', ids: [props.selectedId] })}>현재 사진</button>
-            <strong id="export-current-count">{hasCurrent ? 1 : 0}장</strong>
+            <strong id="export-current-count">{currentPhoto ? 1 : 0}장</strong>
           </div>
           {props.desktop && <>
             {batchIds.length > 0 && <div>
@@ -317,8 +352,11 @@ export default function ExportDialog(props: Props) {
           </>}
         </div>
         {summary && <p className="workspace-storage-note">선택 {batchIds.length}장 · 기준 {sourceCount}장 · 이미 동일 {batchIds.length - sourceCount - summary.changed.length}장 · 변경 {summary.changed.length}장</p>}
-      </fieldset>
-      <div className="export-options">
+        {currentPhoto && <p className="export-current">
+          현재 사진 <bdi>{currentPhoto.name}</bdi> · {ids.includes(currentPhoto.id) ? '내보낼 사진에 포함' : '내보낼 사진에서 제외'}
+        </p>}
+      </fieldset>}
+      {!complete && <div className="export-options">
         <fieldset disabled={locked}><legend>파일 설정</legend>
           <label>파일 형식<select value={format} onChange={event => {
             const next = event.target.value as ExportFormat;
@@ -328,11 +366,11 @@ export default function ExportDialog(props: Props) {
             <option value="frame-png">PNG · 프레임 포함</option><option value="frame-jpeg">JPEG · 프레임 포함</option><option value="jpeg">JPEG · 사진만</option><option value="png16">16비트 PNG · 사진만</option><option value="tiff16">16비트 TIFF · 사진만</option>
             <option value="frame-png16">16비트 PNG · 프레임 포함 (시범)</option><option value="frame-tiff16">16비트 TIFF · 프레임 포함 (시범)</option>
           </select></label>
-          {framed && <label>바깥 여백 비율<select id="export-outer-ratio" value={outerRatio} onChange={event => setOuterRatio(event.target.value)}>
+          {framed && <label>이번 파일에만 바깥 여백 추가<select id="export-outer-ratio" aria-describedby="export-outer-help" value={outerRatio} onChange={event => setOuterRatio(event.target.value)}>
             <option value="">현재 프레임 비율</option>
             {frameRatios.map(({ label }) => <option key={label} value={label}>{label}</option>)}
           </select></label>}
-          {framed && outerRatio && <p className="export-note">완성된 프레임을 가운데에 놓습니다. 사진에 저장된 출력 설정을 우선 사용하고, 설정이 없으면 마지막으로 적용한 바깥 여백 색과 경계선을 사용합니다.</p>}
+          {framed && <p className="export-note" id="export-outer-help">사진별 출력 설정은 바뀌지 않습니다.{outerRatio && ' 완성된 프레임을 가운데에 놓고 여백으로 비율을 맞춥니다. 사진에 저장된 색과 경계선이 없으면 마지막으로 적용한 값을 사용합니다.'}</p>}
           <div className="export-size-fields">
             <label>긴 변 최대 크기 <span className="export-field-context">({framed ? '프레임 포함' : '사진'})</span><select id="export-long-edge" value={size} onChange={event => setSize(event.target.value)}>
               <option value="2048">2048px</option><option value="4096">4096px</option><option value="original">원본 크기</option><option value="custom">직접 입력</option>
@@ -355,10 +393,10 @@ export default function ExportDialog(props: Props) {
               노이즈 감소 등 공간 보정은 1,200만 화소까지 지원합니다. 원본 크기를 선택하면 자동 여백은 사진 바깥에 더해집니다. 고정 출력 규격이나 자르기 설정은 그대로 적용됩니다. 편집을 이어가려면 작업 파일을 보관하세요.</p>
           </details>
         </fieldset>
-        <fieldset disabled={locked}><legend>사진 선택 <span className="export-total" aria-live="polite">{chosen.length} / {props.photos.length}<span className="sr-only">장 선택</span></span></legend>
+        <fieldset disabled={selectionLocked}><legend>내보낼 사진 <span className="export-total" aria-live="polite">{chosen.length} / {props.photos.length}<span className="sr-only">장 선택</span></span></legend>
           <div className="export-photo-list">{props.photos.map(photo => {
             const size = dimensions.get(photo.id);
-            return <label key={photo.id} title={photo.name}>
+            return <label key={photo.id} title={photo.name} aria-current={photo.id === props.selectedId || undefined}>
               <input type={props.desktop ? 'checkbox' : 'radio'} name="export-photos" checked={ids.includes(photo.id)} onChange={event => changePhotoSelection(photo.id, event.target.checked)} />
               {listImage && <img alt="" src={listImage(photo.src)} loading="lazy" decoding="async" />}
               <span className="export-photo-info">
@@ -370,15 +408,7 @@ export default function ExportDialog(props: Props) {
             </label>;
           })}</div>
         </fieldset>
-      </div>
-      {checking && <p className="export-note" role="status">사진별 출력 조건 확인 중…</p>}
-      {!!issues.size && <section className="export-preflight" aria-label="사진별 출력 제한" aria-live="polite">
-        <p>선택한 사진을 모두 저장하려면 아래 조건을 해결하거나 해당 사진의 선택을 해제하세요.</p>
-        <ul>{chosen.map(photo => {
-          const issue = issues.get(photo.id);
-          return issue && <li key={photo.id}><strong>{photo.name}</strong><small>{issue.reason} {issue.example}</small></li>;
-        })}</ul>
-      </section>}
+      </div>}
       {framed && !locked && <section className="export-frame-previews" data-initial={!!props.initialPhotoIds}>
         {!previewSignal && <h3>{proof ? '저장 미리보기' : '선택한 사진'}</h3>}
         {!previewSignal && !proof && <figure className="export-selection-preview">
@@ -403,25 +433,41 @@ export default function ExportDialog(props: Props) {
           disabled={!previewSignal && (!chosen.length || !validPreviewEdge)} onClick={toggleFramePreviews}>프레임 미리보기</button>
         <div id="export-frame-previews" hidden={!previewSignal}>
           {previewSignal && !checking && validPreviewEdge && (chosen.length
-            ? <ExportFramePreviews photos={chosen} issues={issues} maxEdge={maxEdge} signal={previewSignal} pendingRender={pendingFramePreview} />
+            ? <ExportFramePreviews photos={chosen} issues={issues} dimensions={dimensions} maxEdge={maxEdge} signal={previewSignal} pendingRender={pendingFramePreview} />
             : <p className="export-note">미리 볼 사진을 선택해 주세요.</p>)}
         </div>
       </section>}
+      {checking && <p className="export-note" role="status">사진별 출력 조건 확인 중…</p>}
+      {!!issues.size && <section className="export-preflight" aria-label="사진별 출력 제한" aria-live="polite">
+        <p>{jobs.length ? '아래 조건을 해결한 뒤 미완료 사진을 다시 저장하세요.' : '선택한 사진을 모두 저장하려면 아래 조건을 해결하거나 해당 사진의 선택을 해제하세요.'}</p>
+        <ul>{chosen.map(photo => {
+          const issue = issues.get(photo.id);
+          return issue && <li key={photo.id}><strong>{photo.name}</strong><small>{issue.reason} {issue.example}</small></li>;
+        })}</ul>
+      </section>}
+      {!!warnings?.size && <section className="export-preflight export-warnings" aria-label="저장 전 확인" aria-live="polite">
+        <p>저장 전에 프레임 설정을 확인하세요.</p>
+        <ul>{chosen.map(photo => {
+          const warning = warnings.get(photo.id);
+          return warning && <li key={photo.id}><strong>{photo.name}</strong><small>{warning}</small></li>;
+        })}</ul>
+      </section>}
       <p className="export-note">원본은 유지됩니다. {props.desktop ? '같은 이름의 파일에는 번호를 붙여 저장합니다.' : '한 장씩 다운로드합니다. 저장 위치는 브라우저에서 확인하세요.'}</p>
-      {!running && !!jobs.length && remaining > 0 && <p className="export-note">{props.rememberRetry ? '편집하거나 삭제한 사진만 목록에서 제외됩니다. 작업을 전환하거나 앱을 닫으면 목록이 사라집니다.' : '창을 닫으면 미완료 목록은 사라집니다.'}</p>}
+      {!running && !!jobs.length && remaining > 0 && <p className="export-note">{props.rememberRetry ? '미완료 사진을 편집하거나 삭제하면 재시도에서 제외됩니다. 작업을 전환하거나 앱을 닫으면 목록이 사라집니다.' : '창을 닫으면 미완료 목록은 사라집니다.'}</p>}
     </div>
     <footer>
       <div className="export-feedback" data-error={notice?.error || (!running && failed > 0) || undefined}>
         <p className="export-progress" role="status" aria-live="polite">{message}</p>
+        {!!warnings?.size && <p className="export-warning-count">저장 전 확인 · {warnings.size}장</p>}
         {running && !!jobs.length && <progress aria-label="저장 완료한 사진 수" max={jobs.length} value={saved} />}
         {!running && folderError && folderError.batchId === lastSavedBatch?.id && <p className="export-field-error" role="alert">출력 폴더를 열지 못했습니다. {folderError.text}</p>}
       </div>
       <div className="export-actions">
         {!running && <button className="secondary-button" onClick={close}>닫기</button>}
         {!running && lastSavedBatch && <button type="button" className="secondary-button" onClick={() => void openSavedFolder()}>출력 폴더 열기</button>}
-        {canChangeSettings && <button type="button" className="secondary-button" onClick={changeSettings}>출력 설정 변경</button>}
+        {canChangeSettings && <button type="button" className="secondary-button" onClick={changeSettings}>{saved ? '미완료만 설정 변경' : '출력 설정 변경'}</button>}
         <button className={running ? 'secondary-button' : 'primary-button'}
-          disabled={running ? cancelling : !!offer || !props.canStart() || (jobs.length ? remaining === 0 : !chosen.length || blocked)}
+          disabled={running ? cancelling : !!offer || !props.canStart() || !chosen.length || blocked || (!!jobs.length && remaining === 0)}
           onClick={running ? cancel : () => void start()}>{running ? cancelling ? '취소 중…' : '출력 취소'
             : offer ? '지난 출력 확인 필요'
             : jobs.length ? remaining === 0 ? '모두 저장됨' : `미완료 ${remaining}장 다시 시도`

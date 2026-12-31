@@ -102,7 +102,7 @@ function basicLogoBrand(edit: DesignFrameSettings, metadata?: CaptureMetadata) {
   const logo = edit.frame === 'instant' ? design?.instantLogo : edit.frame === 'white' ? design?.whiteLogo : undefined;
   if (!logo) return;
   const id = logo === 'auto'
-    ? resolveCaptureBrand(metadata, design?.acceptScannerExif, design?.metadataOverrides?.camera ?? design?.cameraLabel)
+    ? resolveCaptureBrand(metadata, design?.acceptScannerExif, design?.metadataOverrides?.camera ?? design?.cameraLabel, design?.fields)
     : logo;
   return brandCatalog.find(brand => brand.id === id);
 }

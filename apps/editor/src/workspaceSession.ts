@@ -16,7 +16,7 @@ import { captureWorkspaceLuts, replaceWorkspaceLuts, validatePortableLuts } from
 
 type Asset = { key: string; blob: Promise<Blob>; thumbnail?: string };
 export type RestoredPhotos = { photos: Photo[]; selectedId: string; urls: string[]; assets: Map<string, Asset> };
-export type PhotoProgress = { completed: number; total: number };
+export type PhotoProgress = { completed: number; total: number; failed?: number };
 type RestoreProgress = (status: string, progress: PhotoProgress) => void;
 export type NativeSourceValidator = (blob: Blob, settings: NativeSettings, verifiedHash?: string) =>
   Promise<{ orientedWidth: number; orientedHeight: number; rendererFingerprint?: string; runtime?: string; sourceHash?: string } | void>;
@@ -288,19 +288,20 @@ class WorkspaceSession {
     }
     return record;
   }
-  private protectedImageKeys(removed?: Photo) {
+  private protectedImageKeys(removed?: Photo | Photo[]) {
     const keys = new Set<string>();
-    for (const src of [removed?.src, removed?.original?.src]) {
+    const photos = !removed ? [] : Array.isArray(removed) ? removed : [removed];
+    for (const src of photos.flatMap(photo => [photo.src, photo.original?.src])) {
       const record = src && this.sources.get(src);
       if (record) keys.add(record.key);
     }
     return keys;
   }
-  async usage(removed?: Photo) {
+  async usage(removed?: Photo | Photo[]) {
     if (!this.revision) throw new Error('현재 작업에 저장한 사진이 없습니다.');
     return inspectWorkspaceUsage(this.id, this.revision, this.protectedImageKeys(removed));
   }
-  async cleanImages(preview: WorkspaceUsage, removed?: Photo) {
+  async cleanImages(preview: WorkspaceUsage, removed?: Photo | Photo[]) {
     if (preview.id !== this.id || preview.revision !== this.revision || this.handle.conflict)
       throw new Error('작업이 바뀌었습니다. 저장 공간을 다시 확인해 주세요.');
     return cleanUnusedImages(preview, this.protectedImageKeys(removed));

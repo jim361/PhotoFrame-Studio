@@ -168,12 +168,24 @@ test('dialog keeps default PNG, distinguishes JPEG quality, and retries partial 
   assert.match(text(find('footer').children), /1장 실패.*다시 시도/);
   assert.equal(find('small', props => props.className === 'export-job-error').children, '인코딩 실패');
   assert.equal(primary().children, '미완료 1장 다시 시도'); assert.equal(primary().disabled, false);
-  assert.ok(!nodes(tree).some(node => node.type === 'button' && node.props.children === '출력 설정 변경'));
+  assert.ok(find('button', props => props.children === '미완료만 설정 변경'));
   assert.equal(retry.jobs[1].filename, '02-canvas-웜 화이트.jpg');
   find('button', p => p.children === '닫기').onClick();
   slots.length = 0; draw();
   assert.equal(primary().disabled, true);
+  assert.equal(find('fieldset').disabled, false);
+  assert.match(text(tree), /이번 파일에만 바깥 여백 추가/);
+  find('button', p => p.children === '전체 선택').onClick(); draw();
+  nodes(tree).filter(node => node.type === 'input' && node.props.name === 'export-photos')[0].props.onChange({ target: { checked: false } });
+  draw(); previewButton().onClick(); draw();
+  assert.match(text(tree), /현재 사진 lightcraft.png · 내보낼 사진에서 제외/);
+  assert.deepEqual(previewNode().props.photos.map((photo: { id: string }) => photo.id), ['canvas']);
+  const signal = previewNode().props.signal;
+  primary().onClick();
+  assert.deepEqual(batches, [1, 2]);
+  assert.equal(retry.jobs[1].status, 'failed');
   find('button', p => p.children === '미완료 목록 열기').onClick(); draw();
+  assert.equal(signal.aborted, true);
   assert.equal(primary().children, '미완료 1장 다시 시도');
   assert.equal(find('select').value, 'frame-jpeg');
   fail = false; await start();
@@ -186,6 +198,108 @@ test('dialog keeps default PNG, distinguishes JPEG quality, and retries partial 
     .map(row => nodes(row).find(node => node.type === 'strong').props.children),
     ['01-lightcraft-웜 화이트 (2).jpg', '02-canvas-웜 화이트 (2).jpg']);
   assert.deepEqual(batches, [1,2,1]); assert.equal(ended, 2);
+});
+
+test('3장 중 미완료 1장만 재검사하고 폴더 취소 뒤 다른 형식·크기로 원래 번호와 저장 위치를 유지한다', async () => {
+  const photos = ['a', 'b', 'c'].map(id => ({ id, src: id, engine: 'lightcraft', name: id + '.png',
+    edit: { frame: 'white', frameOutput: { mode: 'ratio', width: 3, height: 2 } } }));
+  const before = structuredClone(photos);
+  const slots: any[] = [], requested: number[] = [], calls: any[] = [], commits: string[] = [];
+  let tree: any, cursor = 0, retry: any, done!: () => void, checking = false;
+  let checked: string[] = [];
+  const deps: Record<string, unknown> = {
+    react: {
+      useState(value: any) {
+        const slot = slots[cursor++] ??= { value };
+        return [slot.value, (next: any) => { slot.value = typeof next === 'function' ? next(slot.value) : next; }];
+      },
+      useRef(current: any) { return slots[cursor++] ??= { current }; },
+      useEffect() {}, useMemo<T>(create: () => T) { return create(); },
+    },
+    'react/jsx-runtime': jsx, 'lucide-react': {}, './export-dialog.css': {}, './ExportPresetControls': { default: () => null },
+    './exportQueue': queue, './frame-ui/ExportFramePreviews': { default: FramePreviews }, './frame-ui/output': frameOutput,
+    './frame-ui/frameOutputAppearance.ts': appearanceModule,
+    './frameExportPreflight': { useExportPreflight(selected: typeof photos, _format: string, edge: number, enabled: boolean) {
+      checked = enabled ? selected.map(photo => photo.id) : [];
+      const issues = new Map(enabled && edge === 4096 ? [['b', { reason: '크기 제한', example: '크기를 줄이세요.' }]] : []);
+      const warnings = new Map(enabled && edge === 1024 ? [['b', '로고 파일 없음']] : []);
+      return { pending: enabled && checking, issues, warnings, dimensions: new Map() };
+    } },
+    './renderExport': { renderExport: async (photo: typeof photos[number], settings: ExportSettings) => {
+      calls.push([photo.id, settings.format, settings.maxEdge, photo.edit.frameOutput.mode]);
+      if (photo.id === 'b' && settings.format === 'frame-png') throw new Error('첫 출력 실패');
+      return { blob: new Blob(['ok']), width: settings.maxEdge, height: 512, kind: settings.format === 'frame-png' ? 'png' : 'jpeg' };
+    } },
+    './desktopIO': {
+      beginOutputBatch: async (count: number) => {
+        requested.push(count);
+        return requested.length === 2 ? null : { id: 'private-' + requested.length, name: requested.length === 1 ? '처음' : '나중' };
+      },
+      endOutputBatch: async () => true,
+      saveBatchOutput: async (_batch: unknown, _blob: Blob, filename: string) => {
+        commits.push(filename); return { name: filename.replace('.png', ' (2).png') };
+      },
+    },
+  };
+  const api: any = {};
+  vm.compileFunction(compiled, ['require', 'exports'])((id: string) => { assert.ok(id in deps, id); return deps[id]; }, api);
+  function draw() {
+    cursor = 0;
+    tree = api.default({ photos, desktop: true, selectedId: 'a', batchPhotoIds: ['a','b','c'],
+      canStart: () => true, pin: () => () => {}, busy: (value: boolean) => { if (!value) done(); },
+      retry, rememberRetry: (data: unknown) => { retry = data; } });
+  }
+  const nodes = (node: any): any[] => Array.isArray(node) ? node.flatMap(nodes) : node?.props ? [node, ...nodes(node.props.children)] : [];
+  const text = (node: any): string => Array.isArray(node) ? node.map(text).join('') : node?.props ? text(node.props.children) : String(node ?? '');
+  const find = (type: string, predicate: (props: any) => boolean) => {
+    const node = nodes(tree).find(node => node.type === type && predicate(node.props)); assert.ok(node, type); return node.props;
+  };
+  const change = (id: string | undefined, value: string) => { find('select', p => p.id === id).onChange({ target: { value } }); draw(); };
+  const primary = () => find('button', p => p.className === 'primary-button');
+  async function start() {
+    assert.equal(primary().disabled, false);
+    await new Promise<void>(resolve => { done = resolve; primary().onClick(); }); draw();
+  }
+  draw(); change('export-outer-ratio', '4:5'); await start();
+  const originalRetry = retry;
+  assert.deepEqual(checked, ['b']);
+  assert.deepEqual(retry.jobs.map((j: queue.ExportJob) => j.status), ['saved', 'failed', 'saved']);
+  assert.doesNotMatch(JSON.stringify(retry), /private-/);
+  find('button', p => p.children === '목록 유지하고 다른 사진 미리보기').onClick(); draw();
+  assert.equal(retry, originalRetry);
+  assert.equal(primary().disabled, true);
+  assert.deepEqual(nodes(tree).find(n => n.type === FramePreviews).props.photos, [photos[0]]);
+  find('button', p => p.children === '미완료 목록 열기').onClick(); draw();
+  assert.equal(find('select', p => p.id === 'export-outer-ratio').value, '4:5');
+  assert.deepEqual(checked, ['b']);
+  slots.length = 0; draw();
+  find('button', p => p.children === '미완료 목록 열기').onClick(); draw();
+  find('button', p => p.children === '미완료만 설정 변경').onClick(); draw();
+  assert.deepEqual(checked, ['b']);
+  assert.deepEqual(nodes(tree).filter(n => n.type === 'fieldset').map(n => n.props.disabled), [true, false, true]);
+  change(undefined, 'frame-jpeg'); change('export-outer-ratio', ''); change('export-long-edge', '4096');
+  assert.match(text(tree), /b.png크기 제한/);
+  assert.equal(primary().disabled, true); primary().onClick();
+  checking = true; change('export-long-edge', 'custom');
+  find('input', p => p.type === 'number').onChange({ target: { value: '1024' } }); draw();
+  assert.equal(primary().disabled, true); primary().onClick();
+  assert.deepEqual(requested, [3]);
+  checking = false; draw();
+  assert.match(text(tree), /b.png로고 파일 없음/);
+  await start();
+  assert.equal(retry, originalRetry);
+  assert.match(text(tree), /폴더 선택을 취소/);
+  await start();
+  assert.equal(retry, null);
+  assert.deepEqual(requested, [3, 1, 1]);
+  assert.equal(nodes(tree).some(node => node.props.className === 'export-options'), false);
+  assert.deepEqual(calls, [...['a', 'b', 'c'].map(id => [id, 'frame-png', 2048, 'matte']), ['b', 'frame-jpeg', 1024, 'ratio']]);
+  assert.deepEqual(commits, ['01-a-웜 화이트.png', '03-c-웜 화이트.png', '02-b-웜 화이트.jpg']);
+  const results = nodes(tree).filter(n => n.type === 'li').map(text);
+  assert.match(results[0], /01-a-웜 화이트 \(2\).png.*1차 저장 폴더 · 처음/);
+  assert.match(results[1], /02-b-웜 화이트.jpg.*2차 저장 폴더 · 나중.*1024/);
+  assert.match(results[2], /03-c-웜 화이트 \(2\).png.*1차 저장 폴더 · 처음/);
+  assert.deepEqual(photos, before);
 });
 
 for (const stage of ['render', 'native-render', 'native-cancelled', 'native-timeout', 'native-reap', 'native-unknown', 'commit', 'cleanup'] as const) {

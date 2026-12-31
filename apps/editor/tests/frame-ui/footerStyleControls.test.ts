@@ -57,7 +57,7 @@ test('selecting the palette exposes both axes without text, logo or group contro
   const pending = controls({ ...props, measuring: true, canMove: { x: false, y: true } });
   assert.equal(pending.find(node => node.props.label === '팔레트 가로 위치')?.props.disabled, true);
   assert.equal(pending.find(node => node.props.label === '팔레트 세로 위치')?.props.readOnly, true);
-  assert.ok(tree.some(node => node.type === 'p' && /촬영 정보 영역.*방향키/.test(node.props.children)));
+  assert.ok(tree.some(node => node.type === 'p' && /팔레트.*드래그.*방향키/.test(node.props.children)));
   assert.ok(tree.some(node => node.type === 'p' && /0%.*100%/.test(node.props.children)));
   assert.ok(!tree.some(node => node.props.children === '위치·묶음 초기화'));
   assert.ok(controls({ custom: true }).some(node => node.props.children === '위치·묶음 초기화'));
@@ -140,10 +140,10 @@ test('capture elements distinguish their requested and fitted sizes when a curre
   const props = { selected: 'film', autoPlaced: true, defaultSize: 125, sizeFitted: true, fittedSize: 0.02 } as const;
   const tree = controls(props);
   assert.ok(tree.some(node => node.type === 'small' && node.props.children === '설정 125% · 실제 <0.1%'));
-  assert.match(tree.find(node => node.type === 'p' && node.props.className === 'control-note')!.props.children, /촬영 항목을 줄여/);
+  assert.ok(tree.some(node => node.type === 'p' && node.props.className === 'control-note' && /촬영 항목을 줄여/.test(node.props.children)));
   const logo = controls({ ...props, selected: 'logo', logoSize: 150, fittedSize: 109.47 });
   assert.ok(logo.some(node => node.type === 'small' && node.props.children === '설정 150% · 실제 109.5%'));
-  assert.match(logo.find(node => node.type === 'p' && node.props.className === 'control-note')!.props.children, /로고 공간/);
+  assert.ok(logo.some(node => node.type === 'p' && node.props.className === 'control-note' && /로고 공간/.test(node.props.children)));
   for (const other of [{ ...props, sizeFitted: false }, { ...props, measuring: true }]) {
     assert.ok(!controls(other).some(node => node.props.role === 'status'));
   }

@@ -8,16 +8,19 @@ import { PixelClient } from '../pixelClient';
 
 const thumbnailEdge = 224;
 const inspectionEdge = 1024;
+// Bound the inspection canvas independently of large print jobs.
+const fullInspectionLimit = 4096;
 
 type Props = {
   photos: Photo[];
   issues: ReadonlyMap<string, ExportIssue>;
   maxEdge?: number;
+  dimensions?: ReadonlyMap<string, { width: number; height: number }>;
   signal: AbortSignal;
   pendingRender: RefObject<Promise<void> | null>;
 };
 
-export default function ExportFramePreviews({ photos, issues, maxEdge, signal, pendingRender }: Props) {
+export default function ExportFramePreviews({ photos, issues, dimensions, maxEdge, signal, pendingRender }: Props) {
   const canvases = useRef(new Map<string, HTMLCanvasElement>());
   const completed = useRef(new Map<string, string | null>());
   const zoom = useRef<HTMLDialogElement>(null);
@@ -32,6 +35,18 @@ export default function ExportFramePreviews({ photos, issues, maxEdge, signal, p
   const zoomIndex = viewable.findIndex(photo => photo.id === zoomId);
   const zoomPhoto = viewable[zoomIndex];
   const zoomOpen = !!zoomPhoto;
+  const expected = zoomPhoto && dimensions?.get(zoomPhoto.id);
+  const requestedEdge = expected && Math.max(expected.width, expected.height);
+  const fullEdge = requestedEdge ? Math.min(fullInspectionLimit, Math.max(inspectionEdge, requestedEdge)) : inspectionEdge;
+  const reduced = requestedEdge && requestedEdge > fullEdge;
+  const edge = zoomPhoto ? (fullSize ? fullEdge : inspectionEdge) : thumbnailEdge;
+  useLayoutEffect(() => {
+    const stage = zoomStage.current;
+    if (!stage || !fullSize || zoomResult !== null) return;
+    stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+    stage.scrollTop = zoomPhoto?.edit.frame === 'split-signature' || zoomPhoto?.edit.frame === 'exif-bar'
+      ? stage.scrollHeight : (stage.scrollHeight - stage.clientHeight) / 2;
+  }, [zoomPhoto, fullSize, zoomResult]);
 
   useLayoutEffect(() => {
     if (!zoomOpen) { setZoomId(null); return; }
@@ -59,9 +74,8 @@ export default function ExportFramePreviews({ photos, issues, maxEdge, signal, p
       : photos.filter(photo => !issues.has(photo.id) && !completed.current.has(photo.id));
     if (!requested.length) return;
     const zoomTarget = zoomCanvas.current;
-    const edge = zoomPhoto ? inspectionEdge : thumbnailEdge;
     const frameEdge = Math.min(edge, maxEdge ?? Infinity);
-    const previewEdge = zoomPhoto ? inspectionEdge : undefined;
+    const previewEdge = zoomPhoto ? edge : undefined;
     if (zoomPhoto) {
       setZoomResult(undefined);
       if (zoomStage.current) zoomStage.current.scrollTop = 0;
@@ -121,7 +135,7 @@ export default function ExportFramePreviews({ photos, issues, maxEdge, signal, p
     pendingRender.current = settled;
     void settled.then(() => { if (pendingRender.current === settled) pendingRender.current = null; });
     return () => { signal.removeEventListener('abort', stop); stop(); };
-  }, [photos, issues, maxEdge, signal, pendingRender, zoomPhoto]);
+  }, [photos, issues, maxEdge, signal, pendingRender, zoomPhoto, edge]);
 
   function step(offset: number) {
     const photo = viewable[zoomIndex + offset];
@@ -157,7 +171,7 @@ export default function ExportFramePreviews({ photos, issues, maxEdge, signal, p
         <h3 id="export-frame-zoom-title">{zoomPhoto.name}</h3>
         <div className="export-frame-zoom-actions">
           <button type="button" className="secondary-button" aria-label="미리보기 100%" aria-pressed={fullSize}
-            disabled={zoomResult !== null} onClick={() => setFullSize(value => !value)}>100%</button>
+            disabled={zoomResult !== null} onClick={() => setFullSize(value => !value)}>{reduced ? '축소본 100%' : '100%'}</button>
           <button type="button" className="secondary-button" aria-label="확대 미리보기 닫기" onClick={() => setZoomId(null)} autoFocus>닫기</button>
         </div>
       </header>
@@ -167,7 +181,9 @@ export default function ExportFramePreviews({ photos, issues, maxEdge, signal, p
       </div>
       <footer>
         <button type="button" className="secondary-button" aria-disabled={zoomIndex === 0} onClick={() => step(-1)}>이전 사진</button>
-        <span aria-live="polite">{zoomIndex + 1} / {viewable.length}장</span>
+        <span aria-live="polite">{zoomIndex + 1} / {viewable.length}장
+          {fullSize && zoomResult === null && zoomCanvas.current && ' · ' + (reduced ? '축소본 ' : '') +
+            zoomCanvas.current.width + ' × ' + zoomCanvas.current.height + ' px'}</span>
         <button type="button" className="secondary-button" aria-disabled={zoomIndex === viewable.length - 1} onClick={() => step(1)}>다음 사진</button>
       </footer>
     </dialog>}

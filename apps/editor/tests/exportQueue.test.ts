@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createExportJobs, executeExportQueue, exportCancelled, validateExportSettings } from '../src/exportQueue.ts';
 import * as queue from '../src/exportQueue.ts';
 import { initialEdit } from '../src/editor.ts';
+import { checkRetry, trackRetry } from '../src/useExportRetry.ts';
 import type { Photo } from '../src/editor';
 import type { ExportJob, ExportSettings } from '../src/exportQueue';
 
@@ -138,6 +139,42 @@ test('16-bit frame queue holds after a fatal error, keeps committed files on can
   }, () => {});
   assert.deepEqual(retry.map(job => job.status), ['saved', 'saved', 'saved']);
   assert.equal(retry[1], second[1]);
+});
+test('완료 기록은 원본 제거 뒤에도 남고 편집한 미완료만 제외하며 순서가 바뀌어도 원래 번호로 복구한다', async () => {
+  const photos = ['a', 'b', 'c', 'd'].map(id => photo(id, '같은 이름.jpg'));
+  const jobs = await executeExportQueue(createExportJobs(photos, settings), new AbortController().signal, async job => {
+    if (job.id !== 'a') throw new Error('저장 실패');
+    return { ...result(job), name: '01-같은 이름-웜 화이트 (2).png', folder: { name: '처음', round: 1 } };
+  }, () => {});
+  const tracked = trackRetry('one', photos, { jobs, settings, outerRatio: '' });
+  assert.equal(tracked.originals.has('a'), false);
+  const edited = { ...photos[1], name: '변경.jpg' };
+  const now = [photos[3], edited, photos[2]];
+  const retry = checkRetry(tracked, 'one', now)!;
+  assert.equal(retry.data.excluded, 1);
+  assert.equal(retry.data.jobs[0], jobs[0]);
+  assert.equal(checkRetry(retry, 'two', now), null);
+  assert.equal(checkRetry(retry, 'one', [edited]), null);
+  const changed = { ...settings, format: 'frame-jpeg', maxEdge: 1024 } as const;
+  assert.throws(() => createExportJobs(now, changed, retry.data.jobs), /미완료 사진/);
+  assert.throws(() => createExportJobs([photos[3]], changed, retry.data.jobs), /미완료 사진/);
+  const next = createExportJobs([photos[3], photos[2]], changed, retry.data.jobs);
+  assert.equal(next[0], jobs[0]);
+  assert.deepEqual(next.slice(1).map(job => [job.id, job.filename]), [
+    ['c', '03-같은 이름-웜 화이트.jpg'], ['d', '04-같은 이름-웜 화이트.jpg'],
+  ]);
+  const legacy = { ...jobs[2], sequence: undefined };
+  assert.equal(createExportJobs([photos[2]], changed, [legacy])[0].sequence, 3);
+  assert.throws(() => createExportJobs([photos[2]], changed, [{ ...legacy, filename: '../x.png' }]), /출력 번호/);
+  const abort = new AbortController();
+  const stopped = await executeExportQueue(next, abort.signal, async job => {
+    abort.abort();
+    return { ...result(job), folder: { name: '처음', round: 2 } };
+  }, () => {});
+  assert.deepEqual(stopped.map(job => job.status), ['saved', 'saved', 'cancelled']);
+  assert.equal(stopped[0].result?.folder?.round, 1);
+  assert.equal(stopped[1].result?.folder?.round, 2);
+  assert.equal(createExportJobs([photos[3]], settings, stopped)[2].filename, '04-같은 이름-웜 화이트.png');
 });
 test('one job at a time; an item failure continues, and retry never repeats committed outputs', async () => {
   const abort = new AbortController(), visited: string[] = [];

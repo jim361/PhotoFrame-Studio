@@ -14,7 +14,7 @@ import { applyCaptureBatch, applyFilmLookBatch, applyFrameBatch, historyTravelIs
 import './editing-workspace.css';
 import { usePhotoSources } from './usePhotoSources';
 import { useWorkspaceAutosave } from './useWorkspaceAutosave';
-import WorkspaceMenu from './WorkspaceMenu';
+import WorkspaceMenu, { BackupLutNotice } from './WorkspaceMenu';
 import { WorkspaceImageLimitError, workspaceSession } from './workspaceSession';
 import type { PhotoProgress, RestoredPhotos } from './workspaceSession';
 import StudioLoading from './StudioLoading';
@@ -56,7 +56,7 @@ import { footerSelectionGroup, slotRole } from './frame-ui/footerSnap';
 import { finishFrameInputForSave } from './frame-ui/useFrameTextInput';
 import FrameBatchDialog from './frame-ui/FrameBatchDialog';
 import CaptureBatchDialog from './frame-ui/CaptureBatchDialog';
-import type { CaptureBatchRequest, CaptureValues } from './frame-ui/captureValues';
+import type { CaptureBatchRequest, CaptureValues, CaptureVisibility } from './frame-ui/captureValues';
 const photoTypes = '.jpg,.jpeg,.png,.tif,.tiff,image/jpeg,image/png,image/tiff,image/x-tiff';
 workspaceSession.setNativeSourceValidator((blob, settings, verifiedHash) => validateNativeSource(blob, settings, verifiedHash));
 
@@ -67,7 +67,8 @@ type LookTrial = {
   photo: Photo; candidate: LookPreview; pinned?: LookPreview; slot: 'A' | 'B'; showApplied: boolean;
 };
 type BatchUndo = { photoId: string; batch: BatchTransaction; label: '촬영 정보' | '룩' };
-type PhotoRemoval = { photo: Photo; index: number; selected: boolean };
+const removalLimit = 20;
+type PhotoRemoval = { photo: Photo; index: number; selected: boolean; marked: boolean };
 const listImage = (src: string) => workspaceSession.listImage?.(src) ?? src;
 type LibraryProps = {
   photos: Photo[]; selected: string; select: (id: string) => void; openImport: () => void; importing: boolean;
@@ -79,6 +80,9 @@ function Library({ photos, selected, select, openImport, importing, remove, remo
   const listRef = useRef<HTMLDivElement>(null);
   const selectedEntry = useRef<HTMLDivElement>(null);
   const selectedIndex = photos.findIndex(photo => photo.id === selected);
+  const chosenNames = photos.filter(photo => batchPhotoIds.includes(photo.id)).map(photo => photo.name);
+  const selectionLabel = chosenNames.length ? '현재 ' + photos[selectedIndex]?.name + ' · 저장 대상 ' +
+    chosenNames.slice(0, 4).join(', ') + (chosenNames.length > 4 ? ' 외 ' + (chosenNames.length - 4) + '장' : '') : undefined;
   useEffect(() => {
     const list = listRef.current!;
     const wheel = (event: WheelEvent) => {
@@ -94,12 +98,14 @@ function Library({ photos, selected, select, openImport, importing, remove, remo
     selectedEntry.current?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
   }, [selected, selectedIndex, photos.length]);
   return <section className="library" aria-label="사진 라이브러리">
-    <div className="library-heading">
+    <div className="library-heading" title={selectionLabel}>
       {openGallery && <button type="button" className="library-gallery" data-has-selection={!!batchPhotoIds.length}
         aria-label={batchPhotoIds.length ? `사진 모아보기 · ${batchPhotoIds.length}장 선택` : '사진 모아보기'}
         onClick={openGallery}><LayoutGrid size={16} aria-hidden="true" />모아보기</button>}
       <span className="library-local">{String(selectedIndex + 1).padStart(2, '0')} / {photos.length}</span>
-      {batchPhotoIds.length > 0 && <span className="library-selection">{batchPhotoIds.length}장 선택</span>}
+      {batchPhotoIds.length > 0 && <button type="button" className="library-selection" disabled={!openGallery} onClick={openGallery}
+        aria-description={selectionLabel}>{batchPhotoIds.length}장 선택
+        <span>현재 {batchPhotoIds.includes(selected) ? '포함' : '제외'}</span></button>}
     </div>
     <div className="photo-list" ref={listRef}>{photos.map((photo, index) => <div className="photo-entry" key={photo.id} ref={selected === photo.id ? selectedEntry : undefined}
       data-batch-selected={batchPhotoIds.includes(photo.id)}>
@@ -161,9 +167,13 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
   const [selectedId, setSelectedId] = useState<string>(import.meta.hot?.data.selectedId ?? '');
   const [tab, setTab] = useState<Tab>('look');
   const [frameView, setFrameView] = useState<FrameView>('shape');
+  const beforePlacement = useRef<FrameView>('content');
+  useLayoutEffect(() => {
+    if (frameView !== 'placement') beforePlacement.current = frameView;
+  }, [frameView]);
   const [lookPreview, setLookPreview] = useState<LookTrial>();
   const [frameSample, setFrameSample] = useState<{ photo: Photo; capture: FramePreviewCapture }>();
-  const [footerEditing, setFooterEditing] = useState<{ photoId: string; frame: FrameSettings['frame']; selected?: FooterElement }>();
+  const [placementTarget, setPlacementTarget] = useState<FooterElement>();
   const [footerGuides, setFooterGuides] = useState(() => {
     try { return localStorage.getItem('photoframe-footer-guides') !== 'off'; }
     catch { return true; }
@@ -191,7 +201,8 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
   const [remaining, setRemaining] = useState<RemainingFiles>();
   const [exporting, setExporting] = useState(false);
   const [message, setMessage] = useState<{ text: string; error?: boolean; framePreview?: BatchTransaction; removal?: PhotoRemoval; batchUndo?: BatchUndo } | null>(null);
-  const undoRemoval = useRef<PhotoRemoval | undefined>(undefined);
+  const removals = useRef<PhotoRemoval[]>([]);
+  const afterRemoval = useRef<Photo[] | undefined>(undefined);
   const [helpOpen, setHelpOpen] = useState(false);
   const [exportMenu, setExportMenu] = useState<{ retry?: ExportRetry; previewLook?: string; initialPhotoIds?: readonly string[]; holdPreview: boolean;
     proof?: { image: string; lines: string[] } }>();
@@ -237,6 +248,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     useWorkspaceAutosave({ workspaceSession, restoreWorkspace, withSources, photos, selectedId, desktop, closing, isClosing, projectBusy });
   const closeState = useRef({ ready, safeToSave });
   useLayoutEffect(() => {
+    if (afterRemoval.current !== photos) afterRemoval.current = undefined;
     photoListRef.current = photos; selectedRef.current = selectedId; closeState.current = { ready, safeToSave };
   }, [photos, selectedId, ready, safeToSave]);
   const photo: Photo | undefined = photos.find(item => item.id === selectedId) ?? photos.at(0);
@@ -270,7 +282,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
   const canEditFooter = tab === 'frame' && supportsFooterEditing;
   const footerLayout = signatureFooter ? photo.edit.frameDesign?.footerLayout : undefined;
   const decorationPositions = signatureFooter ? undefined : photo?.edit.frameDesign?.decorationPositions;
-  const footerActive = canEditFooter && photo.id === footerEditing?.photoId && photo.edit.frame === footerEditing.frame;
+  const footerActive = canEditFooter && frameView === 'placement';
   const frameCapture = frameSample?.photo === photo ? frameSample?.capture : undefined;
   const displayCapture = tab === 'frame' && !before && frameSample && photo
     && frameSample.photo.id === photo.id && frameSample.photo.src === photo.src
@@ -290,8 +302,8 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
       : !!(footerLayout?.positions || legacyLinked || decorationPositions))));
   const moveGroup: FooterElement[] = storedGroup ?? (legacyLinked ? ['camera', 'film'] : []);
   const placementPreview = displayCapture?.footerLayout;
-  const footerSelection = footerActive && (!frameCapture || placementPreview?.elements.some(e => e.id === footerEditing?.selected))
-    ? footerEditing?.selected : undefined;
+  const footerSelection = footerActive && (!frameCapture || placementPreview?.elements.some(e => e.id === placementTarget))
+    ? placementTarget : undefined;
   const selectedElement = placementPreview?.elements.find(element => element.id === footerSelection);
   const selectedTextStyle = !footerSelection || footerSelection === 'logo' || footerSelection === 'palette' ? undefined
     : photo?.edit.frame === 'blurred-print' && footerSelection !== 'filmCode'
@@ -320,10 +332,17 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     if (!displayCapture && frameSample) setFrameSample(current => current === frameSample ? undefined : current);
   }, [displayCapture, frameSample]);
   useEffect(() => {
-    setFooterEditing(editing => canEditFooter && editing?.frame === photo?.edit.frame ? editing : undefined);
-  }, [canEditFooter, photo?.edit.frame]);
+    if (!footerActive) setPlacementTarget(undefined);
+  }, [footerActive]);
   useEffect(() => {
-    setLookPreview(candidate => candidate?.photo === photo ? candidate : undefined);
+    // A frame or crop edit replaces the photo object, without changing the look being compared.
+    setLookPreview(candidate => {
+      if (!candidate || candidate.photo === photo) return candidate;
+      if (!photo || candidate.photo.id !== photo.id || candidate.photo.src !== photo.src ||
+        candidate.photo.edit.filmLook !== photo.edit.filmLook || candidate.photo.engine !== photo.engine ||
+        (candidate.photo.engine === 'lightcraft' && photo.engine === 'lightcraft' && candidate.photo.edit.cubeLook !== photo.edit.cubeLook)) return;
+      return { ...candidate, photo };
+    });
   }, [photo]);
   useEffect(() => {
     if (!trial) return;
@@ -341,8 +360,15 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     import.meta.hot.data.selectedId = selectedId;
   }
 
+  function pendingOutput() {
+    if (!document.querySelector?.('.frame-output-controls[data-output-pending]')) return false;
+    setFrameView('output');
+    setToolsHidden(false);
+    setMessage({ text: '출력 규격을 적용하거나 변경을 취소하세요.' });
+    return true;
+  }
   function openTool(tool: MobileTool) {
-    if (tool !== 'look') setLookPreview(undefined);
+    if (tool !== 'frame' && pendingOutput()) return;
     setMobileTool(tool);
     if (tool !== 'photos') setTab(tool);
     setToolsHidden(false);
@@ -363,17 +389,17 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
   }, []);
 
   function finishRemoval() {
-    const discarded = undoRemoval.current;
-    undoRemoval.current = undefined;
-    if (discarded) releasePhotoSources(discarded.photo, photoListRef.current);
+    afterRemoval.current = undefined;
+    for (const { photo } of removals.current.splice(0)) releasePhotoSources(photo, photoListRef.current);
   }
 
   useEffect(() => {
     // Activation installs the new LUT files before the restored photos commit.
-    if (ready && !projectBusy && !projectLock.current) retainWorkspaceLuts(photoListRef.current, undoRemoval.current?.photo);
+    if (ready && !projectBusy && !projectLock.current) retainWorkspaceLuts([...photoListRef.current, ...removals.current.map(item => item.photo)]);
   }, [photos, message, ready, projectBusy]);
 
   function restoreWorkspace(restored: RestoredPhotos) {
+    setLookPreview(undefined);
     setFrameBatchSource(undefined);
     setCaptureBatch(undefined);
     setGalleryOpen(false);
@@ -447,8 +473,8 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
       const items = photoListRef.current;
       await withSources(items, () => workspaceSession.flush(items, selectedRef.current));
       const result = approved
-        ? await workspaceSession.cleanImages(approved, undoRemoval.current?.photo)
-        : await workspaceSession.usage(undoRemoval.current?.photo);
+        ? await workspaceSession.cleanImages(approved, removals.current.map(item => item.photo))
+        : await workspaceSession.usage(removals.current.map(item => item.photo));
       if (alive.current) setUsage(result);
     } catch (error) {
       if (alive.current) setListError(error instanceof Error ? error.message : '저장 공간을 확인하지 못했습니다.');
@@ -478,13 +504,14 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     setWorkspaceMenu(false);
   }
   async function showWorkspaces() {
-    if (!canStartFileAction()) return;
+    if (!canStartFileAction() || pendingOutput()) return;
     setUsage(undefined); setLookPreview(undefined);
     setWorkspaceMenu(true); setListError('');
     await loadWorkspaces();
   }
 
   async function workspaceAction(operation: 'file' | 'copy' | 'open' | 'import' | 'continue' | 'new', argument?: string | File | File[], confirmed = false) {
+    if (pendingOutput()) return;
     const busy = () => closing.current || projectLock.current || importBusy.current || exportBusy.current;
     if (busy() || waitingForFrameInput.current) return;
     if (operation === 'file' || operation === 'copy' || operation === 'continue' || operation === 'new') {
@@ -519,6 +546,12 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     try {
       await withSources(items, async () => {
         if (operation === 'file') {
+          const disconnected = items.flatMap(item => {
+            const lut = item.engine === 'lightcraft' && item.edit.cubeLook;
+            return lut && !availableExternalLut(lut) ? [item.name + ' · ' + lut.name] : [];
+          });
+          if (disconnected.length) throw new Error('작업 PNG에 필요한 LUT를 룩 탭에서 다시 연결해 주세요. ' +
+            disconnected.length + '장 · ' + disconnected.join(' / '));
           setFileProgress('작업 이미지와 편집값을 준비하는 중…');
           const { blob, filename } = await createWorkspacePng(items, selected, percent => setFileProgress(`작업 PNG 만들기 · ${percent}%`));
           setFileProgress('저장 위치를 선택해 주세요.');
@@ -622,12 +655,14 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     if (!photo || !supportsFooterEditing || !canRemovePhoto()) return;
     openTool('frame');
     setBefore(false);
-    setFooterEditing({ photoId: photo.id, frame: photo.edit.frame });
+    setFrameView('placement');
+    setPlacementTarget(undefined);
   }
 
   function selectFooterElement(selected: FooterElement) {
     if (photo && canEditFooter && (footerActive || canRemovePhoto())) {
-      setFooterEditing({ photoId: photo.id, frame: photo.edit.frame, selected });
+      setFrameView('placement');
+      setPlacementTarget(selected);
     }
   }
 
@@ -643,7 +678,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
   }
 
   function moveFooterBlocks(positions: FooterPositions) {
-    if (!photo || !footerActive || selectedRef.current !== photo.id) return;
+    if (!photo || !canEditFooter || (!footerActive && !canRemovePhoto()) || selectedRef.current !== photo.id) return;
     updateFrame({ frameDesign: withFooterPositions(photo.edit, positions) });
   }
 
@@ -718,35 +753,33 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     setBatchPhotoIds(previous => excludedId && previous.includes(excludedId) ? [excludedId, ...ids] : ids);
   }
 
-  function confirmFrameBatch(ids: string[], includeRoll: boolean, includePlace: boolean) {
+  function confirmFrameBatch(ids: string[], includeRoll: boolean, includePlace: boolean, includeOutput = includeRoll) {
     if (!frameBatchSource || !ready || closing.current || projectLock.current || importBusy.current || exportBusy.current
       || workspaceMenu || exportMenuOpen.current) throw new Error('다른 작업이 끝난 뒤 프레임을 적용해 주세요.');
     flushSync(() => setPhotos(current => current));
     const current = photoListRef.current;
     if (frameBatchSource !== selectedRef.current) throw new Error('기준 사진이 바뀌었습니다. 현재 사진에서 다시 시작해 주세요.');
-    const next = applyFrameBatch(current, frameBatchSource, ids, proposed => workspaceSession.preflightEdits(proposed, frameBatchSource), includeRoll, includePlace);
+    const next = applyFrameBatch(current, frameBatchSource, ids, proposed => workspaceSession.preflightEdits(proposed, frameBatchSource), includeRoll, includePlace, includeOutput);
     const changed = next.filter((item, index) => item !== current[index]);
     frameSummary.current = { photos: changed.length ? next : current, sourceId: frameBatchSource, targets: ids, changed: changed.map(item => item.id) };
-    rememberBatchPhotos(ids, frameBatchSource);
-    const applied = includePlace
-      ? (includeRoll ? '프레임과 출력 규격·촬영 정보·지명을' : '프레임 모양과 지명을')
-      : (includeRoll ? '프레임과 출력 규격·촬영 정보를' : '프레임 모양을');
+    if (changed.length) rememberBatchPhotos(ids, frameBatchSource);
+    const applied = ['프레임 모양', includeOutput && '출력 규격', includeRoll && '촬영 정보', includePlace && '문구'].filter(Boolean).join(' · ');
     if (changed.length) {
       flushSync(() => { setPhotos(next); select(changed[0].id); });
-      setMessage({ text: `${changed.length}장에 ${applied} 적용했습니다.`,
+      setMessage({ text: `${changed.length}장 적용 완료 · ${applied}`,
         framePreview: desktop ? historyBatchHead(changed[0].history, 'undo') ?? undefined : undefined });
-    } else setMessage({ text: includeRoll || includePlace ? '선택한 사진에 이미 같은 설정이 적용되어 있습니다.' : '선택한 사진에 이미 같은 프레임 모양이 적용되어 있습니다.' });
+    } else setMessage({ text: includeRoll || includePlace || includeOutput ? '선택한 사진에 이미 같은 설정이 적용되어 있습니다.' : '선택한 사진에 이미 같은 프레임 모양이 적용되어 있습니다.' });
     setFrameBatchSource(undefined);
   }
 
-  function confirmCaptureBatch(ids: string[], values: CaptureValues, show: boolean, fillMissing: boolean) {
+  function confirmCaptureBatch(ids: string[], values: CaptureValues, show: boolean | CaptureVisibility, fillMissing: boolean) {
     if (!captureBatch || !ready || closing.current || projectLock.current || importBusy.current || exportBusy.current
       || workspaceMenu || exportMenuOpen.current) throw new Error('다른 작업이 끝난 뒤 촬영 정보를 적용해 주세요.');
     flushSync(() => setPhotos(current => current));
     const current = photoListRef.current, selected = selectedRef.current;
     const next = applyCaptureBatch(current, ids, values, show, proposed => workspaceSession.preflightEdits(proposed, selected), fillMissing);
     const changed = next.filter((item, index) => item !== current[index]);
-    if (captureBatch.scope !== 'current') rememberBatchPhotos(ids, captureBatch.scope === 'roll' ? selected : undefined);
+    if (changed.length && captureBatch.scope !== 'current') rememberBatchPhotos(ids, captureBatch.scope === 'roll' ? selected : undefined);
     if (changed.length) {
       const batch = historyBatchHead(changed[0].history, 'undo');
       flushSync(() => setPhotos(next));
@@ -864,12 +897,13 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
 
   function select(id: string) {
     if (id !== selectedRef.current) nativePreview.current!.stop();
-    setFooterEditing(undefined);
+    setPlacementTarget(undefined);
     setLookPreview(undefined);
     gesture.current = undefined; setSelectedId(id); setBefore(false); setZoom(1);
   }
   function travel(direction: 'undo' | 'redo', batchUndo?: BatchUndo) {
     if (!ready || closing.current || projectLock.current || importBusy.current || exportBusy.current || workspaceMenu || exportMenuOpen.current) return;
+    if (pendingOutput()) return;
     setLookPreview(undefined);
     flushSync(() => setPhotos(current => current));
     const current = photoListRef.current, selected = selectedRef.current;
@@ -910,6 +944,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
   }
   function openExportMenu(framePreview?: BatchTransaction, previewSelection = false) {
     if (!photo || !canStartFileAction()) return;
+    if (pendingOutput()) return;
     if (framePreview) {
       const current = new Map(photoListRef.current.map(item => [item.id, item]));
       const stillApplied = framePreview.members.every(id =>
@@ -944,15 +979,16 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
   }
 
   function removePhoto(id: string) {
-    if (!canRemovePhoto()) return;
+    if (!canRemovePhoto() || pendingOutput()) return;
     flushSync(() => setPhotos(current => current));
     const current = photoListRef.current;
     const index = current.findIndex(item => item.id === id);
     if (index < 0) return;
-    const removed = { photo: current[index], index, selected: selectedRef.current === id };
+    const removed = { photo: current[index], index, selected: selectedRef.current === id, marked: batchPhotoIds.includes(id) };
     const next = withoutBatchParticipant(current, id);
-    const previous = undoRemoval.current;
-    undoRemoval.current = removed;
+    removals.current.push(removed);
+    afterRemoval.current = next;
+    const expired = removals.current.length > removalLimit ? removals.current.shift() : undefined;
     if (relinkTarget.current === id) relinkTarget.current = null;
     gesture.current = undefined;
     flushSync(() => {
@@ -961,21 +997,24 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
       if (removed.selected) select((next[index] ?? next[index - 1])?.id ?? '');
       setMessage({ text: removed.photo.name + ' 사진을 작업에서 뺐습니다.', removal: removed });
     });
-    if (previous) releasePhotoSources(previous.photo, [...next, removed.photo]);
+    if (expired) releasePhotoSources(expired.photo, [...next, ...removals.current.map(item => item.photo)]);
     focusSelectedPhoto();
   }
 
   function undoPhotoRemoval(removed: PhotoRemoval) {
-    if (!canRemovePhoto() || undoRemoval.current !== removed) return;
+    if (!canRemovePhoto() || removals.current.at(-1) !== removed || pendingOutput()) return;
     const current = photoListRef.current;
     if (current.some(item => item.id === removed.photo.id)) return;
     const next = restoreBatchParticipant(current, removed.photo, removed.index);
     const selected = removed.selected || !current.length ? removed.photo.id : selectedRef.current;
     try { workspaceSession.preflightEdits(next, selected); }
     catch { setMessage({ text: '작업 한도 안에서 사진을 되돌릴 수 있습니다.', error: true, removal: removed }); return; }
-    undoRemoval.current = undefined;
+    removals.current.pop();
+    afterRemoval.current = removals.current.length ? next : undefined;
     flushSync(() => {
       setPhotos(next);
+      if (removed.marked) setBatchPhotoIds(ids => next.filter(item =>
+        item.id === removed.photo.id || ids.includes(item.id)).map(item => item.id));
       if (selected !== selectedRef.current) select(selected);
       setMessage({ text: removed.photo.name + ' 사진을 다시 넣었습니다.' });
     });
@@ -1003,8 +1042,8 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
         break;
       }
       try {
-        if (onProgress) onProgress({ completed: added.length, total: files.length });
-        else setFileProgress(`사진 여는 중 · ${index + 1}/${files.length}장`);
+        if (onProgress) onProgress({ completed: index, total: files.length, failed: errors.length });
+        else setFileProgress(`사진 여는 중 · ${index}/${files.length}장 확인 · ${added.length}장 열림 · ${errors.length}장 실패`);
         const prepared = await preparePrecisionImport(file);
         if (!alive.current) break;
         const { src, originalSrc } = registerSources(prepared.blob, file, prepared.thumbnail);
@@ -1028,7 +1067,8 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     const report = (prefix = '') => {
       setRemaining(remaining);
       setListError('');
-      const text = [added.length ? `${prefix}${added.length}장을 열었습니다.` : '',
+      const text = [errors.length ? `${prefix}${added.length + errors.length}장 확인 · ${added.length}장 열림 · ${errors.length}장 실패`
+        : added.length ? `${prefix}${added.length}장을 열었습니다.` : '',
         untagged ? '색상 프로파일이 없는 RGB 원본은 sRGB로 해석했습니다.' : '', ...errors].filter(Boolean).join(' ');
       setMessage(text ? { text, error: errors.length > 0 } : null);
     };
@@ -1037,8 +1077,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
   async function importFiles(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
     event.target.value = '';
-    if (!files.length || closing.current || importBusy.current || exportBusy.current || projectLock.current) return;
-    setLookPreview(undefined);
+    if (!files.length || closing.current || importBusy.current || exportBusy.current || projectLock.current || pendingOutput()) return;
     importBusy.current = true;
     nativePreview.current!.suspend();
     setImporting(true);
@@ -1056,7 +1095,6 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
             return;
           }
         }
-        finishRemoval();
         flushSync(() => { setPhotos(current => [...current, ...added]); select(added[0].id); openTool('look'); });
       }
       report();
@@ -1120,8 +1158,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
       catch (error) { releasePhotoSources(candidate, []); throw error; }
       if (!alive.current) { releasePhotoSources(candidate, []); return; }
       flushSync(() => setPhotos(current => current.map(replaceSource)));
-      finishRemoval();
-      releasePhotoSources(previous, photoListRef.current);
+      releasePhotoSources(previous, [...photoListRef.current, ...removals.current.map(item => item.photo)]);
       setMessage({ text: '사진을 다시 연결했습니다. 보정값과 프레임 설정은 유지됩니다.' });
     } catch (reason) {
       if (alive.current) setMessage({ text: reason instanceof Error ? reason.message : '사진을 다시 연결하지 못했습니다.', error: true });
@@ -1132,19 +1169,26 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     }
   }
 
-  const pendingRemoval = undoRemoval.current;
+  const pendingRemoval = removals.current.at(-1);
+  const undoRemoved = pendingRemoval && afterRemoval.current === photos;
+  function undoLast() {
+    if (pendingRemoval && undoRemoved) undoPhotoRemoval(pendingRemoval);
+    else travel('undo');
+  }
   const libraryProps: LibraryProps = {
-    photos, selected: selectedId, select, remove: removePhoto, removeDisabled: !canRemovePhoto(),
-    openImport: () => { if (canStartFileAction()) inputRef.current?.click(); }, importing: fileActionsDisabled,
+    photos, selected: selectedId, select: id => { if (!pendingOutput()) select(id); }, remove: removePhoto, removeDisabled: !canRemovePhoto(),
+    openImport: () => { if (canStartFileAction() && !pendingOutput()) inputRef.current?.click(); }, importing: fileActionsDisabled,
     batchPhotoIds,
-    openGallery: desktop && photos.length > 1 && !fileActionsDisabled ? () => setGalleryOpen(true) : undefined,
+    openGallery: desktop && photos.length > 1 && !fileActionsDisabled ? () => { if (!pendingOutput()) setGalleryOpen(true); } : undefined,
   };
   const historyBusy = !ready || importing || exporting || projectBusy || isClosing || workspaceMenu || !!exportMenu;
-  const undoIssue = historyTravelIssue(photos, selectedId, 'undo');
+  const undoIssue = undoRemoved ? undefined : historyTravelIssue(photos, selectedId, 'undo');
   const redoIssue = historyTravelIssue(photos, selectedId, 'redo');
   const needsSaveCheck = !safeToSave || !!saveError;
   const actions = <div className="edit-actions" role="group" aria-label="편집 기록">
-    <button aria-label="실행 취소" title={undoIssue ?? '실행 취소 (Ctrl+Z)'} disabled={historyBusy || !!undoIssue} onClick={() => travel('undo')}><Undo2 size={17} /></button>
+    {!message && pendingRemoval && <button type="button" disabled={!canRemovePhoto()} aria-label="뺀 사진 복구"
+      title={pendingRemoval.photo.name + ' 다시 넣기'} onClick={() => undoPhotoRemoval(pendingRemoval)}>복구</button>}
+    <button aria-label="실행 취소" title={undoRemoved ? pendingRemoval.photo.name + ' 다시 넣기 (Ctrl+Z)' : undoIssue ?? '실행 취소 (Ctrl+Z)'} disabled={historyBusy || !!undoIssue} onClick={undoLast}><Undo2 size={17} /></button>
     <button aria-label="다시 실행" title={redoIssue ?? '다시 실행 (Ctrl+Shift+Z)'} disabled={historyBusy || !!redoIssue} onClick={() => travel('redo')}><Redo2 size={17} /></button>
   </div>;
   return <><div className={`app ${toolsHidden ? 'preview-expanded' : ''}`} data-tool={mobileTool} data-look-trial={trial ? true : undefined} inert={!ready || initialImport || projectBusy || isClosing ? true : undefined}
@@ -1158,7 +1202,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
       } else if (command === 'undo' || command === 'redo') {
         if (!ready || closing.current || projectLock.current || importBusy.current || exportBusy.current || workspaceMenu || exportMenuOpen.current) return;
         event.preventDefault();
-        travel(command);
+        if (command === 'undo') undoLast(); else travel(command);
       } else if (command === 'slider') gesture.current = crypto.randomUUID();
     }} onKeyUpCapture={() => { gesture.current = undefined; }}>
     <header className="app-header">
@@ -1172,7 +1216,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
           <FolderOpen size={17} aria-hidden="true" /><span>작업 관리</span>
         </button>
         {desktop && !!photos.length && <button className="secondary-button new-work-button" disabled={fileActionsDisabled}
-          aria-label="새 작업으로 열기" title="열린 작업을 저장하고 다른 사진으로 시작합니다" onClick={() => newWorkInput.current?.click()}>
+          aria-label="새 작업으로 열기" title="열린 작업을 저장하고 다른 사진으로 시작합니다" onClick={() => { if (!pendingOutput()) newWorkInput.current?.click(); }}>
           <FilePlus2 size={16} aria-hidden="true" /><span>새 작업</span>
         </button>}
         <button ref={importButtonRef} className="secondary-button import-button" aria-label={importing ? '사진 여는 중' : photos.length ? '사진 추가 · 현재 작업에 추가' : '사진 열기'}
@@ -1208,17 +1252,17 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     {photo && displayedPhoto ? <>
     <main className="workspace editor-workspace">
       <div className="preview-slot">
-        <Preview key={runtime} logoRevision={logoRevision} captureOpen={tab === 'frame' && frameView === 'capture' && !footerActive && !toolsHidden}
+        <Preview key={runtime} logoRevision={logoRevision}
           shortcutRef={previewShortcut} shortcutsDisabled={fileActionsDisabled} photo={displayedPhoto} before={before} setBefore={value => { setLookPreview(undefined); setBefore(value); }} zoom={zoom} setZoom={setZoom}
           brush={inactiveBrush} brushError={text => setMessage({ text, error: true })}
           maskOverlay={false} update={update} updateNative={updateNative} nativeMaskId={null} nativeRenderer={nativePreview.current} runtime={runtime} paused={!ready || exporting || importing || projectBusy || isClosing || !!exportMenu?.holdPreview}
           onFrameCapture={tab === 'frame' ? setFrameSample : undefined}
           footerEditing={footerActive}
           toggleFooterEditing={supportsFooterEditing
-            ? footerActive ? () => setFooterEditing(undefined) : startFooterEditing
+            ? footerActive ? () => setFrameView(beforePlacement.current) : startFooterEditing
             : undefined}
-          footerOverlay={canEditFooter && !shownLook ? layoutReady => <FooterOverlay key={JSON.stringify([photo.id, photo.edit.frame])}
-            preview={layoutReady ? frameCapture?.footerLayout : undefined}
+          footerOverlay={canEditFooter && !shownLook ? (layoutReady, crop) => <FooterOverlay key={JSON.stringify([photo.id, photo.edit.frame])}
+            crop={crop} preview={layoutReady ? frameCapture?.footerLayout : undefined}
             editing={footerActive} showGuides={footerActive && footerGuides} moveGroup={moveGroup} selected={footerSelection}
             select={selectFooterElement} move={moveFooterBlocks} /> : undefined}
           trialBase={shownLook ? photo : undefined} trialName={shownLook?.name} readPreview={readPreview}
@@ -1233,9 +1277,8 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
           toolsHidden={toolsHidden} toggleTools={() => setToolsHidden(value => !value)} relinking={importing}
           relink={() => { relinkTarget.current = photo.id; relinkInputRef.current?.click(); }} />
       </div>
-      <Controls photo={photo} changeNative={native => updateNative({ native })} frameSample={displayCapture} openFooterEditor={supportsFooterEditing ? startFooterEditing : undefined}
+      <Controls photo={photo} changeNative={native => updateNative({ native })} frameSample={displayCapture}
         openExport={fileActionsDisabled ? undefined : () => openExportMenu()}
-        closeFooterEditor={() => setFooterEditing(undefined)}
         footerEditor={footerActive && <FooterStyleControls custom={hasCustomPlacement}
           showGuides={footerGuides} setShowGuides={showFooterGuides}
           shortcuts={placementPreview?.elements.map(({ id }) => id) ?? []}
@@ -1265,9 +1308,12 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
           paletteEditor={footerSelection === 'palette' && <PaletteControls edit={photo.edit} update={updateFrame} />}
           restore={restoreFooterPlacement} applyStyle={styleFooterText} />}
         updateFrame={updateFrame} openFrameBatch={photos.length > 1 && !importing && !exporting && !projectBusy
-          ? () => setFrameBatchSource(photo.id) : undefined}
-        openCaptureBatch={!importing && !exporting && !projectBusy ? setCaptureBatch : undefined}
-        updateFilmLook={updateFilmLook} importCube={importCube} tab={tab} setTab={openTool} frameView={frameView} setFrameView={setFrameView}
+          ? () => { if (!pendingOutput()) setFrameBatchSource(photo.id); } : undefined}
+        openCaptureBatch={!importing && !exporting && !projectBusy ? request => { if (!pendingOutput()) setCaptureBatch(request); } : undefined}
+        updateFilmLook={updateFilmLook} importCube={importCube} tab={tab} setTab={openTool} frameView={frameView} setFrameView={view => {
+          if (view === 'placement') setBefore(false);
+          setFrameView(view);
+        }}
         lookPreview={inspected} previewFilmLook={previewFilmLook} lookSearchRef={lookSearchRef}
         lookBatchCount={batchPhotoIds.filter(id => id !== selectedId).length} copyLook={copyFilmLookToSelection}
         lookComparison={trial && inspected && {
@@ -1309,9 +1355,9 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
       </button>}
       {pendingRemoval && <button type="button" className="secondary-button toast-action" disabled={!canRemovePhoto()}
         title={pendingRemoval.photo.name + ' 다시 넣기'} onClick={() => undoPhotoRemoval(pendingRemoval)}>
-        {message.removal ? '되돌리기' : '뺀 사진 복구'}
+        {message.removal ? '되돌리기' : '뺀 사진 복구'}{removals.current.length > 1 && ' · ' + removals.current.length + '장'}
       </button>}
-      <button className="icon-button" aria-label="알림 닫기" onClick={() => { finishRemoval(); setMessage(null); }}><X size={16} /></button>
+      <button className="icon-button" aria-label="알림 닫기" onClick={() => setMessage(null)}><X size={16} /></button>
     </div>}
   </div>
     {fileProgress && !workspaceMenu && !remaining && <div className="file-progress" role="status"><LoaderCircle size={16} className="spin" />{fileProgress}</div>}
@@ -1320,6 +1366,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
     <dialog ref={backupDialog} className="workspace-menu continue-import" aria-labelledby="backup-title" aria-describedby="backup-info">
       <h2 id="backup-title">작업 전체를 백업할까요?</h2>
       <p id="backup-info">작업 PNG는 한 장처럼 보이지만 <strong>원본 {photos.length}장 전체와 편집값</strong>을 담습니다. 공유할 사진만 저장하려면 완성 사진을 내보내세요.</p>
+      <BackupLutNotice photos={photos} />
       <footer>
         <button className="secondary-button" onClick={() => backupDialog.current?.close()}>취소</button>
         <button className="secondary-button" onClick={shareFinishedPhotos}>완성 사진 내보내기</button>
@@ -1336,7 +1383,7 @@ export default function App({ logoRevision = 0 }: { logoRevision?: number } = {}
       initialPhotoIds={batchPhotoIds} apply={confirmFrameBatch} close={() => setFrameBatchSource(undefined)} />}
     {captureBatch && <CaptureBatchDialog listImage={listImage} request={captureBatch} photos={photos} currentId={selectedId}
       initialPhotoIds={batchPhotoIds} apply={confirmCaptureBatch} close={() => setCaptureBatch(undefined)} />}
-    {workspaceMenu && <WorkspaceMenu photoCount={photos.length} share={shareFinishedPhotos} hasPhotos={photos.length > 0} status={fileProgress || saveStatus} busy={fileBusy} listState={listState} listNotice={listNotice} retry={() => void loadWorkspaces()} currentId={workspaceSession.id} works={savedWorks} listError={listError}
+    {workspaceMenu && <WorkspaceMenu photos={photos} photoCount={photos.length} share={shareFinishedPhotos} hasPhotos={photos.length > 0} status={fileProgress || saveStatus} busy={fileBusy} listState={listState} listNotice={listNotice} retry={() => void loadWorkspaces()} currentId={workspaceSession.id} works={savedWorks} listError={listError}
       capacity={<WorkspaceCapacity photos={photos} />} usage={usage} cleanImages={usage ? () => void inspectStorage(usage) : undefined} inspectStorage={safeToSave ? () => void inspectStorage() : undefined}
       close={closeWorkspaces} saveFile={() => void workspaceAction('file')} copy={() => void workspaceAction('copy')}
       importFile={() => projectInputRef.current?.click()} open={id => void workspaceAction('open', id)} />}

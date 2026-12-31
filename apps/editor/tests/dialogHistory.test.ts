@@ -15,6 +15,15 @@ test('창 안의 Ctrl+Z와 다시 실행은 전체 작업으로 넘어가지 않
     assert(stopped && prevented);
   }
 });
+test('닫기 확인 중에는 실행 취소와 반복 Esc가 부모 창으로 전달되지 않는다',()=>{
+  for (const key of ['z','y','Escape']) {
+    let stopped=false,prevented=false;
+    const e={key,ctrlKey:key!=='Escape',repeat:key==='Escape',nativeEvent:{},
+      stopPropagation(){stopped=true;},preventDefault(){prevented=true;}} as unknown as Parameters<typeof dialogKeyDown>[0];
+    dialogKeyDown(e);
+    assert(stopped && prevented);
+  }
+});
 test('열린 대화상자는 작업 열기와 저장을 차단한다',()=>{
   for(const key of ['s','o']){
     const e={key,ctrlKey:true,nativeEvent:{},target:{}} as Parameters<typeof workspaceCommand>[0];

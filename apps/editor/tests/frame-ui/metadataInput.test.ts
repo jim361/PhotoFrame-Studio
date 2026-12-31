@@ -47,13 +47,33 @@ test('all metadata fields show actual source input values, with manual origins a
   }
   const edited = { ...edit, ...api.metadataEditPatch(edit, 'lens', 'Summicron 50mm') };
   assert.equal(edited.frameDesign!.metadataOverrides!.lens, 'Summicron 50mm');
-  assert.deepEqual(edited.frameDesign!.fields, ['lens']);
+  assert.deepEqual(edited.frameDesign!.fields, []);
   assert.equal(edited.filmName, edit.filmName);
   const restored = { ...edited, ...api.metadataRestorePatch(edited, 'lens') };
   assert.equal(metadataApi.frameMetadataState(restored, metadata).lens.value, 'Original lens');
   assert.equal(restored.frameDesign!.metadataOverrides, undefined);
   assert.equal(metadataApi.frameMetadataState({ ...edit, ...api.metadataRestorePatch(edit, 'camera') }, metadata).camera.value, 'Original camera');
   assert.deepEqual(metadata, before);
+});
+
+test('미설정 상태의 첫 입력만 자동 표시하고, 전체 해제와 일부 선택은 보존한다', () => {
+  for (const frame of ['white', 'instant', 'instax-mini', 'split-signature'] as const) {
+    const blank = { frame, frameWidth: 6, caption: '' };
+    for (const [field, value] of [['camera', 'F3'], ['lens', '50mm'], ['date', '2026-12-31'],
+      ['time', '08:00'], ['iso', '100'], ['focalLength35mm', '50']] as const) {
+      const patch = api.metadataEditPatch(blank, field, value);
+      const visible = field === 'focalLength35mm' ? 'focalLength' : field;
+      assert.ok(settingsApi.designOptions({ ...blank, ...patch }).fields.includes(visible));
+      for (const fields of [[], ['aperture']] as const) {
+        const before = { ...blank, frameDesign: { basicCapture: true as const, fields: [...fields] } };
+        const after = api.metadataEditPatch(before, field, value);
+        assert.deepEqual(after.frameDesign?.fields, fields);
+        assert.ok(after.frameDesign?.metadataOverrides?.[field]);
+      }
+    }
+  }
+  const legacy = { frame: 'white' as const, frameWidth: 6, caption: '', captureFields: [] };
+  assert.deepEqual(api.metadataEditPatch(legacy, 'camera', 'F3').frameDesign?.fields, []);
 });
 
 test('manual numeric values preserve independent actual/equivalent lengths and distinguish clear from reset', () => {

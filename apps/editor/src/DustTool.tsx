@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { dialogKeyDown, useDialogHistory } from './useDialogHistory';
+import { useDraftClose } from './DraftCloseDialog';
 import { createPortal } from 'react-dom';
 import { Check, ChevronRight, Eraser, Minus, Plus, ScanSearch, Undo2, X } from 'lucide-react';
 import { NativePhotoRenderer } from './nativePhoto';
@@ -63,6 +64,11 @@ function DustDialog({photo,onChange,close}: Props & {close:()=>void}) {
   const list=useMemo(()=>queue.filter(c=>c.held===held),[queue,held]);
   const candidate=selected && list.includes(selected)?selected:list[0];
   const changed = useMemo(()=>marks!==initial && JSON.stringify(marks)!==JSON.stringify(initial),[marks,initial]);
+  const { requestClose, confirmation } = useDraftClose(changed, {
+    title: '먼지·흠집 제거 변경을 적용할까요?',
+    description: `확정한 ${marks.length}곳만 적용합니다. 미승인 후보는 제외됩니다. 버리면 이 창에서 바꾼 내용이 사라집니다.`,
+    busy: !!busy, close, apply,
+  });
   const editing = view==='marks'||view==='highlight';
   const inspecting = view==='highlight';
   const pending = inspecting && highlight?.level!==level;
@@ -266,9 +272,9 @@ function DustDialog({photo,onChange,close}: Props & {close:()=>void}) {
   }
 
   return <dialog ref={dialog} className="dust-dialog" aria-labelledby="dust-heading"
-    onKeyDown={e=>dialogKeyDown(e,move)} onCancel={e=>{e.preventDefault();close();}}>
+    onKeyDown={e=>dialogKeyDown(e,move)} onCancel={e=>{e.preventDefault();requestClose();}}>
     <header><Eraser size={17}/><h2 id="dust-heading">먼지·흠집 제거</h2><span title={base.name}>{base.name}</span>
-      <button type="button" aria-label="먼지·흠집 제거 닫기" onClick={close}><X size={17}/></button></header>
+      <button type="button" aria-label="먼지·흠집 제거 닫기" onClick={requestClose}><X size={17}/></button></header>
     <div className="dust-work">
       <div className="dust-viewport" ref={viewport}>
         {detail && <DustComparison photo={base} marks={proposed} candidate={!!candidate&&!block}/>}
@@ -334,8 +340,9 @@ function DustDialog({photo,onChange,close}: Props & {close:()=>void}) {
       <p role="status">{busy==='guard'?'검은 얼룩 확인 중…':busy==='load'?'원본 불러오는 중…':busy==='heal'?'복원 결과 만드는 중…':busy==='find'?'찾는 중…':pending?'강조 화면 만드는 중…':message||(full?'최대 80곳까지 선택할 수 있습니다.':lineFull?'흠집은 최대 20개까지 선택할 수 있습니다.':'')}</p>
     </aside>
     <footer><span>{reviewing?'승인한 곳만 적용 · 나머지 후보 제외':'원본 기준 · 구도와 프레임 적용 전'}</span>
-      <button type="button" onClick={close}>취소</button>
+      <button type="button" onClick={requestClose}>취소</button>
       <button type="button" className="dust-apply" onClick={apply} disabled={!!busy||!changed}><Check size={15}/>적용</button>
     </footer>
+    {confirmation}
   </dialog>;
 }

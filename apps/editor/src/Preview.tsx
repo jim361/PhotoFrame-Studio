@@ -23,6 +23,7 @@ import type { BrushBinding } from './NativeBrushOverlay';
 import { usesSolverLayout } from './frame-ui/settings.ts';
 import { framePreviewEdgeLimit } from './frame-ui/geometry.ts';
 import type { ProcessingRuntime } from './nativeRuntime.ts';
+import type { FooterRect } from './frame-ui/footerSnap.ts';
 import type { FramePreviewCapture } from './frame-ui/previewCapture.ts';
 import { frameFooterBounds, frameMatteBounds } from './previewFrameInspection.ts';
 import { frameOutputPixels, hasFrameOutputColors } from './frame-ui/output.ts';
@@ -47,10 +48,9 @@ type Props = {
   readPreview?: { current: ((photo: Photo) => string | undefined) | null };
   onBrightnessSample?: (photo: Photo, histogram: Histogram) => void;
   onFrameCapture?: (sample: { photo: Photo; capture: FramePreviewCapture }) => void;
-  captureOpen?: boolean;
   footerEditing?: boolean;
   toggleFooterEditing?: () => void;
-  footerOverlay?: (layoutReady: boolean) => ReactNode;
+  footerOverlay?: (layoutReady: boolean, crop?: FooterRect) => ReactNode;
 };
 
 type Job = { image?: HTMLImageElement; photo: Photo; before: boolean; clipping: boolean; detail: boolean; measureBrightness: boolean; previewEdge?: number;
@@ -113,18 +113,25 @@ function previewMatteBounds(geometry: ReturnType<typeof frameGeometry>, input: J
   return frameMatteBounds(geometry);
 }
 
-export default function Preview({ logoRevision, photo, before, setBefore, zoom, setZoom, shortcutRef, shortcutsDisabled, toolsHidden, toggleTools, relink, relinking, maskOverlay, update, updateNative, nativeMaskId, nativeRenderer, runtime, paused, brush, brushError, trial, trialBase, trialName, readPreview, onBrightnessSample, onFrameCapture, captureOpen = false, footerEditing, toggleFooterEditing, footerOverlay }: Props) {
+export default function Preview({ logoRevision, photo, before, setBefore, zoom, setZoom, shortcutRef, shortcutsDisabled, toolsHidden, toggleTools, relink, relinking, maskOverlay, update, updateNative, nativeMaskId, nativeRenderer, runtime, paused, brush, brushError, trial, trialBase, trialName, readPreview, onBrightnessSample, onFrameCapture, footerEditing, toggleFooterEditing, footerOverlay }: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
   const photoArea = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const footerDetailId = useId();
-  const [footerExpanded, setFooterExpanded] = useState(captureOpen);
+  const [footerExpanded, setFooterExpanded] = useState(() => {
+    try { return localStorage.getItem('photoframe-footer-expanded') === 'on'; }
+    catch { return false; }
+  });
+  function toggleFooter() {
+    setFooterExpanded(!footerExpanded);
+    try { localStorage.setItem('photoframe-footer-expanded', footerExpanded ? 'off' : 'on'); }
+    catch { /* The current session still keeps the user's choice. */ }
+  }
   const [insideOnly, setInsideOnly] = useState(false);
-  useEffect(() => { setFooterExpanded(captureOpen); }, [captureOpen]);
   const [area, setArea] = useState(() => ({ width: 700, height: 500, ratio: globalThis.devicePixelRatio || 1 }));
   const [source, setSource] = useState<{ src: string; image?: HTMLImageElement } | null>(null);
   const [renderLayout, setRenderLayout] = useState<{ view: string; layout: string; geometry: ReturnType<typeof frameGeometry>;
-    matte: ReturnType<typeof frameMatteBounds> } | null>(null);
+    raster: { width: number; height: number }; matte: ReturnType<typeof frameMatteBounds> } | null>(null);
   const [renderError, setError] = useState<Error | null>(null);
   const [fatalRenderError, setFatalRenderError] = useState<Error | null>(null);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -240,6 +247,7 @@ export default function Preview({ logoRevision, photo, before, setBefore, zoom, 
   const canExpandFooter = !error && !detailActive && previewPhoto.edit.frame !== 'none' &&
     previewPhoto.edit.frame !== 'vertical-band' && (!visibleLayout || !!footer);
   const showFooter = canExpandFooter && footerExpanded;
+  const showHandles = !error && !before && !clipping && !paused && !detailActive;
   const brushBinding: BrushBinding | undefined = photo.engine === 'lightcraft' && !before && !error && !paused
     && (brush.active || maskOverlay && photo.edit.native.masks?.some(m => m.id === nativeMaskId && m.shape.kind === 'brush'))
     ? { photo, tool: brush, selected: nativeMaskId, showMask: maskOverlay, commit: updateNative, error: brushError } : undefined;
@@ -342,7 +350,8 @@ export default function Preview({ logoRevision, photo, before, setBefore, zoom, 
               if (sameSize) context.clearRect(0, 0, canvas.width, canvas.height);
               context.drawImage(rendered, 0, 0);
               if (input.photo.engine === 'lightcraft') paintedFit.current = { input, canvas };
-              setRenderLayout({ view: viewKey, layout: layoutKey, geometry: nextGeometry, matte: previewMatteBounds(nextGeometry, input) });
+              setRenderLayout({ view: viewKey, layout: layoutKey, geometry: nextGeometry,
+                raster: { width: canvas.width, height: canvas.height }, matte: previewMatteBounds(nextGeometry, input) });
             }
             setDetailPixels(result.pixels ? { id: photo.id, src: photo.original?.src ?? photo.src, pixels: result.pixels } : null);
             setError(null);
@@ -486,7 +495,7 @@ export default function Preview({ logoRevision, photo, before, setBefore, zoom, 
     <div className="preview-meta">
       <span title={photo.name}>{photo.name}</span>
       {trial}
-      {margin && <span className="matte-size" title={matteLabel}>{outputRatio && `${outputRatio} · `}{margin}</span>}
+      {margin && <span className="matte-size" title={'현재 구도를 유지하고 바깥 여백으로 비율을 맞춥니다. ' + matteLabel}>{outputRatio && `${outputRatio} · `}{margin}</span>}
       <span title={renderInfo}>{paused ? '파일 처리 중 · 미리보기 대기' : rendering ? '보정 중…'
         : `${photo.original?.width ?? photo.width} × ${photo.original?.height ?? photo.height} px`}</span>
     </div>
@@ -512,7 +521,7 @@ export default function Preview({ logoRevision, photo, before, setBefore, zoom, 
           transform: `translate(${pan.x + innerOffsetX}px, ${pan.y + innerOffsetY}px) scale(${zoom})` }}>
           <canvas ref={canvasRef} role="img" aria-label={`${photo.name}, ${before ? '보정 전' : '보정 후'} 미리보기`} className={visibleLayout ? '' : 'canvas-loading'} style={{ width: '100%', height: '100%' }} />
           {paired && <span className="pair-label">{rendering ? '보정 중…' : trialName}</span>}
-          {!error && !before && !clipping && !paused && !detailActive && footerOverlay?.(layoutReady)}
+          {showHandles && (zoom <= 1 || footerEditing) && footerOverlay?.(layoutReady)}
           {photo.engine !== 'lightcraft' && maskStyle && !error && !before && maskOverlay && layoutReady && <div className="mask-photo-area" style={maskStyle}><MaskOverlay edit={photo.edit} update={update} /></div>}
           {photo.engine === 'lightcraft' && maskStyle && !error && !before && (maskOverlay || brush.active) && layoutReady && <div ref={photoArea} className="mask-photo-area" style={maskStyle}>
             {!brush.active && <NativeMaskOverlay value={photo.edit.native} onChange={native => updateNative({ native })} width={photo.original?.width ?? photo.width} height={photo.original?.height ?? photo.height} selected={nativeMaskId} />}
@@ -531,7 +540,8 @@ export default function Preview({ logoRevision, photo, before, setBefore, zoom, 
       {photo.credit && <a className="sample-credit" href={photo.credit.url} target="_blank" rel="noreferrer" title={photo.credit.label} onPointerDown={event => event.stopPropagation()}>샘플 출처 ↗</a>}
     </div>
     {showFooter && <PreviewFrameDetail id={footerDetailId} source={canvasRef} frame={visibleLayout?.geometry}
-      footer={footer ?? undefined} fittedWidth={(footer?.width ?? 0) * fit} />}
+      footer={footer ?? undefined} raster={visibleLayout?.raster} display={{ width: width * zoom, height: height * zoom }}
+      overlay={showHandles && footerEditing && footerOverlay ? crop => footerOverlay(layoutReady, crop) : undefined} />}
     <div className="preview-toolbar">
       <button className={`compare-button ${before ? 'active' : ''}`} aria-label="보정 전·후 전환" title={'보정 전·후 전환 (₩ 또는 \\)'} aria-keyshortcuts={'\\'} aria-pressed={before} onClick={() => setBefore(!before)}><SplitSquareHorizontal size={16} /><span>{before ? '보정 전' : '비교'}</span></button>
       {canCompare && <button type="button" className="preview-frame-detail-toggle preview-pair-toggle" aria-pressed={paired}
@@ -542,7 +552,7 @@ export default function Preview({ logoRevision, photo, before, setBefore, zoom, 
         {footerEditing ? '배치 완료' : '글·로고 배치'}
       </button>}
       {canExpandFooter && <button type="button" className="preview-frame-detail-toggle"
-        aria-pressed={showFooter} aria-controls={showFooter ? footerDetailId : undefined} onClick={() => setFooterExpanded(value => !value)}>
+        aria-pressed={showFooter} aria-controls={showFooter ? footerDetailId : undefined} onClick={toggleFooter}>
         <PanelBottom size={16} aria-hidden="true" />{showFooter ? '하단 닫기' : '하단 확대'}
       </button>}
       {matte && <div className="preview-frame-views" role="group" aria-label="출력 매트 미리보기">

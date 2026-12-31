@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="README.en.md">English</a> &nbsp;·&nbsp; <strong>日本語</strong></p>
 
-# PhotoFrame Studio 1.0.0
+# PhotoFrame Studio 1.0.1
 
 フィルムのスキャン画像やデジタル写真を整え、撮影情報をフレームに添える Windows 用写真編集ソフト。
 
@@ -11,7 +11,7 @@
 </p>
 <p align="center"><strong>Tokyo on film</strong> &nbsp; / &nbsp; 雑誌の表紙・情報バー・縦帯</p>
 
-**[Windows x64 インストーラー · 署名なし](https://github.com/jim361/PhotoFrame-Studio/releases/download/release-1.0.0/PhotoFrame-Studio-1.0.0-x64-setup.exe)** · [ブラウザでフレームを編集](https://jim361.github.io/PhotoFrame-Web/ "PhotoFrame Web") · [フレーム配置の実装](apps/editor/src/frame-ui/solverCanvas.ts) · [検証記録](docs/WINDOWS_DESKTOP.md)
+**[Windows x64 インストーラー · 署名なし](https://github.com/jim361/PhotoFrame-Studio/releases/download/release-1.0.1/PhotoFrame-Studio-1.0.1-x64-setup.exe)** · [ブラウザでフレームを編集](https://jim361.github.io/PhotoFrame-Web/ "PhotoFrame Web") · [フレーム配置の実装](apps/editor/src/frame-ui/solverCanvas.ts) · [検証記録](docs/WINDOWS_DESKTOP.md)
 
 ## 数本のフィルムから選んだ写真をまとめて仕上げる
 

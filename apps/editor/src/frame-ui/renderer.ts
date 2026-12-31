@@ -348,7 +348,7 @@ function checkLayout(layout: Layout, maxEdge: number) {
 function brandFor(edit: DesignFrameSettings, options: ReturnType<typeof designOptions>, metadata: DesignMetadata | undefined) {
   const overrides = edit.frameDesign?.metadataOverrides;
   const manualCamera = overrides?.camera ?? edit.frameDesign?.cameraLabel;
-  const brandId = options.logo === 'auto' ? resolveCaptureBrand(metadata, edit.frameDesign?.acceptScannerExif, manualCamera) : options.logo;
+  const brandId = options.logo === 'auto' ? resolveCaptureBrand(metadata, edit.frameDesign?.acceptScannerExif, manualCamera, edit.frameDesign?.fields) : options.logo;
   const brand = brandCatalog.find(value => value.id === brandId);
   return brand;
 }

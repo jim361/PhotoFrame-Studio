@@ -30,11 +30,12 @@ export function useDialogHistory<T>(initial:T) {
   };
 }
 
-export function dialogKeyDown(event:KeyboardEvent, move:(direction:Direction)=>void) {
+export function dialogKeyDown(event:KeyboardEvent, move?:(direction:Direction)=>void) {
   event.stopPropagation();
+  if (event.key === 'Escape' && event.repeat) event.preventDefault();
   if (!(event.ctrlKey || event.metaKey) || event.altKey || event.nativeEvent.isComposing) return;
   const key = event.key.toLowerCase();
   if (key !== 'z' && key !== 'y') return;
   event.preventDefault();
-  if (!event.repeat) move(key === 'y' || event.shiftKey ? 'redo' : 'undo');
+  if (!event.repeat) move?.(key === 'y' || event.shiftKey ? 'redo' : 'undo');
 }

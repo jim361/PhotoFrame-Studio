@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useState } from 'react';
-import { defaultFrameBorderColor, defaultMatteColor, frameOutputPixels, frameQuickRatios, matchFrameQuickRatio, validFrameOutput } from './output.ts';
+import { defaultFrameBorderColor, defaultMatteColor, frameQuickRatios, inspectPrintOutput, matchFrameQuickRatio, maxPrintDpi, validFrameOutput } from './output.ts';
 import type { FrameOutput, StoredFrameOutput } from './output';
 import { frameOutputAppearance } from './frameOutputAppearance.ts';
 import { maxFrameEdge } from '../photoLimits.ts';
@@ -63,8 +63,10 @@ export function OutputControls({ value, onApply, openExport }: { value?: FrameOu
   const applied = toDraft(value);
   const draft = active?.draft ?? applied;
   const output = toOutput(draft);
-  const invalid = output !== undefined && !validFrameOutput(output);
-  const pixels = !invalid && output?.mode === 'print' ? frameOutputPixels(output) : undefined;
+  const print = output?.mode === 'print' ? inspectPrintOutput(output) : undefined;
+  const pixels = print?.pixels;
+  const suggestedDpi = print?.suggestedDpi;
+  const invalid = !!print?.warning || (output !== undefined && !validFrameOutput(output));
   const change = (next: Draft, appearanceEdited = active?.appearanceEdited ?? false) => setPending({ value, draft: next, appearanceEdited });
   const currentRatio = value?.mode === 'ratio' ? matchFrameQuickRatio(value) : undefined;
   const customLabel = value?.mode === 'print' ? '인쇄 크기 적용 중'
@@ -92,7 +94,7 @@ export function OutputControls({ value, onApply, openExport }: { value?: FrameOu
   }
 
   function applyQuickAppearance(next: SizedDraft) {
-    if (active) {
+    if (active || invalid) {
       change(next, true);
       return;
     }
@@ -106,12 +108,12 @@ export function OutputControls({ value, onApply, openExport }: { value?: FrameOu
     const outOfRange = !Number.isFinite(number) || number < min || number > max || (integer && !Number.isInteger(number));
     return <label className="caption-label">{label}
       <input type="number" min={min} max={max} step={integer ? 1 : 'any'} value={input}
-        aria-invalid={outOfRange || undefined} aria-describedby={invalid ? `${id}-error` : undefined}
+        aria-invalid={outOfRange || (integer && !!suggestedDpi) || undefined} aria-describedby={invalid ? `${id}-error` : undefined}
         onChange={event => onChange(event.target.value)} />
     </label>;
   }
 
-  return <section className="frame-output-controls" aria-label="프레임 출력 규격">
+  return <section className="frame-output-controls" data-output-pending={!!active || undefined} aria-label="프레임 출력 규격">
     <h3>완성본 비율</h3>
     <div className="frame-strip-choices frame-output-quick ratio-choices" role="group" aria-label="완성본 비율 빠른 선택">
       <button type="button" className="frame-action" aria-pressed={!value} onClick={() => {
@@ -119,7 +121,9 @@ export function OutputControls({ value, onApply, openExport }: { value?: FrameOu
       }}>자동</button>
       {frameQuickRatios.map(({ label, width, height }) => <button key={label} type="button" className="frame-action" style={{ '--ratio-width': width / height * 26 + 'px' } as React.CSSProperties}
         aria-pressed={currentRatio?.label === label} onClick={() => {
-          if (currentRatio?.label === label) setPending(undefined);
+          if (active?.appearanceEdited && draft.mode !== 'auto') {
+            apply({ mode: 'ratio', width, height, ...colors(draft) }, true);
+          } else if (currentRatio?.label === label) setPending(undefined);
           else apply({ mode: 'ratio', width, height, ...newOutputColors(value) });
         }}>{label}</button>)}
     </div>
@@ -140,12 +144,21 @@ export function OutputControls({ value, onApply, openExport }: { value?: FrameOu
       {draft.mode === 'print' && <>
         {numberField('가로 (mm)', draft.widthMm, .1, 2000, widthMm => change({ ...draft, widthMm }))}
         {numberField('세로 (mm)', draft.heightMm, .1, 2000, heightMm => change({ ...draft, heightMm }))}
-        {numberField('DPI', draft.dpi, 1, 2400, dpi => change({ ...draft, dpi }), true)}
+        {numberField('DPI', draft.dpi, 1, maxPrintDpi, dpi => change({ ...draft, dpi }), true)}
         {pixels && <p className="control-note">계산 크기: {pixels.width} × {pixels.height} px</p>}
         <p className="control-note">DPI는 픽셀 크기를 계산하는 데만 사용합니다. 파일에 DPI 태그를 기록하거나 사진을 인쇄하지 않습니다.</p>
         <p className="control-note">출력 시 원본 크기를 선택해 규격을 유지하세요. 8비트와 16비트 완성 프레임은 긴 변 {maxFrameEdge}px, 1억 2,800만 화소까지 지원합니다.</p>
       </>}
     </details>
+    {invalid && <p className="frame-warning" role="status" id={`${id}-error`}>
+      {draft.mode === 'ratio' ? '가로와 세로 비율을 각각 0.01~100 사이로 입력해 주세요.'
+        : print?.warning ?? '출력 규격을 확인해 주세요.'}
+      {' 기존 규격은 그대로 유지됩니다.'}
+    </p>}
+    {draft.mode === 'print' && suggestedDpi !== undefined &&
+      <button type="button" className="frame-action" onClick={() => change({ ...draft, dpi: String(suggestedDpi) })}>
+        {`추천값 ${suggestedDpi} DPI로 변경`}
+      </button>}
     {draft.mode !== 'auto' && <>
       <div className="matte-choice" role="group" aria-label="바깥 여백 색">
         <h3>바깥 여백</h3>
@@ -177,11 +190,6 @@ export function OutputControls({ value, onApply, openExport }: { value?: FrameOu
         </label>}
       </div>
     </>}
-    {invalid && <p className="frame-warning" role="status" id={`${id}-error`}>
-      {draft.mode === 'ratio' ? '가로와 세로 비율을 각각 0.01~100 사이로 입력해 주세요.'
-        : '각 변은 0.1~2000 mm, DPI는 1~2400 사이의 정수여야 합니다. 계산한 각 변은 1 px 이상이어야 합니다.'}
-      {' 기존 규격은 그대로 유지됩니다.'}
-    </p>}
     {active && <div className="frame-metadata-actions">
       <button type="button" disabled={invalid} onClick={() => {
         if (invalid) return;

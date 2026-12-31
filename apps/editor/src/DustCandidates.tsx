@@ -55,7 +55,9 @@ export function CandidateReview({list,selected,disabled,choose,total,held,source
         <button type="button" disabled={disabled} onClick={reject}><X size={15}/>제외</button>
         <button type="button" className="dust-approve" disabled={disabled||!!block} onClick={approve}><Check size={15}/>{selected.adjusted?'조정안 승인':'승인'}</button>
       </div>
-    </> : <p>남은 큰 점은 보류 목록에서 확인하세요.</p>}
+    </> : <p role="status">{held
+      ? `보류 후보가 없습니다. 일반 목록에서 남은 후보 ${total-count}곳을 확인하세요.`
+      : `일반 후보가 없습니다. 보류 목록에서 큰 점 ${count}곳을 확인하세요.`}</p>}
     <p>승인한 곳만 적용됩니다.</p>
   </div>;
 }

@@ -22,24 +22,48 @@
   .app .lc-panel .panel-content { min-width:0; min-height:0; grid-area:content }
 }
 .app .lc-panel .editor-tabs {
-  grid-area:tabs; display:flex; flex-direction:column; gap:7px; align-items:center;
+  --tool-height:52px; --tool-gap:7px; --group-gap:12px; --rail-padding:12px;
+  grid-area:tabs; display:flex; flex-direction:column; gap:var(--tool-gap); align-items:center;
   align-self:stretch; background:#282828; border:0; border-left:1px solid #171717;
-  padding:12px 0; overflow-y:auto; scrollbar-width:thin;
+  padding:var(--rail-padding) 0; overflow-y:auto; scrollbar-width:thin;
+  position:relative; isolation:isolate;
 }
-.app .lc-panel .editor-tabs::before,.app .lc-panel .editor-tabs::after,
-.app .lc-panel .editor-tabs > button::after,.app .lc-panel .editor-tabs > button::before {content:none}
+.app .lc-panel .editor-tabs:has(#tab-frame[aria-selected=true], #tab-frame ~ [aria-selected=true]) {
+  --group-offset:var(--group-gap);
+}
+.app .lc-panel .editor-tabs::after {
+  content:""; position:absolute; top:var(--rail-padding); z-index:-1; pointer-events:none;
+  width:44px; height:var(--tool-height); border-radius:8px; background:#48433d;
+  box-shadow:inset 0 1px #ffffff12, 0 1px 3px #0003;
+  transform:translateY(calc(var(--tab-index) * (var(--tool-height) + var(--tool-gap)) + var(--group-offset, 0px)));
+}
 .app .lc-panel .editor-tabs > button {
   display:flex; flex-direction:column; gap:5px; align-items:center; justify-content:center; flex:none;
-  width:44px; height:52px; min-height:0; font-weight:500; font-size:11px; line-height:1.15;
-  border:0; border-radius:6px; color:#c0c0c0; padding:0; background:transparent;
+  width:44px; height:var(--tool-height); min-height:0; font-weight:500; font-size:11px; line-height:1.15;
+  border:0; border-radius:8px; color:#c0c0c0; padding:0; background:transparent; white-space:nowrap;
 }
-.app .lc-panel .editor-tabs > button:is(:hover,:focus-visible) {background:#393939;color:#fff}
-.app .lc-panel .editor-tabs > button[aria-selected=true] {color:var(--accent); background:#43403c}
-.app .lc-panel .editor-tabs > button[aria-selected=true] span { transform:none }
+.app .lc-panel .editor-tabs > button:hover:not([aria-selected=true]) {background:#ffffff0e;color:#fff}
+.app .lc-panel .editor-tabs > button[aria-selected=true] {color:var(--accent);font-weight:600}
 .app .lc-panel .editor-tabs > button:focus-visible {outline:2px solid #fff;outline-offset:1px}
-.app .lc-panel .editor-tabs > #tab-frame {margin-top:12px; position:relative}
+.app .lc-panel .editor-tabs > #tab-frame {margin-top:var(--group-gap); position:relative}
 .app .lc-panel .editor-tabs > #tab-frame::before {
   content:"";position:absolute;top:-10px;height:1px;left:5px;right:5px;background:#505050;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .app .lc-panel .editor-tabs::after {
+    transition:transform 310ms cubic-bezier(.24,.86,.24,1.045), scale 250ms cubic-bezier(.2,1.5,.4,1);
+  }
+  .app .lc-panel .editor-tabs:has(> button:active)::after {scale:.9; transition-duration:310ms,65ms}
+  .app .lc-panel .editor-tabs > button {transition:color 150ms ease, background-color 120ms ease}
+  .app .lc-panel .editor-tabs > button svg {transition:transform 180ms ease-out}
+  .app .lc-panel .editor-tabs > button:active svg {transform:scale(.86)}
+  .app .lc-panel .editor-tabs > button[aria-selected=true] svg {animation:tool-zoom 320ms ease-out}
+  @keyframes tool-zoom {
+    0% {transform:scale(.88)}
+    50% {transform:scale(1.17)}
+    80% {transform:scale(.98)}
+    100% {transform:scale(1)}
+  }
 }
 .lc-panel-heading {grid-area:heading;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #181818;padding:0 17px}
 .lc-panel-heading strong{font-size:15px;font-weight:650;letter-spacing:-.02em}
@@ -75,7 +99,7 @@
 .lc-geometry input[type=range]{width:100%}
 @media(max-width:900px){
   .app .controls-panel.lc-panel {grid-template-columns:minmax(0,1fr) 52px; grid-template-rows:36px minmax(0,1fr);grid-template-areas:"heading tabs" "content tabs"}
-  .app .lc-panel .editor-tabs{padding:5px 0}
+  .app .lc-panel .editor-tabs{--rail-padding:5px}
 }
 
 .local-logos > div { display: flex; gap: 6px; flex-wrap: wrap; }

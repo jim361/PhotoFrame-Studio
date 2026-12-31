@@ -133,7 +133,7 @@ const edit: FrameSettings = {
   captionAlign: 'right', filmName: 'Portra 400', captureFields: ['lens', 'camera'],
 };
 const metadata: CaptureMetadata = { status: 'present', date: '2026.11.05', camera: 'Test Camera' };
-type FrameOptions = Pick<Parameters<typeof FrameControls>[0], 'footerEditor' | 'openFooterEditor' | 'closeFooterEditor' | 'openFrameBatch' | 'openCaptureBatch' | 'openExport'>;
+type FrameOptions = Pick<Parameters<typeof FrameControls>[0], 'footerEditor' | 'navigation' | 'openFrameBatch' | 'openCaptureBatch' | 'openExport' | 'openCompose' | 'photoSize'>;
 function render(value: FrameSettings = structuredClone(edit), { metadata: info, preview, update, ...options }: FrameOptions & {
   metadata?: CaptureMetadata; preview?: FramePreviewCapture; update?: Parameters<typeof FrameControls>[0]['update'];
 } = { metadata }, renderControls = FrameControls) {
@@ -444,7 +444,7 @@ test('five legacy frames opt in explicitly and edit only this photo’s film tok
     const old = render(legacy);
     assert.doesNotMatch(old.html, /aria-label="필름 코드 표시"/);
     const migrate = button(old, '새 배치 사용');
-    assert.ok(elements(viewPanel(old, 'content').props.children).includes(migrate));
+    assert.ok(elements(viewPanel(old, 'placement').props.children).includes(migrate));
     assert.ok(elements(control(old, '위치 편집').props.children).includes(migrate));
     migrate.props.onClick();
     const converted: FrameSettings = { ...legacy, ...old.patches[0] };
@@ -607,6 +607,62 @@ test('photo examples render one preview per visible category with a frame', () =
     assert.deepEqual(cards.map(n => n.props['data-frame']), styleButtons(ui).slice(1).map(n => n.props.value));
     assert.equal(cards.length, 5);
     assert.ok(cards.every(n => n.props['aria-hidden'] === 'true'));
+  }
+});
+
+test('표시·배치·출력은 선택 항목 대신 실제 배치 요소와 적용 규격을 한 번만 보여 준다', () => {
+  const box = { x: 0, y: 0, width: 1, height: 1 };
+  const preview: FramePreviewCapture = { lines: [], footerLayout: { bounds: box, elements: [
+    { id: 'logo', block: 'logo', text: '', box }, { id: 'caption', block: 'caption', text: '글', box },
+  ] } };
+  for (const view of ['capture', 'content', 'placement', 'output'] as const) {
+    const ui = render({ ...edit, frameOutput: { mode: 'ratio', width: 4, height: 5 } },
+      { preview, navigation: { view, setView() {} } });
+    assert.equal(textOf(one(ui, node => node.props.className === 'frame-overview')), '테두리표시 2개4:5');
+    assert.deepEqual(ui.patches, []);
+  }
+  const legacy = render(edit, { preview: { lines: [{ text: '글', align: 'left' }], logo: 'Nikon' },
+    navigation: { view: 'content', setView() {} } });
+  assert.match(legacy.html, /표시 2개/);
+});
+
+test('넓은 여백 비교는 직접 선택해야 적용하고 출력 초안과 구도를 보호한다', () => {
+  const value: FrameSettings = { ...edit, frameOutput: { mode: 'print', widthMm: 100, heightMm: 125, dpi: 300 } };
+  const before = structuredClone(value);
+  let moved = 0;
+  const ui = render(value, { navigation: { view: 'output', setView() {} }, photoSize: { width: 1280, height: 575 },
+    openCompose: () => moved++, preview: { lines: [], image: 'local' } });
+  const blur = button(ui, '흐린 배경으로 변경');
+  blur.props.onMouseEnter();
+  blur.props.onFocus();
+  blur.props.onKeyDown({ key: 'Escape', stopPropagation() {}, preventDefault() {} });
+  assert.doesNotMatch(ui.html, /사진 전체 유지/);
+  const panel = viewPanel(ui, 'output').props.ref;
+  panel.current = { querySelector: (selector: string) => selector === '[data-output-pending]' };
+  blur.props.onClick();
+  button(ui, '구도').props.onClick();
+  assert.equal(moved, 0);
+  assert.deepEqual(ui.patches, []);
+  panel.current = null;
+  button(ui, '구도').props.onClick();
+  assert.equal(moved, 1);
+  blur.props.onClick();
+  assert.deepEqual(ui.patches, [captureValuesApi.frameSelectionPatch(value, 'blurred-print')]);
+  assert.equal(Object.hasOwn(ui.patches[0], 'frameOutput'), false);
+  assert.deepEqual(value, before);
+  const narrow = render(value, { navigation: { view: 'output', setView() {} }, photoSize: { width: 800, height: 1000 } });
+  assert.doesNotMatch(narrow.html, /넓은 여백 비교/);
+});
+
+test('사진 비교는 프레임 카드 안에서만 제공한다', () => {
+  const Menu = loadFrameControls({ ...React, useState(initial: unknown) {
+    return React.useState(initial === false ? true : initial);
+  } });
+  for (const author of ['  ', '김하늘']) {
+    const ui = render({ ...edit, frameDesign: { author } }, {}, Menu);
+    assert.doesNotMatch(ui.html, /작가 서명|촬영 기록|여행 연작/);
+    button(ui, '정보 바').props.onFocus();
+    assert.deepEqual(ui.patches, []);
   }
 });
 
@@ -1061,15 +1117,15 @@ test('instant keeps the existing fixed ratio migration available in paper settin
   assert.equal(fixed.patches[0].frameDesign?.layoutRevision, undefined);
 });
 
-test('frame opens on the Frame tab and gives all four tabs their associated panels', () => {
+test('frame opens on the Frame tab and gives all five tabs their associated panels', () => {
   const ui = render();
   const switcher = control(ui, '프레임 설정 구역');
   const buttons = elements(switcher.props.children).filter(node => node.type === 'button');
   assert.equal(switcher.props.role, 'tablist');
   assert.deepEqual(buttons.map(node => [node.props.children, node.props['aria-selected'], node.props.tabIndex]),
-    [['프레임', true, 0], ['촬영 정보', false, -1], ['글·로고', false, -1], ['출력 설정', false, -1]]);
-  assert.equal(ui.elements.filter(node => node.props.role === 'tabpanel').length, 4);
-  for (const [index, view] of ['shape', 'capture', 'content', 'output'].entries()) {
+    [['프레임', true, 0], ['촬영 정보', false, -1], ['글·로고', false, -1], ['배치', false, -1], ['출력 설정', false, -1]]);
+  assert.equal(ui.elements.filter(node => node.props.role === 'tabpanel').length, 5);
+  for (const [index, view] of ['shape', 'capture', 'content', 'placement', 'output'].entries()) {
     const panel = viewPanel(ui, view);
     const tab = buttons[index];
     assert.equal(tab.props.role, 'tab');
@@ -1089,128 +1145,51 @@ test('frame opens on the Frame tab and gives all four tabs their associated pane
   }
   assert.ok(elements(viewPanel(ui, 'output').props.children).some(node => node.type === OutputControls));
   assert.match(ui.html, /<details[^>]*aria-label="프레임 스타일 재사용"><summary>내 프레임 스타일<\/summary>/);
-  assert.ok(ui.elements.filter(node => node.type === 'details').every(node => !node.props.open));
+  assert.ok(disclosure(ui, '공통 글자 서식').props.open);
+  assert.ok(!advanced.props.open);
 });
 
-test('vertical bands and blurred prints expose the inspector before text and capture fields', () => {
+test('placement is separate from text entry for every editable frame family', () => {
   const inspector = React.createElement('div', { 'aria-label': 'Inspector fixture' });
-  for (const frame of ['vertical-band', 'blurred-print'] as const) {
+  for (const frame of ['white', 'vertical-band', 'blurred-print', 'magazine', 'split-signature'] as const) {
     const ui = render({ ...edit, frame }, { footerEditor: inspector });
+    const placement = viewPanel(ui, 'placement');
+    assert.equal(placement.props.hidden, false);
+    assert.ok(elements(placement.props.children).includes(inspector));
     assert.ok(elements(control(ui, '위치 편집').props.children).includes(inspector));
-    const content = viewPanel(ui, 'content');
-    assert.equal(content.props.hidden, false);
-    assert.equal(elements(content.props.children)[0], control(ui, '위치 편집'));
-    assert.ok(elements(content.props.children).includes(inspector));
-    assert.ok(!elements(viewPanel(ui, 'shape').props.children).includes(inspector));
+    for (const view of ['shape', 'capture', 'content', 'output']) {
+      assert.equal(viewPanel(ui, view).props.hidden, true);
+      assert.ok(!elements(viewPanel(ui, view).props.children).includes(inspector));
+    }
+    assert.ok(elements(viewPanel(ui, 'content').props.children).includes(disclosure(ui, '공통 글자 서식')));
     if (frame === 'blurred-print') assert.doesNotMatch(ui.html, /네 변 여백 설정은 보관/);
   }
 });
 
-test('preview selection opens the content inspector and leaving by click or keyboard ends position editing', () => {
-  type Selection = import('../src/frame-ui/previewCapture').FooterElement;
-  const Inspector = (_props: { selected?: Selection }) => null;
-  const activeInspector = (selected?: Selection) => React.createElement(Inspector, { selected });
-  let footerEditor: React.ReactNode;
-  let view: string | undefined;
-  let effectIndex: number;
-  let pendingEffects: (() => void)[];
-  const effectDeps: unknown[][] = [];
-  const calls: string[] = [];
+test('empty placement links lead to the right controls without applying a frame or editing the photo', () => {
+  const views: string[] = [];
+  const navigation = { view: 'placement' as const, setView: (view: string) => views.push(view) };
+  const empty = render({ ...edit, frame: 'none' }, { navigation });
+  button(empty, '프레임 선택').props.onClick();
+  const blank = render(edit, { navigation, preview: { lines: [] } });
+  button(blank, '촬영 정보 입력').props.onClick();
+  button(blank, '글·로고 추가').props.onClick();
+  const blocked = render(edit, { navigation, preview: { lines: [], error: '하단 띠가 좁습니다.' } });
+  button(blocked, '프레임 설정').props.onClick();
+  assert.deepEqual(views, ['shape', 'capture', 'content', 'shape']);
+  assert.deepEqual([...empty.patches, ...blank.patches, ...blocked.patches], []);
+});
+
+test('standalone keyboard navigation includes placement and wraps at the ends', () => {
   const focus: string[] = [];
-  const scrolled: number[] = [];
-  const openFooterEditor = () => { calls.push('open'); footerEditor = activeInspector(); };
-  const closeFooterEditor = () => { calls.push('close'); footerEditor = undefined; };
-  const Menu = loadFrameControls({
-    ...React,
-    useState(initial: unknown) {
-      return initial === 'shape' || initial === 'content'
-        ? [view ?? initial, (next: string) => { view = next; }]
-        : React.useState(initial);
-    },
-    useLayoutEffect(effect: () => void, deps: unknown[]) {
-      const index = effectIndex++;
-      if (!deps.every((value, key) => Object.is(value, effectDeps[index]?.[key])) || !effectDeps[index]) pendingEffects.push(effect);
-      effectDeps[index] = deps;
-    },
-  });
-  function paint() {
-    function draw() {
-      effectIndex = 0;
-      pendingEffects = [];
-      const ui = render(edit, { footerEditor, openFooterEditor, closeFooterEditor }, Menu);
-      one(ui, node => node.props.className === 'frame-edit-sections').props.ref.current = {
-        closest: () => ({ scrollTo: ({ top }: { top: number }) => scrolled.push(top) }),
-      };
-      for (const effect of pendingEffects) effect();
-      return ui;
-    }
-    const beforeEffect = view;
-    const ui = draw();
-    return view === beforeEffect ? ui : draw();
-  }
-  function verifyInspector(ui: Rendered) {
-    assert.equal(viewPanel(ui, 'content').props.hidden, false);
-    assert.equal(one(ui, node => node.type === Inspector), footerEditor);
-    assert.equal(elements(viewPanel(ui, 'content').props.children)[0], control(ui, '위치 편집'));
-  }
-  function press(ui: Rendered, label: string, key: string) {
-    button(ui, label).props.onKeyDown({ key, preventDefault: () => focus.push('prevent'), currentTarget: {
+  const ui = render();
+  for (const [label, key] of [['글·로고', 'ArrowRight'], ['배치', 'ArrowRight'], ['출력 설정', 'Home'],
+    ['프레임', 'ArrowLeft'], ['출력 설정', 'ArrowRight'], ['배치', 'End']]) {
+    button(ui, label).props.onKeyDown({ key, preventDefault: () => {}, currentTarget: {
       parentElement: { querySelector: (selector: string) => ({ focus: () => focus.push(selector) }) },
     } });
   }
-  button(paint(), '글·로고').props.onClick();
-  let ui = paint();
-  assert.equal(viewPanel(ui, 'content').props.hidden, false);
-  assert.deepEqual(calls, []);
-
-  press(ui, '글·로고', 'ArrowRight');
-  ui = paint();
-  assert.equal(viewPanel(ui, 'output').props.hidden, false);
-  footerEditor = activeInspector('caption');
-  ui = paint();
-  verifyInspector(ui);
-  assert.deepEqual(calls, []);
-
-  const scrollsBeforeSelection = scrolled.length;
-  footerEditor = activeInspector('logo');
-  ui = paint();
-  verifyInspector(ui);
-  assert.deepEqual(scrolled.slice(scrollsBeforeSelection), [0]);
-
-  press(ui, '글·로고', 'End');
-  ui = paint();
-  assert.equal(viewPanel(ui, 'output').props.hidden, false);
-  assert.ok(!ui.elements.some(node => node.type === Inspector));
-
-  press(ui, '출력 설정', 'Home');
-  ui = paint();
-  assert.equal(viewPanel(ui, 'shape').props.hidden, false);
-  press(ui, '프레임', 'ArrowLeft');
-  ui = paint();
-  press(ui, '출력 설정', 'ArrowRight');
-  ui = paint();
-  assert.equal(viewPanel(ui, 'shape').props.hidden, false);
-  footerEditor = activeInspector('caption');
-  ui = paint();
-  verifyInspector(ui);
-  button(ui, '프레임').props.onClick();
-  ui = paint();
-  assert.equal(viewPanel(ui, 'shape').props.hidden, false);
-  assert.ok(!ui.elements.some(node => node.type === Inspector));
-
-  button(ui, '글·로고').props.onClick();
-  ui = paint();
-  button(ui, '위치 편집 시작').props.onClick();
-  ui = paint();
-  verifyInspector(ui);
-  button(ui, '배치 완료').props.onClick();
-  ui = paint();
-  assert.equal(viewPanel(ui, 'content').props.hidden, false);
-  assert.ok(!ui.elements.some(node => node.type === Inspector));
-  assert.ok(button(ui, '위치 편집 시작'));
-  assert.deepEqual(calls, ['close', 'close', 'open', 'close']);
-  assert.deepEqual(focus, ['prevent', 'button[value="output"]', 'prevent', 'button[value="output"]',
-    'prevent', 'button[value="shape"]', 'prevent', 'button[value="output"]', 'prevent', 'button[value="shape"]']);
+  assert.deepEqual(focus, ['placement','output','shape','output','shape','output'].map(key => 'button[value="' + key + '"]'));
 });
 
 test('selecting the palette shows its controls once in the inspector and keeps the display selector', () => {
@@ -1220,16 +1199,18 @@ test('selecting the palette shows its controls once in the inspector and keeps t
     const paletteEditor = selected === 'palette' ? React.createElement(PaletteControls) : undefined;
     const ui = render(settings, { footerEditor: React.createElement(Inspector, { selected, paletteEditor }) });
     assert.equal(control(ui, '컬러 팔레트').props.value, 'strip');
-    assert.equal(ui.html.match(/data-palette-controls/g)?.length, 1);
+    assert.equal(ui.html.match(/data-palette-controls/g)?.length ?? 0, selected === 'palette' ? 1 : 0);
+    const display = render(settings, { navigation: { view: 'content', setView() {} } });
+    assert.equal(display.html.match(/data-palette-controls/g)?.length, 1);
     const inspector = control(ui, '위치 편집');
     const content = viewPanel(ui, 'content');
-    assert.equal(elements(content.props.children).some(node => node.type === PaletteControls), selected !== 'palette');
+    assert.equal(elements(content.props.children).some(node => node.type === PaletteControls), false);
     assert.equal(one(ui, node => node.type === Inspector).props.paletteEditor, paletteEditor);
     assert.ok(elements(inspector.props.children).some(node => node.type === Inspector));
   }
 });
 
-test('the outer controls forward the inspector callbacks and close it when leaving with click or keyboard', () => {
+test('the tool rail routes placement, keyboard navigation and content to the same controlled view', () => {
   const panelSource = readFileSync(new URL('../src/Controls.tsx', import.meta.url), 'utf8');
   const panel = ts.transpileModule(panelSource, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
@@ -1245,7 +1226,7 @@ test('the outer controls forward the inspector callbacks and close it when leavi
   const props: Parameters<typeof Controls>[0] = {
     photo: { id: 'photo', name: 'Photo', width: 800, height: 600, src: 'photo', edit: { ...editorApi.initialEdit, ...edit } },
     tab: 'frame', setTab: tab => calls.push(tab), frameView: 'shape', setFrameView: view => calls.push(view), updateFrame: () => {}, updateFilmLook: () => {}, importCube: async () => {},
-    footerEditor: React.createElement('div'), openFooterEditor: () => {}, closeFooterEditor: () => calls.push('close'),
+    footerEditor: React.createElement('div'),
   };
   let tree: React.ReactNode;
   function Probe() { tree = Controls(props); return null; }
@@ -1253,13 +1234,14 @@ test('the outer controls forward the inspector callbacks and close it when leavi
   const nodes = elements(tree);
   const menu = nodes.find(node => node.type === FrameControls)!;
   assert.equal(menu.key, props.photo.id);
-  assert.equal(menu.props.openFooterEditor, props.openFooterEditor);
-  assert.equal(menu.props.closeFooterEditor, props.closeFooterEditor);
+  assert.equal(menu.props.navigation.setView, props.setFrameView);
+  nodes.find(node => node.props.id === 'tab-placement')!.props.onClick();
+  assert.deepEqual(calls, ['placement', 'frame']);
   nodes.find(node => node.props.id === 'tab-look')!.props.onClick();
   nodes.find(node => node.props.id === 'tab-frame')!.props.onKeyDown({ key: 'ArrowLeft', preventDefault() {}, stopPropagation() {} });
-  assert.deepEqual(calls, ['close', 'look', 'close', 'look']);
+  assert.deepEqual(calls, ['placement', 'frame', 'look', 'look']);
   nodes.find(node => node.props.id === 'tab-display')!.props.onClick();
-  assert.deepEqual(calls.slice(-3), ['close', 'capture', 'frame']);
+  assert.deepEqual(calls.slice(-2), ['capture', 'frame']);
 });
 
 test('applying a stored style ends active placement even when the frame ID stays the same', () => {
@@ -1268,7 +1250,7 @@ test('applying a stored style ends active placement even when the frame ID stays
   let closed = 0;
   for (const accepted of [false, true]) {
     const ui = render(edit, { footerEditor: React.createElement('div'), update: () => accepted,
-      closeFooterEditor: () => { closed++; } });
+      navigation: { view: 'placement', setView: view => { assert.equal(view, 'shape'); closed++; } } });
     const library = one(ui, node => node.type === StyleLibraryControls);
     assert.equal(library.props.update(patch), accepted);
     assert.deepEqual(ui.patches, [patch]);
@@ -1310,7 +1292,7 @@ test('missing capture and footer overflow actions still focus their actual contr
   let closed = false;
   const overflow = render(edit, {
     preview: { lines: [], error: '하단 띠가 좁습니다.', footerOverflow: true }, footerEditor: active,
-    closeFooterEditor: () => { closed = true; },
+    navigation: { view: 'placement', setView: view => { closed = view === 'shape'; } },
   }, Menu);
   const paperSettings = { open: false, parentElement: null };
   bindOptions(overflow, 'shape', paperSettings);
@@ -1376,7 +1358,7 @@ test('text and logo keep capture inputs and one common formatting disclosure for
     assert.ok(content.includes(formatting));
     assert.ok(content.indexOf(control(ui, '작가명')) < content.indexOf(formatting));
     assert.ok(content.indexOf(formatting) < content.indexOf(control(ui, '표시할 로고')));
-    assert.equal(formatting.props.open, undefined);
+    assert.equal(formatting.props.open, true);
     assert.ok(elements(formatting.props.children).includes(control(ui, '프레임 문구 편집')));
     assert.equal(control(ui, '문구 크기').props.value, edit.captionSize);
     assert.ok(elements(formatting.props.children).some(node => node.type === 'input' && node.props.value === edit.captionFont && node.props.checked));

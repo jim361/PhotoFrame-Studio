@@ -164,7 +164,7 @@ function harness(original: Photo, loadFailure?: Error, geometryFor?: (input: Pho
   const defaultProps = { photo: original, before: false, maskOverlay: false, zoom: 1, nativeRenderer: native, runtime: 'wasm' as ProcessingRuntime,
     paused: false, brush: initialBrushTool(), brushError: noop,
     setBefore: noop, setZoom: noop, update: noop, updateNative: noop, toggleTools: noop, relink: noop, relinking: false, nativeMaskId: null };
-  let props: Pick<PreviewProps, 'footerOverlay' | 'onFrameCapture' | 'shortcutRef' | 'shortcutsDisabled' | 'captureOpen'> & typeof defaultProps = defaultProps;
+  let props: Pick<PreviewProps, 'footerOverlay' | 'onFrameCapture' | 'shortcutRef' | 'shortcutsDisabled' | 'footerEditing'> & typeof defaultProps = defaultProps;
   const stage = new EventTarget();
   Object.assign(stage, { getBoundingClientRect: () => ({ left: 0, top: 0, width: 700, height: 500 }) });
   function draw() {
@@ -211,27 +211,52 @@ const textOf = (node: any): string => Array.isArray(node) ? node.map(textOf).joi
 const canvas = (tree: any) => elements(tree).find(node => node.type === 'canvas');
 const canvasWrap = (tree: any) => elements(tree).find(node => node.props.className?.startsWith('canvas-wrap'));
 
-test('capture tab reopens the footer by default and manual toggles preserve the main render', async () => {
+test('the footer follows the manual toggle across placement and comparison without repainting the main photo', async () => {
   const h = harness(photo('canvas', 'split-signature'));
   const toggle = () => elements(h.tree).find(node => node.props.className === 'preview-frame-detail-toggle');
   await h.flush();
   assert.equal(toggle().props['aria-pressed'], false);
-  h.change({ captureOpen: true });
-  await h.flush();
-  assert.equal(toggle().props['aria-pressed'], true);
   toggle().props.onClick();
   await h.flush();
-  assert.equal(toggle().props['aria-pressed'], false);
-  h.change({ captureOpen: false });
-  await h.flush();
-  h.change({ captureOpen: true });
-  await h.flush();
-  assert.equal(toggle().props['aria-pressed'], true);
+  const footerId = toggle().props['aria-controls'];
+  assert.ok(footerId);
+  for (const footerEditing of [true, false]) {
+    h.change({ footerEditing });
+    await h.flush();
+    assert.equal(toggle().props['aria-pressed'], true);
+    assert.equal(toggle().props['aria-controls'], footerId);
+  }
   assert.equal(h.jobs.length, 1);
   h.change({ before: true });
   await h.flush();
   assert.equal(toggle().props['aria-pressed'], true);
   assert.equal(h.jobs.length, 2);
+  toggle().props.onClick();
+  await h.flush();
+  h.change({ before: false, footerEditing: true });
+  await h.flush();
+  assert.equal(toggle().props['aria-pressed'], false);
+});
+
+test('the enlarged strip only exposes placement handles while actively editing a valid preview', async () => {
+  const h = harness(photo('canvas', 'split-signature'));
+  const crop = { x: .1, y: .75, width: .8, height: .2 };
+  const overlay = () => elements(h.tree).find(node => node.props.source && node.props.raster)?.props.overlay;
+  const calls: unknown[] = [];
+  h.change({ footerOverlay: (ready, viewport) => { if (viewport) calls.push([ready, viewport]); return null; } });
+  await h.flush();
+  elements(h.tree).find(node => node.props.className === 'preview-frame-detail-toggle').props.onClick();
+  await h.flush();
+  assert.equal(overlay(), undefined);
+  h.change({ footerEditing: true });
+  await h.flush();
+  overlay()(crop);
+  assert.deepEqual(calls, [[true, crop]]);
+  for (const patch of [{ paused: true }, { paused: false, before: true }, { before: false, footerEditing: false }]) {
+    h.change(patch);
+    await h.flush();
+    assert.equal(overlay(), undefined);
+  }
 });
 
 function assertPixelView(tree: ReturnType<typeof harness>['tree']) {

@@ -94,7 +94,7 @@ const compiled = ts.transpileModule(`${source.slice(0, renderStart)}
     updateFrame, showWorkspaces, openExportMenu, select, gesture, runtime, onKeyDownCapture: ${captures[0]},
     setFrameBatchSource, setCaptureBatch, confirmFrameBatch, toast: ${toastMarkup}, exportDialog: ${exportMarkup},
     previewPaused: ${childProps.get('paused')}, exportBusyChanged: ${childProps.get('busy')},
-    removePhoto, undoPhotoRemoval, previewFilmLook, displayedPhoto, lookComparison: ${childProps.get('lookComparison')} });
+    batchPhotoIds, setBatchPhotoIds, removePhoto, undoPhotoRemoval, previewFilmLook, displayedPhoto, lookComparison: ${childProps.get('lookComparison')} });
 }`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
 
 const tick = () => new Promise<void>(resolve => setImmediate(resolve));
@@ -109,9 +109,11 @@ function photo(id = 'old'): Photo {
     original: { src: `blob:https://app.test/${id}-original`, width: 8, height: 6 }, edit: { ...initialEdit } };
 }
 type Probe = {
+  batchPhotoIds: string[];
+  setBatchPhotoIds: (ids: string[]) => void;
   listState: string; savedWorks: {id:string}[]; listNotice: string; loadWorkspaces: () => Promise<void>; closeWorkspaces: () => void;
   fileActionsDisabled: boolean; workspaceMenu: boolean;
-  actions: React.ReactElement<{ children: React.ReactElement<{disabled: boolean; title: string}>[] }>;
+  actions: React.ReactElement<{ children: React.ReactElement<{disabled: boolean; title: string; 'aria-label': string}>[] }>;
   openSample: () => void; startFooterEditing: () => void;
   setFrameSample: (sample: { photo: Photo; capture: FramePreviewCapture }) => void;
   footerOverlay?: React.ReactElement<Parameters<typeof FooterOverlay>[0]>;
@@ -549,6 +551,23 @@ test('빈 작업실에서 기존 작업을 열 때 덮어쓰는 선행 저장 �
   assert.deepEqual(h.workspaceSaved, []);
 });
 
+test('모아보기 선택 복원은 복구한 사진만 되살리고 나머지 선택 변경은 보존한다', async t => {
+  const h = await appHarness(t, false);
+  const [first] = h.current.photos;
+  ReactDOM.flushSync(() => {
+    h.current.setPhotos([first, photo('b'), photo('c')]);
+    h.current.setBatchPhotoIds([first.id, 'b']);
+  });
+  h.current.removePhoto('b');
+  assert.deepEqual(h.current.batchPhotoIds, [first.id]);
+  ReactDOM.flushSync(() => h.current.setBatchPhotoIds(['c']));
+  h.current.undoPhotoRemoval(h.current.message!.removal!);
+  assert.deepEqual(h.current.batchPhotoIds, ['b','c']);
+  h.current.removePhoto(first.id);
+  h.current.undoPhotoRemoval(h.current.message!.removal!);
+  assert.deepEqual(h.current.batchPhotoIds, ['b','c']);
+});
+
 test('사진을 작업에서 제거하고 되돌리면 순서와 선택, 편집값이 복구된다', async t => {
   const h = await appHarness(t, false);
   const original = { ...h.current.photos[0], edit: { ...initialEdit, caption: '보존할 문구' } };
@@ -599,7 +618,13 @@ test('외부 LUT는 실행 취소·다시 실행 기록과 사진 제거 복원�
   h.current.removePhoto(native.id);
   h.current.removePhoto(next.id);
   await tick();
-  assert.equal(externalLut.linkedExternalLut(look), undefined);
+  assert.equal(externalLut.linkedExternalLut(look), file);
+  h.current.undoPhotoRemoval(h.current.message!.removal!);
+  const undo = () => h.current.actions.props.children.find(child => child?.props?.['aria-label'] === '실행 취소')!.props;
+  assert.match(undo().title, /다시 넣기/);
+  (undo() as unknown as { onClick(): void }).onClick();
+  assert.deepEqual(h.current.photos.map(p => p.id), [native.id, next.id]);
+  assert.equal(externalLut.linkedExternalLut(look), file);
 });
 
 test('마지막 사진을 뺀 직후 다른 작업을 열거나 종료해도 0장을 저장한다', async t => {
@@ -623,9 +648,12 @@ test('이전 제거를 확정할 때 다른 사진이 공유하는 URL을 유지
   const a = h.current.photos[0];
   const b = { ...photo('second'), src: a.src };
   const c = { ...photo('third'), src: a.src };
-  ReactDOM.flushSync(() => h.current.setPhotos([a, b, c]));
+  const tail = Array.from({ length: 19 }, (_, i) => photo('tail' + i));
+  ReactDOM.flushSync(() => h.current.setPhotos([a, b, c, ...tail]));
   h.current.removePhoto(a.id);
   h.current.removePhoto(b.id);
+  assert.ok(!h.forgotten.includes(a.original!.src));
+  for (const item of tail) h.current.removePhoto(item.id);
   assert.ok(h.forgotten.includes(a.original!.src));
   assert.ok(h.revoked.includes(a.original!.src));
   assert.ok(!h.forgotten.includes(a.src));
@@ -796,7 +824,7 @@ test('데스크톱 밖에서는 프레임 적용 완료 메시지만 표시한�
   const h = await appHarness(t, true, false, false);
   prepareFrameBatch(h);
   ReactDOM.flushSync(() => h.current.confirmFrameBatch(['restored', 'second']));
-  assert.match(h.current.message!.text, /2장에 프레임 모양을 적용했습니다/);
+  assert.match(h.current.message!.text, /2장 적용 완료 · 프레임 모양/);
   assert.equal(framePreviewAction(h.current), undefined);
 });
 
@@ -837,6 +865,12 @@ test('A/B 후보는 같은 강도로 비교하며 적용 전에는 사진과 실
   assert.deepEqual(h.current.displayedPhoto.edit.filmLook, { id: silverNoir, strength: 37 });
   assert.deepEqual(trial().second?.look, { id: coastalBlue, strength: 37 });
   assert.equal(h.current.photos[0], original);
+  ReactDOM.flushSync(() => h.current.openTool('frame'));
+  assert.equal(h.current.displayedPhoto, original);
+  ReactDOM.flushSync(() => h.current.openTool('look'));
+  assert.equal(trial().slot, 'A');
+  assert.equal(trial().first?.look?.strength, 37);
+  assert.equal(trial().second?.look?.strength, 37);
   ReactDOM.flushSync(() => h.key({ key: 'Escape' }));
   assert.equal(h.current.lookComparison, undefined);
   assert.equal(h.current.displayedPhoto, original);
@@ -1732,7 +1766,7 @@ test('일괄 편집 기록의 단절을 실행 취소 버튼과 단축키에서 
   const h = await appHarness(t, true);
   prepareFrameBatch(h);
   ReactDOM.flushSync(() => h.current.confirmFrameBatch(['restored', 'second']));
-  const undo = () => h.current.actions.props.children[0].props;
+  const undo = () => h.current.actions.props.children.find(item => item?.props?.['aria-label'] === '실행 취소')!.props;
   assert.equal(undo().disabled, false);
   ReactDOM.flushSync(() => h.current.setPhotos(h.current.photos.filter(item => item.id !== 'second')));
   assert.equal(undo().disabled, true);

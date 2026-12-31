@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { previewFrameBatch } from '../batchEdit';
-import { canSavePlace } from './styleLibrary';
+import { canSavePlace, coverText } from './styleLibrary';
 import type { Photo } from '../editor';
 import { normalizePhotoSearch, selectPhotoResults } from '../photoSearchSelection';
 import type { ExportIssue } from '../frameExportPreflight';
@@ -11,7 +11,7 @@ const noOutputIssues: ReadonlyMap<string, ExportIssue> = new Map();
 
 export default function FrameBatchDialog({ listImage, source, photos, initialPhotoIds = [], apply, close }: {
   listImage?: (src: string) => string;
-  source: Photo; photos: Photo[]; initialPhotoIds?: readonly string[]; apply: (ids: string[], includeRoll: boolean, includePlace: boolean) => void; close: () => void;
+  source: Photo; photos: Photo[]; initialPhotoIds?: readonly string[]; apply: (ids: string[], includeRoll: boolean, includePlace: boolean, includeOutput: boolean) => void; close: () => void;
 }) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -21,24 +21,31 @@ export default function FrameBatchDialog({ listImage, source, photos, initialPho
   const [selected, setSelected] = useState<string[]>(() =>
     candidates.filter(photo => initialPhotoIds.includes(photo.id)).map(photo => photo.id));
   const [includeRoll, setIncludeRoll] = useState(false);
-  const hasPlace = canSavePlace(source.edit);
-  const replacesPlace = (photo: Photo) => !!photo.edit.caption.trim() && photo.edit.caption !== source.edit.caption;
-  const [copyPlace, setCopyPlace] = useState(() => hasPlace && !candidates.some(replacesPlace));
+  const targets = useMemo(() => candidates.filter(photo => selected.includes(photo.id)), [candidates, selected]);
+  const [includeOutput, setIncludeOutput] = useState(false);
+  const [copyPlace, setCopyPlace] = useState(false);
+  const cover = source.edit.frame === 'magazine';
+  const text = cover ? coverText(source.edit) : { caption: canSavePlace(source.edit) ? source.edit.caption : undefined, subtitle: undefined };
+  const hasPlace = !!(text.caption || text.subtitle);
   const includePlace = hasPlace && copyPlace;
-  const replaced = includePlace ? candidates.filter(photo => selected.includes(photo.id) && replacesPlace(photo)).length : 0;
+  const replaced = targets.filter(({ edit }) => {
+    const subtitle = edit.frameDesign?.studio?.magazine?.subtitle;
+    return (text.caption && edit.caption.trim() && edit.caption !== text.caption)
+      || (text.subtitle && subtitle?.trim() && subtitle !== text.subtitle);
+  }).length;
   const [query, setQuery] = useState('');
   const search = normalizePhotoSearch(query);
   const shown = search ? candidates.filter(photo => normalizePhotoSearch(photo.name).includes(search)) : candidates;
   const outsideSearch = search ? selected.filter(id => !shown.some(photo => photo.id === id)).length : 0;
   const [error, setError] = useState('');
   const preview = useMemo(() => {
-    if (!selected.length) return;
+    if (!targets.length) return;
     try {
-      return { photos: previewFrameBatch(source, candidates.filter(photo => selected.includes(photo.id)), includeRoll, includePlace) };
+      return { photos: previewFrameBatch(source, targets, includeRoll, includePlace, includeOutput) };
     } catch (reason) {
       return { error: reason instanceof Error ? reason.message : '적용 전 프레임을 준비하지 못했습니다.' };
     }
-  }, [source, candidates, selected, includeRoll, includePlace]);
+  }, [source, targets, includeRoll, includePlace, includeOutput]);
 
   useEffect(() => {
     const element = dialog.current!;
@@ -49,7 +56,7 @@ export default function FrameBatchDialog({ listImage, source, photos, initialPho
   }, []);
 
   function submit() {
-    try { apply(selected, includeRoll, includePlace); }
+    try { apply(selected, includeRoll, includePlace, includeOutput); }
     catch (reason) { setError(reason instanceof Error ? reason.message : '프레임을 적용하지 못했습니다.'); }
   }
 
@@ -58,14 +65,17 @@ export default function FrameBatchDialog({ listImage, source, photos, initialPho
     <header><h2 id={id}>선택한 사진에 프레임 적용</h2><button type="button" onClick={close} aria-label="프레임 적용 취소">닫기</button></header>
     <div className="frame-batch-body">
     <p>기준 사진 <strong>{source.name}</strong></p>
-    <label><input type="checkbox" checked={includeRoll} onChange={event => setIncludeRoll(event.target.checked)} /> 출력 규격과 촬영 정보도 함께 적용</label>
+    <p>프레임 모양·위치는 기본으로 복사합니다.</p>
+    <label><input type="checkbox" checked={includeOutput} onChange={event => setIncludeOutput(event.target.checked)} /> 비율·인쇄 규격</label>
+    <label><input type="checkbox" checked={includeRoll} onChange={event => setIncludeRoll(event.target.checked)} /> 촬영 정보·작가명</label>
+    {includeRoll && <p>직접 입력한 카메라·렌즈·원필름·작가명과 표시 설정을 복사합니다.</p>}
     {hasPlace && <label className="frame-batch-place">
       <input type="checkbox" checked={includePlace} onChange={event => setCopyPlace(event.target.checked)} />
-      지명·문구 “{source.edit.caption}” 함께 적용
+      {cover ? [text.caption && '표지 제목', text.subtitle && '부제목'].filter(Boolean).join('·') : '지명·문구'} “{[text.caption, text.subtitle].filter(Boolean).join(' / ')}”
     </label>}
-    <p>{includeRoll ? '카메라·렌즈·필름·작가명과 출력 규격을 복사합니다.' : '각 사진의 촬영 정보와 출력 규격을 유지합니다.'}
-      {' '}{includePlace ? '적용 후 사진별로 지명을 바꿀 수 있습니다.' : '사진별 문구는 유지합니다.'}</p>
-    {replaced > 0 && <p className="frame-warning" role="status">선택한 사진 중 {replaced}장의 기존 문구를 바꿉니다.</p>}
+    {includePlace && <p className={replaced ? 'frame-warning' : undefined} role="status">
+      선택한 사진 중 {replaced}장의 기존 문구를 바꿉니다. 기준 사진에서 비어 있는 항목은 복사하지 않습니다.
+    </p>}
     <fieldset>
       <legend>적용할 사진 · {selected.length}장</legend>
       <div className="batch-choices">
@@ -93,6 +103,6 @@ export default function FrameBatchDialog({ listImage, source, photos, initialPho
     {error && <p role="alert">{error}</p>}
     </div>
     <footer><button type="button" onClick={close}>취소</button>
-      <button type="button" className="primary-button" disabled={!selected.length} onClick={submit}>{selected.length}장에 적용</button></footer>
+      <button type="button" className="primary-button" disabled={!preview?.photos} onClick={submit}>{selected.length}장에 적용</button></footer>
   </dialog>;
 }

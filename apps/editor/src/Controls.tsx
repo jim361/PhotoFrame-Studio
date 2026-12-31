@@ -1,5 +1,5 @@
 import type { CaptureBatchRequest } from './frame-ui/captureValues';
-import { Crop, SlidersHorizontal, Aperture, Frame, Type, Proportions, ChevronRight, Eye, Search, Star } from 'lucide-react';
+import { Crop, SlidersHorizontal, Aperture, Frame, Type, Move, Proportions, ChevronRight, Eye, Search, Star } from 'lucide-react';
 import { createElement, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode, Ref } from 'react';
 import type { FrameSettings, Photo } from './editor';
@@ -16,21 +16,21 @@ import { readLookFavorites, writeLookFavorites } from './lookFavorites.ts';
 import type { FavoriteLut } from './lookFavorites.ts';
 import type { FramePreviewCapture } from './frame-ui/previewCapture.ts';
 
-import { LightCraftPanel } from './LightCraftPanel';
+import { LightCraftPanel, photoToolChanged } from './LightCraftPanel';
 import type { NativeSettings } from './nativeSettings';
 
 const sections = [
   { key: 'compose', label: '구도' },
   { key: 'develop', label: '보정' },
   { key: 'look', label: '필름 룩' }, { key: 'frame', label: '프레임' },
-  { key: 'display', label: '표시 내용' }, { key: 'output', label: '출력' },
+  { key: 'display', label: '표시 내용' }, { key: 'placement', label: '배치' }, { key: 'output', label: '출력' },
 ] as const;
 const displaySections = [['capture', '촬영 정보'], ['content', '글·로고']] as const;
 type DisplaySection = typeof displaySections[number][0];
 type Section = typeof sections[number]['key'];
-const railIcons = { compose: Crop, develop: SlidersHorizontal, look: Aperture, frame: Frame, display: Type, output: Proportions };
-const railText = { compose: '구도', develop: '보정', look: '룩', frame: '프레임', display: '표시', output: '인화' };
-const panelTitles = { compose: '자르기와 수평', develop: '사진 보정', look: '필름 룩', frame: '프레임', display: '표시 내용', output: '비율과 인화' };
+const railIcons = { compose: Crop, develop: SlidersHorizontal, look: Aperture, frame: Frame, display: Type, placement: Move, output: Proportions };
+const railText = { compose: '구도', develop: '보정', look: '룩', frame: '프레임', display: '표시', placement: '배치', output: '출력' };
+const panelTitles = { compose: '자르기와 수평', develop: '사진 보정', look: '필름 룩', frame: '프레임', display: '표시 내용', placement: '글·로고 배치', output: '출력 설정' };
 export type Tab = 'frame' | 'look' | 'compose' | 'develop';
 
 type SelectedLook = LookSelection;
@@ -329,8 +329,6 @@ type PanelProps = {
   frameSample?: FramePreviewCapture;
   openExport?: () => void;
   footerEditor?: ReactNode;
-  openFooterEditor?: () => void;
-  closeFooterEditor?: () => void;
   openFrameBatch?: () => void;
   openCaptureBatch?: (request: CaptureBatchRequest) => void;
   updateFilmLook: (look?: SelectedLook) => void;
@@ -344,13 +342,16 @@ type PanelProps = {
   tab: Tab; setTab: (tab: Tab) => void; frameView: FrameView; setFrameView: (view: FrameView) => void;
 };
 
-export default function Controls({ photo, changeNative, frameSample, openExport, footerEditor, openFooterEditor, closeFooterEditor, openFrameBatch, openCaptureBatch, updateFrame, updateFilmLook, lookPreview, previewFilmLook, lookComparison, lookSearchRef, lookBatchCount, copyLook, importCube, tab, setTab, frameView, setFrameView }: PanelProps) {
+export default function Controls({ photo, changeNative, frameSample, openExport, footerEditor, openFrameBatch, openCaptureBatch, updateFrame, updateFilmLook, lookPreview, previewFilmLook, lookComparison, lookSearchRef, lookBatchCount, copyLook, importCube, tab, setTab, frameView, setFrameView }: PanelProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Partial<Record<Section, HTMLButtonElement>>>({});
   const canAdjust = photo.engine === 'lightcraft' && !!changeNative;
+  const modified = (key: Section) => (key === 'compose' || key === 'develop')
+    && photo.engine === 'lightcraft' && !!photo.edit.native && photoToolChanged(photo.edit.native, key);
   const tabs = canAdjust ? sections : sections.filter(t => t.key !== 'compose' && t.key !== 'develop');
   const primary = tab === 'develop' || tab === 'compose' ? (canAdjust ? tab : 'look') : tab;
-  const active: Section = primary !== 'frame' ? primary : frameView === 'shape' ? 'frame' : frameView === 'output' ? 'output' : 'display';
+  const active: Section = primary !== 'frame' ? primary : frameView === 'shape' ? 'frame'
+    : frameView === 'capture' || frameView === 'content' ? 'display' : frameView;
   const lastDisplay = useRef<DisplaySection>('capture');
   useLayoutEffect(() => {
     if (frameView === 'capture' || frameView === 'content') lastDisplay.current = frameView;
@@ -364,7 +365,6 @@ export default function Controls({ photo, changeNative, frameSample, openExport,
 
   function selectTab(section: Section | DisplaySection) {
     const next = section === 'display' ? lastDisplay.current : section;
-    if (next !== 'content' && footerEditor) closeFooterEditor?.();
     if (next === 'compose' || next === 'develop') { setTab(next); return; }
     if (next !== 'look') setFrameView(next === 'frame' ? 'shape' : next);
     setTab(next === 'look' ? 'look' : 'frame');
@@ -392,13 +392,14 @@ export default function Controls({ photo, changeNative, frameSample, openExport,
     <div className="editor-tabs" role="tablist" aria-label="편집 도구" aria-orientation="vertical"
       style={{ '--tab-count': tabs.length, '--tab-index': tabs.findIndex(({ key }) => key === active) } as CSSProperties}>
       {tabs.map(({ key, label }, index) =>
-        <button type="button" key={key} ref={element => { tabRefs.current[key] = element ?? undefined; }} id={`tab-${key}`} role="tab" aria-label={label}
+        <button type="button" key={key} ref={element => { tabRefs.current[key] = element ?? undefined; }} id={`tab-${key}`} role="tab" aria-label={modified(key) ? label + ' · 변경됨' : label} data-modified={modified(key) || undefined}
           aria-selected={active === key} tabIndex={active === key ? 0 : -1} aria-controls="editor-panel"
           onKeyDown={event => handleTabKey(event, index)} onClick={() => selectTab(key)} title={panelTitles[key]}>
           {createElement(railIcons[key], { size: 18, strokeWidth: 1.7, 'aria-hidden': true })}<span>{railText[key]}</span></button>)}
     </div>
     <div className="lc-panel-heading"><strong>{panelTitles[active]}</strong></div>
     <div ref={panelRef} className="panel-content" role="tabpanel" tabIndex={0} id="editor-panel" aria-labelledby={`tab-${active}`}>
+      {active === 'output' && <p className="control-note">완성본의 비율과 여백을 정한 뒤 내보내기에서 파일을 저장합니다.</p>}
       {active === 'display' && <div className="display-sections" role="group" aria-label="표시 내용 편집">
         {displaySections.map(([key, label]) =>
           <button key={key} type="button" id={`tab-${key}`} aria-pressed={frameView === key}
@@ -411,7 +412,8 @@ export default function Controls({ photo, changeNative, frameSample, openExport,
         lookPreview={lookPreview} preview={previewFilmLook} comparison={lookComparison} searchRef={lookSearchRef} batchCount={lookBatchCount} copyLook={copyLook} />
         : <FrameControls key={photo.id} edit={photo.edit} update={updateFrame} metadata={photo.metadata} photoSize={detailSize(photo)}
           navigation={{ view: frameView, setView: setFrameView }} appliedLook={applied}
-          preview={frameSample} openExport={openExport} footerEditor={footerEditor} openFooterEditor={openFooterEditor} closeFooterEditor={closeFooterEditor}
+          preview={frameSample} openExport={openExport} footerEditor={footerEditor}
+          openCompose={canAdjust ? () => selectTab('compose') : undefined}
           openFrameBatch={openFrameBatch} openCaptureBatch={openCaptureBatch} />}
     </div>
   </aside>;

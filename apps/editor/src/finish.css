@@ -24,7 +24,7 @@
   min-height: 36px; font-size: 13px; font-weight: 400; padding-inline: 8px; color: var(--paper);
   background: var(--well); border: 1px solid var(--control-line); border-radius: 4px;
 }
-.app .content-inspector[data-moving=false] :is(.content-format, .frame-content-position),
+.app .content-inspector .content-format,
 .app .frame-output-controls :is(.matte-choice,.output-next) {
   margin-block: 8px 0; padding-top: 12px; border-top: 1px solid var(--line);
 }
@@ -39,18 +39,19 @@
   width: 44px; padding: 4px; min-height: 28px; border-radius: 6px; background: var(--well);
   border-color: var(--control-line); font-variant-numeric: tabular-nums; text-align: center;
 }
-.app .content-inspector[data-moving=false] .frame-content-position > button {
-  min-height: 32px; padding: 0 14px; font-size: 13px; font-weight: 500;
-}
-.app .content-inspector .position-start { background: var(--raised); color: var(--paper); }
-.app .content-inspector[data-moving=false] .frame-content-position > .layout-switch {
-  background: transparent; border-color: transparent; color: var(--muted);
-}
-.app .content-inspector[data-moving=false] .frame-content-position > .layout-switch:hover { color: var(--paper); background: var(--raised); }
+.common-format .frame-caption-format { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.common-format .caption-alignment { display: flex; align-items: center; gap: 12px; flex: 1; }
+.common-format .caption-alignment [role=group] { display: flex; }
+.common-format .frame-caption-format > :is(.context-help, .frame-type-size) { flex-basis: 100%; }
+.placement-empty { display: flex; flex-wrap: wrap; gap: 8px; }
+.placement-empty p { flex-basis: 100%; margin: 0 0 4px; color: var(--muted); line-height: 1.6; word-break: keep-all; }
+.placement-inspector .frame-content-position > .layout-switch { margin: 4px 0 8px; }
+.placement-inspector .frame-content-position > .frame-design-section { margin-top: 4px; }
+.placement-inspector .frame-position-details summary { color: var(--paper); font-weight: 500; }
+.placement-inspector .frame-position-details[open] { margin-bottom: 6px; }
+.placement-inspector .frame-footer-position { font-variant-numeric: tabular-nums; }
 .app .content-inspector .frame-surface-summary { margin-top: 0; }
 .app .content-inspector .frame-surface-summary > summary { color: var(--paper); }
-.app .content-inspector .frame-content-position > .frame-design-section { margin-top: 3px; }
-.app .content-inspector .frame-content-position:has(.layout-switch) > .frame-design-section { margin-top: 4px; }
 
 /* Use the aspect of each preset as its icon, without replacing the button label. */
 .app .print-overview {
@@ -119,7 +120,7 @@
 .export-scopes > .export-selection { flex: 1; }
 .export-scopes .export-clear-selection { margin-left: auto; }
 .export-dialog .export-scopes button { min-height: 34px; padding: 0 4px; border: 0; border-radius: 0; background: none; color: var(--muted); font-weight: 500; }
-.export-dialog .export-scopes button[aria-pressed=true] { color: var(--paper); box-shadow: inset 0 -2px var(--accent); }
+.export-dialog .export-scopes button[aria-pressed=true] { color: var(--paper); background: var(--pressed); box-shadow: inset 0 -2px var(--accent); }
 .export-scopes button[data-count]::after { content: attr(data-count) "장" / ""; font-size: 12px; font-variant-numeric: tabular-nums; opacity: .86; }
 .export-dialog .export-scopes button:hover:not(:disabled) { color: var(--paper); background: var(--raised); }
 .export-dialog .export-options fieldset { padding: 0 16px 0 0; margin: 0; border: none; border-right: 1px solid var(--line); border-radius: 0; }
@@ -189,7 +190,7 @@
   .export-dialog .export-body > .export-frame-previews { margin-top: 0; }
 }
 @media(max-height:810px) {
-  .app .content-inspector[data-moving=false] :is(.content-format,.frame-content-position), .app .frame-output-controls :is(.matte-choice,.output-next) { padding-top: 12px; margin-top: 8px; }
+  .app .content-inspector .content-format, .app .frame-output-controls :is(.matte-choice,.output-next) { padding-top: 12px; margin-top: 8px; }
   .app .frame-output-controls .ratio-choices button { min-height: 64px; }
   .export-dialog .export-scope { margin-bottom: 12px; }
   .export-dialog .export-photo-list { max-height: 322px; }

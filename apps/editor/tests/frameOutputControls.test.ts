@@ -86,6 +86,7 @@ function app(storage?: Pick<Storage, 'getItem' | 'setItem'>) {
       return toggle.props;
     };
     return { applied, button, input, border, current: () => value,
+      dirty: () => paint()[0].props['data-output-pending'],
       toggleBorder() {
         const toggle = border();
         toggle.onChange({ target: { checked: !toggle.checked } });
@@ -108,6 +109,56 @@ function app(storage?: Pick<Storage, 'getItem' | 'setItem'>) {
     };
   };
 }
+
+test('초과한 인쇄 초안은 색 변경 뒤에도 적용되지 않고 추천 DPI는 초안만 수정한다', () => {
+  const storage = memoryStorage(JSON.stringify(styled));
+  const photo = app(storage)({ ...ratio, ...styled });
+  photo.select('print');
+  photo.enter('가로 (mm)', '1600');
+  photo.enter('세로 (mm)', '800');
+  photo.enter('DPI', '254');
+  assert.equal(photo.button('출력 규격 적용')?.props.disabled, false);
+  photo.enter('세로 (mm)', '800.1');
+  photo.click('흰색');
+  photo.toggleBorder();
+  assert.equal(photo.dirty(), true);
+  assert.equal(photo.input('DPI').props['aria-invalid'], true);
+  assert.equal(photo.button('출력 규격 적용')?.props.disabled, true);
+  photo.click('출력 규격 적용');
+  assert.deepEqual(photo.applied, []);
+  assert.deepEqual(storage.read(), styled);
+  photo.click('추천값 253 DPI로 변경');
+  assert.equal(photo.input('DPI').props.value, '253');
+  assert.equal(photo.input('세로 (mm)').props.value, '800.1');
+  assert.equal(photo.input('DPI').props['aria-invalid'], undefined);
+  assert.equal(photo.dirty(), true);
+  assert.deepEqual(photo.applied, []);
+  photo.click('출력 규격 적용');
+  assert.equal(photo.dirty(), undefined);
+  assert.deepEqual(photo.current(), { mode: 'print', widthMm: 1600, heightMm: 800.1, dpi: 253, color: '#ffffff' });
+  assert.deepEqual(storage.read(), { color: '#ffffff' });
+});
+
+test('불러온 초과 규격은 색만 바꿔도 즉시 적용하지 않고 취소·빠른 비율·외부 규격 변경 시 초안을 비운다', () => {
+  const saved = Object.freeze({ ...print, widthMm: 2000, ...styled });
+  const photo = app()(saved);
+  photo.click('흰색');
+  assert.deepEqual(photo.applied, []);
+  assert.equal(photo.button('출력 규격 적용')?.props.disabled, true);
+  photo.click('변경 취소');
+  assert.equal(photo.current(), saved);
+  assert.equal(photo.dirty(), undefined);
+  photo.enter('DPI', '2500');
+  photo.click('4:5');
+  assert.deepEqual(photo.current(), { ...ratio, ...styled });
+  assert.equal(photo.dirty(), undefined);
+  photo.enter('가로 비율', '2');
+  assert.equal(photo.dirty(), true);
+  photo.restore(print);
+  assert.equal(photo.dirty(), undefined);
+  assert.equal(photo.button('출력 규격 적용'), undefined);
+  assert.equal(photo.input('DPI').props.value, '300');
+});
 
 test('new ratios default to black without a border and the margin presets apply immediately', () => {
   const storage = memoryStorage();
@@ -181,8 +232,8 @@ test('pending direct size edits keep appearance across modes and neither invalid
   photo.select('print');
   photo.click('흰색');
   photo.click('9:16');
-  assert.deepEqual(photo.current(), { ...ratio, width: 9, height: 16, ...styled });
-  assert.deepEqual(storage.read(), styled);
+  assert.deepEqual(photo.current(), { ...ratio, width: 9, height: 16, ...styled, color: '#ffffff' });
+  assert.deepEqual(storage.read(), { ...styled, color: '#ffffff' });
 });
 
 test('automatic and a photo edit restored from elsewhere leave the last applied appearance available', () => {

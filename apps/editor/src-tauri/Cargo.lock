@@ -2248,7 +2248,7 @@ version = "0.1.0"
 
 [[package]]
 name = "photoframe-studio-desktop"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "native-helper-host",
  "photoframe-lut",

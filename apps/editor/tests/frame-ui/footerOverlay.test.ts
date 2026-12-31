@@ -113,3 +113,44 @@ test('the photo snap guide spans the image and footer, and pointer-up saves the 
   const x = bounds.x + (bounds.width - box.width) * changes[0].caption!.x;
   assert.ok(Math.abs(x * geometry.width - 190) < 1e-8);
 });
+
+test('the footer crop projects the full frame and limits pointer targets without shrinking movement bounds', () => {
+  const crop = { x: .125, y: .75, width: .75, height: .125 };
+  const box = { x: .25, y: .78, width: .1, height: .04 };
+  const preview = { bounds: crop, elements: [
+    { id: 'caption', block: 'caption', text: 'Seoul', box },
+    { id: 'logo', block: 'logo', text: '', box: { ...box, y: .2 } },
+  ] } as const;
+  const changes: FooterPositions[] = [];
+  const tree = component.exports.FooterOverlay({
+    crop, preview: { ...preview, elements: [...preview.elements] }, showGuides: false, moveGroup: [],
+    selected: 'caption', select() {}, move: positions => changes.push(positions),
+  })!;
+  const { left, top, width, height } = tree.props.style;
+  assert.ok(Math.abs(parseFloat(left) + 100 / 6) < 1e-6);
+  assert.equal(top, '-600%');
+  assert.ok(Math.abs(parseFloat(width) - 400 / 3) < 1e-6);
+  assert.equal(height, '800%');
+  const targets = Children.toArray(tree.props.children).filter(node => isValidElement(node) && node.type === 'button');
+  assert.equal(targets.length, 1);
+  const hit = targets[0];
+  assert.ok(isValidElement<{ 'data-frame-element': string; tabIndex: number; onPointerDown(event: object): void;
+    onPointerMove(event: object): void; onPointerUp(event: object): void; onPointerCancel(event: object): void }>(hit));
+  assert.equal(hit.props['data-frame-element'], 'caption');
+  assert.equal(hit.props.tabIndex, -1);
+  tree.props.ref.current = { getBoundingClientRect: () => ({ width: 1000, height: 800 }) };
+  const down = { pointerId: 1, isPrimary: true, button: 0, clientX: 136, clientY: 27,
+    stopPropagation() {}, currentTarget: { setPointerCapture() {} } };
+  const drag = { ...down, clientX: 192, clientY: 39 };
+  hit.props.onPointerDown(down);
+  hit.props.onPointerMove(drag);
+  hit.props.onPointerCancel({ ...drag, type: 'pointercancel' });
+  assert.deepEqual(changes, []);
+  hit.props.onPointerDown(down);
+  hit.props.onPointerMove(drag);
+  hit.props.onPointerUp({ ...drag, type: 'pointerup' });
+  assert.equal(changes.length, 1);
+  const expected = footerSnap.footerSelectionGroup({ ...preview, elements: [...preview.elements] }, 'caption', [])!
+    .move({ x: 56 / 1000, y: 12 / 800 }, { x: 8 / 1000, y: 8 / 800 });
+  assert.deepEqual(changes[0], expected.positions);
+});

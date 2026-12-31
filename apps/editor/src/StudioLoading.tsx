@@ -36,6 +36,7 @@ export default function StudioLoading({ restoring, progress, opened }: Props) {
       aria-valuenow={count} aria-valuemax={maximum || undefined}
       aria-valuetext={count === undefined ? undefined : `${maximum}장 중 ${count}장`}>
       {label}{count !== undefined && <span>{count} / {maximum}</span>}
+      {!!progress?.failed && <span>{progress.completed - progress.failed}장 열림 · {progress.failed}장 실패</span>}
     </div>
   </div>;
 }

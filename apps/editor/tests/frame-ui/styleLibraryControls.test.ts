@@ -153,7 +153,7 @@ test('selecting a stored style and applying it emits one photo patch even withou
   assert.deepEqual(patches, [libraryApi.frameStylePatch(saved, targetPhoto)]);
 });
 
-test('saving with a place is enabled by default while existing combined styles still keep the receiving place', () => {
+test('saving a place requires opt-in and existing combined styles keep the receiving place', () => {
   const sample: DesignFrameSettings = { ...sourcePhoto, frameOutput: { mode: 'ratio', width: 4, height: 5, color: '#000000' }, filmName: '500T' };
   const full = libraryApi.extractRollStyle(sample);
   const entries = [{ id: 'full', name: '한 번에', style: full }, { id: 'old', name: '이전', style: libraryApi.extractFrameStyle(sample) }];
@@ -172,7 +172,7 @@ test('saving with a place is enabled by default while existing combined styles s
       elements(tree).find(node => node.type === 'input' && node.props.type === 'text')!.props.onChange({ target: { value: '한 번에' } });
     } else if (step === 1) {
       button(tree, '현재 스타일 저장').onClick();
-      assert.deepEqual(stored, [{ ...full, place: sample.caption }]);
+      assert.deepEqual(stored, [full]);
       select.onChange({ target: { value: 'full' } });
     } else if (step === 2) {
       button(tree, '적용').onClick();
@@ -181,6 +181,38 @@ test('saving with a place is enabled by default while existing combined styles s
       select.onChange({ target: { value: 'old' } });
     } else if (step === 3) {
       assert.equal(roll.checked, false);
+    }
+    step++;
+    return tree;
+  }
+  renderToStaticMarkup(React.createElement(Probe));
+  assert.equal(step, 4);
+});
+
+test('저장한 문구 적용은 대체 수를 알리고 현재 대상에 한해 명시적으로 선택한다', () => {
+  const style = libraryApi.extractFrameStyle(sourcePhoto, true);
+  const StyleLibraryControls = controls({
+    getSnapshot: () => ({ entries: [{ id: 'one', name: '저장본', style }], canWrite: true }),
+  });
+  const patches: Partial<DesignFrameSettings>[] = [];
+  let step = 0;
+  function Probe() {
+    const tree = StyleLibraryControls({ edit: targetPhoto, update: patch => patches.push(patch) });
+    const all = elements(tree);
+    const copy = all.find(node => node.type === 'label' && renderToStaticMarkup(node).includes('기존 문구 대체 1장'));
+    if (step === 0) all.find(node => node.type === 'select')!.props.onChange({ target: { value: 'one' } });
+    else {
+      assert.ok(copy);
+      const check = elements(copy).find(node => node.type === 'input')!.props;
+      assert.equal(check.checked, step === 2);
+      if (step === 1) {
+        button(tree, '적용').onClick();
+        assert.equal(patches[0].caption, undefined);
+        check.onChange({ target: { checked: true } });
+      } else if (step === 2) {
+        button(tree, '적용').onClick();
+        assert.equal(patches[1].caption, sourcePhoto.caption);
+      }
     }
     step++;
     return tree;

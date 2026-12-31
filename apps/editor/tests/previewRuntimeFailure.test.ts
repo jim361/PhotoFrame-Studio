@@ -131,7 +131,7 @@ function photo(id: string, engine: Photo['engine']): Photo {
 }
 const fatal = () => Object.assign(new Error('native 처리기를 회수하지 못했습니다.'), { code: 'cleanup', fatal: true });
 
-function mount(t: TestContext) {
+function mount(t: TestContext, footerExpanded = false) {
   const doc: any = {
     nodeType: 9, activeElement: null, addEventListener: noop, removeEventListener: noop,
     createElement: (tag: string) => tag === 'canvas' ? new HostCanvas(doc, tag) : new HostNode(doc, tag),
@@ -144,6 +144,7 @@ function mount(t: TestContext) {
   const frames = new Map<number, () => void>();
   let frameId = 0;
   const globals = { window, document: doc, Image: TestImage, ImageData: Pixels, IS_REACT_ACT_ENVIRONMENT: true,
+    localStorage: { getItem: (key: string) => key === 'photoframe-footer-expanded' && footerExpanded ? 'on' : null },
     ResizeObserver: class { observe() {} disconnect() {} },
     requestAnimationFrame: (callback: () => void) => { frames.set(++frameId, callback); return frameId; },
     cancelAnimationFrame: (id: number) => frames.delete(id),
@@ -173,8 +174,8 @@ function mount(t: TestContext) {
     jobs, container,
     canvas: () => container.find(node => node instanceof HostCanvas) as HostCanvas,
     alert: () => container.find(node => node.attrs.get('role') === 'alert')?.textContent,
-    show: (photo: Photo, before = false, captureOpen = false, trialBase?: Photo) => act(async () => root.render(createElement(StrictMode, null,
-      createElement(Preview, { ...props, key: 'native-helper', photo, before, captureOpen, trialBase })))),
+    show: (photo: Photo, before = false, trialBase?: Photo) => act(async () => root.render(createElement(StrictMode, null,
+      createElement(Preview, { ...props, key: 'native-helper', photo, before, trialBase })))),
     frame: () => act(async () => {
       const callbacks = [...frames.values()]; frames.clear(); callbacks.forEach(callback => callback());
     }),
@@ -198,7 +199,7 @@ test('a look trial reuses the exact applied photo and discards its reference on 
   await h.show(base); await h.frame(); await h.finishNative(0);
   const applied = h.canvas();
   const candidate = { ...base, edit: { ...base.edit } } as Photo;
-  await h.show(candidate, false, false, base);
+  await h.show(candidate, false, base);
   const reference = h.container.find(node => node.attrs.get('aria-label') === '현재 적용한 색감') as HostCanvas;
   assert.ok(reference.draw?.input === applied);
   assert.ok(!reference.parentNode?.attrs.has('hidden'));
@@ -207,26 +208,26 @@ test('a look trial reuses the exact applied photo and discards its reference on 
   assert.equal(h.jobs.length, 2);
   await h.show(base);
   assert.deepEqual([reference.width, reference.height], [0, 0]);
-  await h.show(candidate, false, false, { ...base });
+  await h.show(candidate, false, { ...base });
   const stale = h.container.find(node => node.attrs.get('aria-label') === '현재 적용한 색감') as HostCanvas;
   assert.ok(stale.parentNode?.attrs.has('hidden'));
   assert.ok(!stale.draw);
 });
 
 test('the footer canvas copies only the painted text strip and refreshes for comparison', async t => {
-  const h = mount(t), source = photo('print', 'lightcraft');
+  const h = mount(t, true), source = photo('print', 'lightcraft');
   source.edit.frame = 'split-signature';
   const geometry = { width: 80, height: 100, scale: 1, x: 10, y: 0, imageWidth: 60, imageHeight: 90,
     footer: { x: 10, y: 90, width: 60, height: 10 }, innerFrame: { x: 10, y: 0, width: 60, height: 100 } };
   const footer = () => h.container.find(node => node.attrs.get('aria-label') === '출력 프레임 하단') as HostCanvas | undefined;
-  await h.show(source, false, true); await h.frame(); await h.finishNative(0, geometry);
+  await h.show(source); await h.frame(); await h.finishNative(0, geometry);
   const detail = footer()!;
   assert.ok(detail);
   assert.equal(detail.draw?.input, h.canvas());
   assert.deepEqual(detail.draw?.rect, [20, 178, 120, 22, 0, 0, 120, 22]);
   assert.notEqual(detail.parentNode?.parentNode, h.canvas().parentNode?.parentNode);
 
-  await h.show(source, true, true); await h.frame();
+  await h.show(source, true); await h.frame();
   assert.equal(footer(), undefined);
   assert.deepEqual([detail.width, detail.height], [0, 0]);
   await h.finishNative(1, geometry);

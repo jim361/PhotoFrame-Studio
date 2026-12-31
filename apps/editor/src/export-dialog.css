@@ -9,6 +9,14 @@
 .export-frame-previews[data-initial=true] { order: -1; margin-bottom: 12px; }
 .retry-offer { border: 1px solid #82a3be; border-radius: 8px; background: #293741; padding: 12px; margin-bottom: 12px; font-size: 14px; }
 .retry-offer button { margin-right: 6px; }
+.backup-lut-notice { margin-block: 10px; overflow-wrap: anywhere; }
+.backup-lut-notice ul { max-height: 20vh; overflow: auto; margin: 5px 0; padding-inline-start: 20px; }
+.export-current { margin: 8px 0 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.export-current bdi { color: var(--paper); }
+.export-dialog .export-photo-list label[aria-current=true] { border-inline-start: 3px solid var(--accent); }
+.export-dialog .export-retry-note { color: var(--accent); }
+.export-dialog .export-warnings { border-color: #aa8852; color: #ffdb9e; }
+.export-warning-count { font-size: 12px; color: #ffdb9e; margin: 0; }
 .output-presets { margin: 0 0 12px; font-size: 12px; }
 .output-presets summary { cursor: pointer; color: #badfff; padding: 5px 0; }
 .output-presets > div { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
@@ -75,8 +83,10 @@
 .export-folder, .export-progress { margin: 0; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
 .export-folder { color: var(--muted); margin-bottom: 8px; }
 .export-results { margin-bottom: 12px; }
+.export-results > button { margin-top: 8px; }
 .export-results h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
-.export-job-list { list-style: none; margin: 0; padding: 0; }
+.export-job-list { list-style: none; margin: 0; padding: 0; max-height: 32vh; overflow: auto; }
+.export-job-list .export-job-folder { color: var(--accent); }
 .export-job-list li { border-bottom: 1px solid #44464c; padding: 9px 2px; }
 .export-job-list li > div { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; }
 .export-job-list strong { font-weight: 500; overflow-wrap: anywhere; }
@@ -86,7 +96,7 @@
 .export-job-list [data-status=saved] span { color: #bdd8c5; }
 .export-dialog > footer { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; border-top: 1px solid var(--line); }
 .export-feedback { flex: 1 1 240px; min-width: 0; max-height: 25vh; overflow: auto; }
-.export-feedback:has(> p:empty) { flex: 0 0 0; }
+.export-feedback:has(> p:only-child:empty) { flex: 0 0 0; }
 .export-feedback progress { display: block; width: 100%; height: 6px; margin-top: 4px; accent-color: var(--accent); }
 .export-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-inline-start: auto; }
 .export-actions .secondary-button { border: 1px solid #575a60; }
@@ -104,7 +114,7 @@
   .export-dialog .export-body > * { grid-column: 1 / -1; }
   .export-dialog .export-body > .export-options { grid-column: 1; grid-template-columns: 1.1fr 1fr; }
   .export-dialog .export-body > .export-frame-previews {
-    grid-area: 2 / 2; order: 0; min-width: 0; margin: 6px 0 0; text-align: center; align-self: start;
+    grid-column: 2; order: 0; min-width: 0; margin: 6px 0 0; text-align: center; align-self: start;
   }
   .export-frame-previews > button { width: 100%; min-height: 34px; }
   .export-dialog .export-frame-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 38vh; overflow-y: auto; }

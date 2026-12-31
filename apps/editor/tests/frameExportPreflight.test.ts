@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { frameGeometry, initialEdit } from '../src/editor.ts';
 import type { Photo } from '../src/editor';
-import { checkExportPhoto } from '../src/frameExportPreflight.ts';
+import { checkExportPhoto, exportFrameWarning } from '../src/frameExportPreflight.ts';
+import { brandCatalog, replaceBrands } from '../src/frame-ui/brandCatalog.ts';
 import { initialNativeSettings } from '../src/nativeSettings.ts';
 import { filmCatalog } from '../src/filmCatalog.ts';
 import { registerPortableLuts } from '../src/externalLut.ts';
@@ -16,6 +17,37 @@ function rejection(reason: RegExp, example: RegExp) {
   return (error: unknown) => error instanceof Error && reason.test(error.message)
     && 'example' in error && typeof error.example === 'string' && example.test(error.example);
 }
+
+test('현재 프레임에 지정한 누락 로고만 안내하고 실제 등록, 자동, 숨김, 사진 전용 출력을 구분한다', t => {
+  const original = brandCatalog;
+  t.after(() => replaceBrands(original));
+  const photo = { id: 'p', name: 'p.jpg', src: 'blob:p', width: 640, height: 480,
+    edit: { ...initialEdit, frameDesign: { whiteLogo: 'local:studio', instantLogo: 'nikon', logo: 'canon' } } } satisfies Photo;
+  const before = structuredClone(photo);
+  const warning = (frame: Photo['edit']['frame']) => exportFrameWarning({ ...photo, edit: { ...photo.edit, frame } }, 'frame-jpeg');
+  assert.match(warning('white'), /studio.*로고 없이/);
+  assert.match(warning('instant'), /nikon/);
+  assert.match(warning('exif-bar'), /canon/);
+  assert.equal(warning('none'), '');
+  assert.equal(exportFrameWarning(photo, 'jpeg'), '');
+  for (const logo of ['auto', 'none'] as const) {
+    assert.equal(exportFrameWarning({ ...photo, edit: { ...initialEdit, frame: 'exif-bar', frameDesign: { logo } } }, 'frame-png'), '');
+  }
+  replaceBrands([{ id: 'local:studio', label: 'Studio', url: 'blob:logo', width: 20, height: 10, monochrome: true, neutralMonochrome: true }]);
+  assert.equal(warning('white'), '');
+  assert.deepEqual(photo, before);
+});
+
+test('고정 배경에서 표시할 문구와 직접 지정한 글자색이 있을 때만 낮은 대비를 안내한다', () => {
+  const warning = (textColor: string, caption = '문구', frame: Photo['edit']['frame'] = 'white') =>
+    exportFrameWarning({ id: 'p', name: 'p.jpg', src: 'blob:p', width: 640, height: 480,
+      edit: { ...initialEdit, frame, caption, frameDesign: { textColor, basicBackground: 'white' } } }, 'frame-png16');
+  assert.match(warning('#ffffff'), /읽기 어려울/);
+  assert.equal(warning('auto'), '');
+  assert.equal(warning('#151515'), '');
+  assert.equal(warning('#ffffff', ''), '');
+  assert.equal(warning('#ffffff', '제목', 'magazine'), '');
+});
 
 test('legacy manual white footer reports the planned PNG dimensions at the requested edge', async () => {
   const photo = { id: 'white', name: 'white.jpg', src: 'blob:unreadable-fixture', engine: 'lightcraft', width: 3000, height: 2000,

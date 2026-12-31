@@ -8,7 +8,10 @@ import { frame16Layout } from './frame16.ts';
 import { frame16MemoryPlan } from './frame16Resources.ts';
 import { checkFinishedFrameSize, checkFrameOutputExport } from './frame-ui/output.ts';
 import { planDesignedFrame } from './frame-ui/renderer.ts';
-import { activeFrameFooterHeight, usesFramePlan } from './frame-ui/settings.ts';
+import { activeFrameFooterHeight, frameBackgroundColor, usesFramePlan } from './frame-ui/settings.ts';
+import { missingLogo } from './frame-ui/brandCatalog.ts';
+import { capturePanelEdit } from './frame-ui/captureValues.ts';
+import { frameContent } from './frame-ui/content.ts';
 import { detailSize } from './pixelViewport.ts';
 import { compositionOf, orientedSize } from './nativeComposition.ts';
 import type { NativeSettings } from './nativeSettings';
@@ -17,6 +20,30 @@ import { maxPhotoEdge, maxPhotoPixels } from './photoLimits.ts';
 type OutputChoice = Pick<ExportSettings, 'format' | 'maxEdge'>;
 export type ExportIssue = { reason: string; example: string };
 type OutputDimensions = { width: number; height: number };
+
+function luminance(hex: string) {
+  return [0.2126, 0.7152, 0.0722].reduce((sum, weight, index) => {
+    const channel = Number.parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255;
+    return sum + weight * (channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4);
+  }, 0);
+}
+
+// Advisory only. Missing metadata and unmatched automatic logos are normal.
+export function exportFrameWarning({ edit, metadata }: Photo, format: OutputChoice['format']) {
+  const { frame, frameDesign: design } = edit;
+  if (!isFrameExport(format) || frame === 'none' || !design) return '';
+  const logo = missingLogo(frame === 'white' ? design.whiteLogo : frame === 'instant' ? design.instantLogo : design.logo);
+  const notes = logo ? [`‘${logo}’ 로고 파일이 없어 로고 없이 저장됩니다.`] : [];
+  // A photo background needs pixel sampling. Only compare explicitly chosen ink on solid paper.
+  if (design.textColor && design.textColor !== 'auto' && frame !== 'magazine' && frame !== 'blurred-print') {
+    const { caption, author, camera, lens, film, settings, dateTime } = frameContent(capturePanelEdit(edit), metadata);
+    const levels = [luminance(design.textColor), luminance(frameBackgroundColor(edit))];
+    if ([caption, author, camera, lens, film, settings, dateTime].some(line => line.trim())
+      && (Math.max(...levels) + .05) / (Math.min(...levels) + .05) < 4.5)
+      notes.push('글자와 프레임 색이 비슷해 읽기 어려울 수 있습니다.');
+  }
+  return notes.join(' ');
+}
 
 class ExportPreflightError extends Error {
   readonly example: string;
@@ -146,17 +173,20 @@ const emptyDimensions: ReadonlyMap<string, OutputDimensions> = new Map();
 
 export function useExportPreflight(photos: Photo[], format: OutputChoice['format'], maxEdge: number | undefined, enabled: boolean) {
   const [checked, setChecked] = useState<{ photos: Photo[]; format: OutputChoice['format']; maxEdge?: number;
-    issues: ReadonlyMap<string, ExportIssue>; dimensions: ReadonlyMap<string, OutputDimensions> }>();
+    issues: ReadonlyMap<string, ExportIssue>; dimensions: ReadonlyMap<string, OutputDimensions>; warnings: ReadonlyMap<string, string> }>();
   useEffect(() => {
     if (!enabled || !photos.length) return;
     const abort = new AbortController();
     void (async () => {
       const issues = new Map<string, ExportIssue>();
+      const warnings = new Map<string, string>();
       const dimensions = new Map<string, OutputDimensions>();
       for (const photo of photos) {
         try {
           const result = await checkExportPhoto(photo, { format, maxEdge }, abort.signal);
           if (result) dimensions.set(photo.id, result);
+          const warning = exportFrameWarning(photo, format);
+          if (warning) warnings.set(photo.id, warning);
         }
         catch (reason) {
           if (abort.signal.aborted) return;
@@ -164,11 +194,11 @@ export function useExportPreflight(photos: Photo[], format: OutputChoice['format
         }
         if (abort.signal.aborted) return;
       }
-      setChecked({ photos, format, maxEdge, issues, dimensions });
+      setChecked({ photos, format, maxEdge, issues, dimensions, warnings });
     })();
     return () => abort.abort();
   }, [photos, format, maxEdge, enabled]);
   const current = enabled && checked?.photos === photos && checked.format === format && checked.maxEdge === maxEdge;
   return { pending: enabled && photos.length > 0 && !current, issues: current ? checked.issues : emptyIssues,
-    dimensions: current ? checked.dimensions : emptyDimensions };
+    dimensions: current ? checked.dimensions : emptyDimensions, warnings: current ? checked.warnings : undefined };
 }
